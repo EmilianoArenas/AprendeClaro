@@ -1,0 +1,188 @@
+{% extends 'aprendizaje/base.html' %}
+{% load static %}
+
+{% block titulo %}Nueva tarea{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=12">
+{% endblock %}
+
+{% block barra %}
+    <a class="boton-volver" href="{% url 'tutor' %}" aria-label="Volver a las tareas">⬅</a>
+    <span class="marca">Nueva tarea</span>
+{% endblock %}
+
+{% block contenido %}
+
+<section class="tutor-contenedor">
+
+    <header class="tutor-encabezado">
+        <div class="tutor-icono" aria-hidden="true">🐥</div>
+        <div>
+            <h1>Crear tarea</h1>
+            <p>La IA escribirá un borrador. Tú lo revisas antes de que la niña lo vea.</p>
+        </div>
+    </header>
+
+    {% include 'aprendizaje/_tutor_mensajes.html' %}
+
+    <form method="POST" action="{% url 'nueva_actividad' %}" class="tutor-formulario" id="form-tarea">
+        {% csrf_token %}
+
+        <div class="tutor-campo">
+            <label for="materia">Materia</label>
+
+            <select name="materia" id="materia" required>
+                <option value="">Selecciona una materia</option>
+
+                {% for materia in materias %}
+                    <option value="{{ materia.id }}" {% if datos.materia == materia.id|stringformat:"d" %}selected{% endif %}>
+                        {{ materia.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="tutor-campo">
+            <label for="nivel">Nivel en el que va la niña</label>
+
+            <select name="nivel" id="nivel" required disabled>
+                <option value="">Primero selecciona una materia</option>
+
+                {% for nivel in niveles %}
+                    <option
+                        value="{{ nivel.id }}"
+                        data-materia="{{ nivel.materia_id }}"
+                        {% if datos.nivel == nivel.id|stringformat:"d" %}selected{% endif %}
+                    >
+                        Nivel {{ nivel.numero }} - {{ nivel.titulo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="tutor-campo">
+            <label for="tema">Tema</label>
+
+            <input
+                type="text"
+                name="tema"
+                id="tema"
+                maxlength="120"
+                placeholder="Ej. Sumas con frutas"
+                value="{{ datos.tema|default:'' }}"
+                required
+            >
+        </div>
+
+        <div class="tutor-campo">
+            <label for="descripcion">¿Qué quieres que practique?</label>
+
+            <textarea
+                name="descripcion"
+                id="descripcion"
+                rows="4"
+                minlength="10"
+                maxlength="1000"
+                placeholder="Ej. Sumas de dos números con resultado hasta 10, usando frutas para contar."
+                required
+            >{{ datos.descripcion|default:'' }}</textarea>
+        </div>
+
+        <div class="tutor-campo">
+            <label for="dificultad">Dificultad</label>
+
+            <select name="dificultad" id="dificultad" required>
+                <option value="">Selecciona la dificultad</option>
+                {% for valor, nombre in dificultades %}
+                    <option value="{{ valor }}" {% if datos.dificultad == valor %}selected{% endif %}>{{ nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="tutor-datos">
+            <div class="tutor-dato">
+                <span aria-hidden="true">🎂</span>
+                <div>
+                    <small>Edad</small>
+                    <strong>6 años</strong>
+                </div>
+            </div>
+
+            <div class="tutor-dato">
+                <span aria-hidden="true">🏫</span>
+                <div>
+                    <small>Grado escolar</small>
+                    <strong>Primero de primaria</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="tutor-campo">
+            <label for="cantidad_ejercicios">Cantidad de ejercicios</label>
+
+            <select name="cantidad_ejercicios" id="cantidad_ejercicios" required>
+                <option value="">Selecciona la cantidad</option>
+
+                {% for numero in cantidades %}
+                    <option value="{{ numero }}" {% if datos.cantidad_ejercicios == numero|stringformat:"d" %}selected{% endif %}>
+                        {{ numero }} ejercicio{{ numero|pluralize }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="tutor-boton" id="boton-generar">
+            ✨ Generar con IA
+        </button>
+
+    </form>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const materiaSelect = document.getElementById('materia');
+        const nivelSelect = document.getElementById('nivel');
+
+        const opcionesNivel = Array.from(nivelSelect.options)
+            .filter(opcion => opcion.value !== '');
+
+        function actualizarNiveles(conservar) {
+            const materiaSeleccionada = materiaSelect.value;
+            const anterior = nivelSelect.value;
+
+            nivelSelect.value = '';
+
+            opcionesNivel.forEach(opcion => {
+                const perteneceMateria =
+                    opcion.dataset.materia === materiaSeleccionada;
+
+                opcion.hidden = !perteneceMateria;
+                opcion.disabled = !perteneceMateria;
+            });
+
+            nivelSelect.disabled = !materiaSeleccionada;
+
+            nivelSelect.options[0].text = materiaSeleccionada
+                ? 'Selecciona un nivel'
+                : 'Primero selecciona una materia';
+
+            if (conservar && anterior) {
+                nivelSelect.value = anterior;
+            }
+        }
+
+        materiaSelect.addEventListener('change', function () {
+            actualizarNiveles(false);
+        });
+        actualizarNiveles(true);
+
+        document.getElementById('form-tarea').addEventListener('submit', function () {
+            const boton = document.getElementById('boton-generar');
+            boton.disabled = true;
+            boton.textContent = 'Enviando…';
+        });
+    });
+</script>
+
+{% endblock %}

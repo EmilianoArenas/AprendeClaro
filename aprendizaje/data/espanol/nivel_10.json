@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N10-P001",
+      "enunciado": "Pedro come el pastel. Pedro sopla las velas. Ponen velas al pastel. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ponen velas al pastel",
+      "pista": "Para soplar las velas, primero deben estar en el pastel.",
+      "explicacion": "Primero ponen las velas, luego Pedro las sopla y al final come el pastel.",
+      "opciones": [
+        {
+          "texto": "Ponen velas al pastel",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pedro sopla las velas",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pedro come el pastel",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P002",
+      "enunciado": "La niña se seca. La niña se mete a bañar. La niña se pone la pijama. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "La niña se mete a bañar",
+      "pista": "Para secarse, primero hay que estar mojada.",
+      "explicacion": "Primero se baña, luego se seca y al final se pone la pijama.",
+      "opciones": [
+        {
+          "texto": "La niña se seca",
+          "es_correcta": false
+        },
+        {
+          "texto": "La niña se mete a bañar",
+          "es_correcta": true
+        },
+        {
+          "texto": "La niña se pone la pijama",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P003",
+      "enunciado": "El perro come. Lucía sirve croquetas en el plato. El perro mueve la cola feliz. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Lucía sirve croquetas en el plato",
+      "pista": "El perro no puede comer si el plato está vacío.",
+      "explicacion": "Primero Lucía sirve las croquetas, luego el perro come y al final mueve la cola feliz.",
+      "opciones": [
+        {
+          "texto": "El perro come",
+          "es_correcta": false
+        },
+        {
+          "texto": "El perro mueve la cola feliz",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lucía sirve croquetas en el plato",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P004",
+      "enunciado": "Mamá mete el pastel al horno. Mamá mezcla harina y huevos. Comemos el pastel. ¿Qué pasó al final?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Comemos el pastel",
+      "pista": "Piensa qué se hace cuando el pastel ya está listo.",
+      "explicacion": "Primero mamá mezcla, luego lo hornea y al final comemos el pastel.",
+      "opciones": [
+        {
+          "texto": "Comemos el pastel",
+          "es_correcta": true
+        },
+        {
+          "texto": "Mamá mezcla harina y huevos",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mamá mete el pastel al horno",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P005",
+      "enunciado": "Juan se pone los zapatos. Juan se pone los calcetines. Juan sale a jugar. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Juan se pone los calcetines",
+      "pista": "Piensa qué va pegado al pie, debajo de los zapatos.",
+      "explicacion": "Primero los calcetines, luego los zapatos y al final sale a jugar.",
+      "opciones": [
+        {
+          "texto": "Juan se pone los zapatos",
+          "es_correcta": false
+        },
+        {
+          "texto": "Juan se pone los calcetines",
+          "es_correcta": true
+        },
+        {
+          "texto": "Juan sale a jugar",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P006",
+      "enunciado": "Las flores crecen. Sembramos semillas. Regamos la tierra. ¿Qué pasó después de sembrar?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Regamos la tierra",
+      "pista": "Las semillas necesitan agua para empezar a crecer.",
+      "explicacion": "Primero sembramos, luego regamos y al final crecen las flores.",
+      "opciones": [
+        {
+          "texto": "Las flores crecen",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sembramos semillas",
+          "es_correcta": false
+        },
+        {
+          "texto": "Regamos la tierra",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P007",
+      "enunciado": "Ana abre su regalo. Ana juega con su muñeca nueva. Ana recibe un regalo. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ana recibe un regalo",
+      "pista": "Para abrir un regalo, primero alguien te lo tiene que dar.",
+      "explicacion": "Primero Ana recibe el regalo, luego lo abre y al final juega con su muñeca.",
+      "opciones": [
+        {
+          "texto": "Ana recibe un regalo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Ana abre su regalo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Ana juega con su muñeca nueva",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P008",
+      "enunciado": "Leo se duerme. Leo se lava los dientes. Leo se acuesta en su cama. ¿Qué pasó al final?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Leo se duerme",
+      "pista": "Piensa qué pasa cuando ya estás en la cama con los ojos cerrados.",
+      "explicacion": "Primero se lava los dientes, luego se acuesta y al final se duerme.",
+      "opciones": [
+        {
+          "texto": "Leo se lava los dientes",
+          "es_correcta": false
+        },
+        {
+          "texto": "Leo se duerme",
+          "es_correcta": true
+        },
+        {
+          "texto": "Leo se acuesta en su cama",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P009",
+      "enunciado": "El pollito sale del cascarón. La gallina cuida su huevo. El pollito camina con su mamá. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "La gallina cuida su huevo",
+      "pista": "Antes de nacer, el pollito está dentro de algo.",
+      "explicacion": "Primero la gallina cuida el huevo, luego sale el pollito y al final camina con su mamá.",
+      "opciones": [
+        {
+          "texto": "El pollito sale del cascarón",
+          "es_correcta": false
+        },
+        {
+          "texto": "El pollito camina con su mamá",
+          "es_correcta": false
+        },
+        {
+          "texto": "La gallina cuida su huevo",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P010",
+      "enunciado": "Tomás pinta su dibujo. Tomás dibuja una casa. Tomás le regala el dibujo a su abuela. ¿Qué pasó en medio?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tomás pinta su dibujo",
+      "pista": "Para pintar, primero necesitas tener algo dibujado.",
+      "explicacion": "Primero dibuja la casa, en medio la pinta y al final se la regala a su abuela.",
+      "opciones": [
+        {
+          "texto": "Tomás pinta su dibujo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Tomás dibuja una casa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tomás le regala el dibujo a su abuela",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P011",
+      "enunciado": "Llueve mucho. Salen nubes grises. Sale un arcoíris. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Salen nubes grises",
+      "pista": "La lluvia cae de algo que está en el cielo.",
+      "explicacion": "Primero salen las nubes, luego llueve y al final sale el arcoíris.",
+      "opciones": [
+        {
+          "texto": "Llueve mucho",
+          "es_correcta": false
+        },
+        {
+          "texto": "Salen nubes grises",
+          "es_correcta": true
+        },
+        {
+          "texto": "Sale un arcoíris",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P012",
+      "enunciado": "Sofía planta un árbol. Sofía cava un hoyo. Sofía riega el árbol. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Sofía cava un hoyo",
+      "pista": "Para meter el árbol en la tierra, necesitas un lugar donde ponerlo.",
+      "explicacion": "Primero cava un hoyo, luego planta el árbol y al final lo riega.",
+      "opciones": [
+        {
+          "texto": "Sofía planta un árbol",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sofía riega el árbol",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sofía cava un hoyo",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P013",
+      "enunciado": "Papá lava los platos. Comemos la cena. Papá seca los platos. ¿Qué pasó al final?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Papá seca los platos",
+      "pista": "Los platos se secan cuando ya están limpios.",
+      "explicacion": "Primero comemos, luego papá lava los platos y al final los seca.",
+      "opciones": [
+        {
+          "texto": "Papá seca los platos",
+          "es_correcta": true
+        },
+        {
+          "texto": "Comemos la cena",
+          "es_correcta": false
+        },
+        {
+          "texto": "Papá lava los platos",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P014",
+      "enunciado": "El niño llega a la escuela. El niño sube al autobús. El niño espera el autobús. ¿Qué pasó primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "El niño espera el autobús",
+      "pista": "Antes de subir al autobús, tiene que llegar a la parada.",
+      "explicacion": "Primero espera el autobús, luego se sube y al final llega a la escuela.",
+      "opciones": [
+        {
+          "texto": "El niño sube al autobús",
+          "es_correcta": false
+        },
+        {
+          "texto": "El niño espera el autobús",
+          "es_correcta": true
+        },
+        {
+          "texto": "El niño llega a la escuela",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N10-P015",
+      "enunciado": "Mía infla un globo. Mía amarra el globo. Mía juega con el globo. ¿Qué pasó en medio?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Mía amarra el globo",
+      "pista": "Después de llenarlo de aire, hay que cerrarlo para que no se escape.",
+      "explicacion": "Primero infla el globo, en medio lo amarra y al final juega con él.",
+      "opciones": [
+        {
+          "texto": "Mía infla un globo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mía juega con el globo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mía amarra el globo",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

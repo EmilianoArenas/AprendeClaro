@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N07-P001",
+      "enunciado": "¿Cómo se dice «cabeza» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Head",
+      "pista": "Es la parte de arriba de tu cuerpo, donde está tu cabello.",
+      "explicacion": "Cabeza se dice head (se pronuncia «jed»).",
+      "opciones": [
+        {
+          "texto": "Head",
+          "es_correcta": true
+        },
+        {
+          "texto": "Hand",
+          "es_correcta": false
+        },
+        {
+          "texto": "Foot",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P002",
+      "enunciado": "¿Cómo se dice «mano» en inglés? ✋",
+      "tipo": "multiple",
+      "respuesta_esperada": "Hand",
+      "pista": "Tiene cinco dedos.",
+      "explicacion": "Mano se dice hand (se pronuncia «jand»).",
+      "opciones": [
+        {
+          "texto": "Head",
+          "es_correcta": false
+        },
+        {
+          "texto": "Hand",
+          "es_correcta": true
+        },
+        {
+          "texto": "Nose",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P003",
+      "enunciado": "¿Qué significa «eyes»? 👀",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ojos",
+      "pista": "Los usas para ver.",
+      "explicacion": "Eyes quiere decir ojos (se pronuncia «áis»).",
+      "opciones": [
+        {
+          "texto": "Orejas",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pies",
+          "es_correcta": false
+        },
+        {
+          "texto": "Ojos",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P004",
+      "enunciado": "¿Qué significa «nose»? 👃",
+      "tipo": "multiple",
+      "respuesta_esperada": "Nariz",
+      "pista": "La usas para oler las flores.",
+      "explicacion": "Nose quiere decir nariz (se pronuncia «nóus»).",
+      "opciones": [
+        {
+          "texto": "Nariz",
+          "es_correcta": true
+        },
+        {
+          "texto": "Boca",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mano",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P005",
+      "enunciado": "¿Qué significa «mouth»? 👄",
+      "tipo": "multiple",
+      "respuesta_esperada": "Boca",
+      "pista": "La usas para comer y para hablar.",
+      "explicacion": "Mouth quiere decir boca (se pronuncia «máuz»).",
+      "opciones": [
+        {
+          "texto": "Ojos",
+          "es_correcta": false
+        },
+        {
+          "texto": "Boca",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pelo",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P006",
+      "enunciado": "¿Qué significa «ears»? 👂",
+      "tipo": "multiple",
+      "respuesta_esperada": "Orejas",
+      "pista": "Las usas para escuchar.",
+      "explicacion": "Ears quiere decir orejas (se pronuncia «írs»).",
+      "opciones": [
+        {
+          "texto": "Ojos",
+          "es_correcta": false
+        },
+        {
+          "texto": "Dedos",
+          "es_correcta": false
+        },
+        {
+          "texto": "Orejas",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P007",
+      "enunciado": "¿Cómo se dice «pie» en inglés? 🦶",
+      "tipo": "multiple",
+      "respuesta_esperada": "Foot",
+      "pista": "Lo usas para caminar y patear la pelota.",
+      "explicacion": "Pie se dice foot (se pronuncia «fut»).",
+      "opciones": [
+        {
+          "texto": "Foot",
+          "es_correcta": true
+        },
+        {
+          "texto": "Hand",
+          "es_correcta": false
+        },
+        {
+          "texto": "Arm",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P008",
+      "enunciado": "¿Qué significa «arm»? 💪",
+      "tipo": "multiple",
+      "respuesta_esperada": "Brazo",
+      "pista": "Lo usas para abrazar y cargar cosas.",
+      "explicacion": "Arm quiere decir brazo (se pronuncia «arm»).",
+      "opciones": [
+        {
+          "texto": "Pierna",
+          "es_correcta": false
+        },
+        {
+          "texto": "Brazo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Cabeza",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P009",
+      "enunciado": "¿Qué significa «leg»? 🦵",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pierna",
+      "pista": "La usas para caminar y saltar.",
+      "explicacion": "Leg quiere decir pierna (se pronuncia «leg»).",
+      "opciones": [
+        {
+          "texto": "Brazo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mano",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pierna",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P010",
+      "enunciado": "¿Qué significa «hair»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Cabello",
+      "pista": "Te lo peinas en la mañana.",
+      "explicacion": "Hair quiere decir cabello (se pronuncia «jer»).",
+      "opciones": [
+        {
+          "texto": "Cabello",
+          "es_correcta": true
+        },
+        {
+          "texto": "Nariz",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pie",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P011",
+      "enunciado": "¿Con qué ves? Elige en inglés.",
+      "tipo": "multiple",
+      "respuesta_esperada": "Eyes",
+      "pista": "Piensa primero en español: vemos con los ojos.",
+      "explicacion": "Vemos con los ojos, y ojos se dice eyes.",
+      "opciones": [
+        {
+          "texto": "Ears",
+          "es_correcta": false
+        },
+        {
+          "texto": "Eyes",
+          "es_correcta": true
+        },
+        {
+          "texto": "Feet",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P012",
+      "enunciado": "¿Con qué escuchas? Elige en inglés.",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ears",
+      "pista": "Piensa primero en español: escuchamos con las orejas.",
+      "explicacion": "Escuchamos con las orejas, y orejas se dice ears.",
+      "opciones": [
+        {
+          "texto": "Mouth",
+          "es_correcta": false
+        },
+        {
+          "texto": "Hands",
+          "es_correcta": false
+        },
+        {
+          "texto": "Ears",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P013",
+      "enunciado": "¿Cómo se dicen los «dedos» de la mano en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Fingers",
+      "pista": "Tienes cinco en cada mano.",
+      "explicacion": "Los dedos de la mano se dicen fingers (se pronuncia «finguers»).",
+      "opciones": [
+        {
+          "texto": "Fingers",
+          "es_correcta": true
+        },
+        {
+          "texto": "Toes",
+          "es_correcta": false
+        },
+        {
+          "texto": "Teeth",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P014",
+      "enunciado": "¿Qué significa «teeth»? 🦷",
+      "tipo": "multiple",
+      "respuesta_esperada": "Dientes",
+      "pista": "Los lavas con cepillo después de comer.",
+      "explicacion": "Teeth quiere decir dientes (se pronuncia «tiz»).",
+      "opciones": [
+        {
+          "texto": "Dedos",
+          "es_correcta": false
+        },
+        {
+          "texto": "Dientes",
+          "es_correcta": true
+        },
+        {
+          "texto": "Ojos",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N07-P015",
+      "enunciado": "Toca tu «nose». ¿Qué parte tocas?",
+      "tipo": "multiple",
+      "respuesta_esperada": "La nariz",
+      "pista": "Es la parte de tu cara que usas para oler.",
+      "explicacion": "Nose quiere decir nariz: tocaste tu nariz.",
+      "opciones": [
+        {
+          "texto": "La rodilla",
+          "es_correcta": false
+        },
+        {
+          "texto": "El codo",
+          "es_correcta": false
+        },
+        {
+          "texto": "La nariz",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N04-P001",
+      "enunciado": "¿Qué animal dice muu?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Vaca 🐄",
+      "pista": "Es un animal grande de la granja que nos da leche.",
+      "explicacion": "La vaca dice muu y nos da leche.",
+      "opciones": [
+        {
+          "texto": "Vaca 🐄",
+          "es_correcta": true
+        },
+        {
+          "texto": "Perro 🐶",
+          "es_correcta": false
+        },
+        {
+          "texto": "Gato 🐱",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P002",
+      "enunciado": "¿Dónde vive un pez?",
+      "tipo": "multiple",
+      "respuesta_esperada": "En el agua 🌊",
+      "pista": "Los peces nadan todo el tiempo.",
+      "explicacion": "El pez vive en el agua, donde puede nadar.",
+      "opciones": [
+        {
+          "texto": "En un árbol 🌳",
+          "es_correcta": false
+        },
+        {
+          "texto": "En el agua 🌊",
+          "es_correcta": true
+        },
+        {
+          "texto": "En una cueva",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P003",
+      "enunciado": "¿Con qué te lavas los dientes? 🦷",
+      "tipo": "multiple",
+      "respuesta_esperada": "Con un cepillo",
+      "pista": "Lo usas en el baño, en la mañana y en la noche, con pasta.",
+      "explicacion": "Nos lavamos los dientes con un cepillo y pasta.",
+      "opciones": [
+        {
+          "texto": "Con una cuchara",
+          "es_correcta": false
+        },
+        {
+          "texto": "Con un lápiz",
+          "es_correcta": false
+        },
+        {
+          "texto": "Con un cepillo",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P004",
+      "enunciado": "¿Qué usamos para saber la hora?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Un reloj ⏰",
+      "pista": "Tiene manecillas o números y hace tic tac.",
+      "explicacion": "El reloj nos dice la hora.",
+      "opciones": [
+        {
+          "texto": "Un reloj ⏰",
+          "es_correcta": true
+        },
+        {
+          "texto": "Una silla",
+          "es_correcta": false
+        },
+        {
+          "texto": "Un plato",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P005",
+      "enunciado": "¿Qué fruta es amarilla y larga?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Plátano 🍌",
+      "pista": "A los monos les encanta comerla.",
+      "explicacion": "El plátano es amarillo y largo.",
+      "opciones": [
+        {
+          "texto": "Fresa 🍓",
+          "es_correcta": false
+        },
+        {
+          "texto": "Plátano 🍌",
+          "es_correcta": true
+        },
+        {
+          "texto": "Uva 🍇",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P006",
+      "enunciado": "¿Qué usamos cuando llueve? 🌧️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Un paraguas ☂️",
+      "pista": "Lo abres sobre tu cabeza para no mojarte.",
+      "explicacion": "El paraguas nos cubre de la lluvia.",
+      "opciones": [
+        {
+          "texto": "Unos lentes de sol 🕶️",
+          "es_correcta": false
+        },
+        {
+          "texto": "Un traje de baño",
+          "es_correcta": false
+        },
+        {
+          "texto": "Un paraguas ☂️",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P007",
+      "enunciado": "¿Qué animal tiene trompa?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Elefante 🐘",
+      "pista": "Es muy grande, gris y tiene orejas enormes.",
+      "explicacion": "El elefante tiene una trompa larga.",
+      "opciones": [
+        {
+          "texto": "Elefante 🐘",
+          "es_correcta": true
+        },
+        {
+          "texto": "Jirafa 🦒",
+          "es_correcta": false
+        },
+        {
+          "texto": "León 🦁",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P008",
+      "enunciado": "¿En qué parte de la casa dormimos?",
+      "tipo": "multiple",
+      "respuesta_esperada": "En la recámara 🛏️",
+      "pista": "Ahí está tu cama.",
+      "explicacion": "Dormimos en la recámara, donde está la cama.",
+      "opciones": [
+        {
+          "texto": "En la cocina",
+          "es_correcta": false
+        },
+        {
+          "texto": "En la recámara 🛏️",
+          "es_correcta": true
+        },
+        {
+          "texto": "En el baño",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P009",
+      "enunciado": "¿Qué es lo contrario de grande?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pequeño",
+      "pista": "Piensa en un elefante y una hormiga. ¿Cómo es la hormiga?",
+      "explicacion": "Lo contrario de grande es pequeño, como una hormiga.",
+      "opciones": [
+        {
+          "texto": "Alto",
+          "es_correcta": false
+        },
+        {
+          "texto": "Largo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pequeño",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P010",
+      "enunciado": "¿Qué es lo contrario de frío? 🥶",
+      "tipo": "multiple",
+      "respuesta_esperada": "Caliente",
+      "pista": "Piensa en cómo está la sopa recién hecha.",
+      "explicacion": "Lo contrario de frío es caliente, como el sol o la sopa.",
+      "opciones": [
+        {
+          "texto": "Caliente",
+          "es_correcta": true
+        },
+        {
+          "texto": "Mojado",
+          "es_correcta": false
+        },
+        {
+          "texto": "Suave",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P011",
+      "enunciado": "¿Quién nos cura cuando estamos enfermos?",
+      "tipo": "multiple",
+      "respuesta_esperada": "El doctor 🩺",
+      "pista": "Lo visitas en su consultorio y te revisa con cuidado.",
+      "explicacion": "El doctor nos revisa y nos ayuda a sanar.",
+      "opciones": [
+        {
+          "texto": "El panadero",
+          "es_correcta": false
+        },
+        {
+          "texto": "El doctor 🩺",
+          "es_correcta": true
+        },
+        {
+          "texto": "El bombero",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P012",
+      "enunciado": "¿Qué usamos para cortar papel?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tijeras ✂️",
+      "pista": "Tienen dos hojas que se abren y se cierran.",
+      "explicacion": "Las tijeras sirven para cortar papel.",
+      "opciones": [
+        {
+          "texto": "Pegamento",
+          "es_correcta": false
+        },
+        {
+          "texto": "Borrador",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tijeras ✂️",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P013",
+      "enunciado": "¿De qué color es el cielo en un día soleado?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Azul",
+      "pista": "Sal y mira hacia arriba en un día bonito.",
+      "explicacion": "En un día soleado, el cielo es azul.",
+      "opciones": [
+        {
+          "texto": "Azul",
+          "es_correcta": true
+        },
+        {
+          "texto": "Verde",
+          "es_correcta": false
+        },
+        {
+          "texto": "Rojo",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P014",
+      "enunciado": "¿Qué animal hace su casa en un panal? 🍯",
+      "tipo": "multiple",
+      "respuesta_esperada": "La abeja 🐝",
+      "pista": "Es pequeña, zumba y hace miel.",
+      "explicacion": "La abeja vive en un panal y hace miel.",
+      "opciones": [
+        {
+          "texto": "La vaca 🐄",
+          "es_correcta": false
+        },
+        {
+          "texto": "La abeja 🐝",
+          "es_correcta": true
+        },
+        {
+          "texto": "El pez 🐟",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N04-P015",
+      "enunciado": "¿Qué ropa te pones en los pies?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Calcetines 🧦",
+      "pista": "Te los pones antes de los zapatos.",
+      "explicacion": "Los calcetines se ponen en los pies, antes de los zapatos.",
+      "opciones": [
+        {
+          "texto": "Gorra 🧢",
+          "es_correcta": false
+        },
+        {
+          "texto": "Bufanda 🧣",
+          "es_correcta": false
+        },
+        {
+          "texto": "Calcetines 🧦",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

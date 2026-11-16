@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N02-P001",
+      "enunciado": "¿Cómo se dice «uno» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "One",
+      "pista": "Es el primer número cuando cuentas.",
+      "explicacion": "Uno se dice one (se pronuncia «uán»).",
+      "opciones": [
+        {
+          "texto": "One",
+          "es_correcta": true
+        },
+        {
+          "texto": "Two",
+          "es_correcta": false
+        },
+        {
+          "texto": "Three",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P002",
+      "enunciado": "¿Cómo se dice «dos» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Two",
+      "pista": "Es el número de ojos que tienes.",
+      "explicacion": "Dos se dice two (se pronuncia «tu»).",
+      "opciones": [
+        {
+          "texto": "One",
+          "es_correcta": false
+        },
+        {
+          "texto": "Two",
+          "es_correcta": true
+        },
+        {
+          "texto": "Ten",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P003",
+      "enunciado": "¿Cómo se dice «tres» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Three",
+      "pista": "Es el número de lados de un triángulo.",
+      "explicacion": "Tres se dice three (se pronuncia «zri»).",
+      "opciones": [
+        {
+          "texto": "Tree",
+          "es_correcta": false
+        },
+        {
+          "texto": "Four",
+          "es_correcta": false
+        },
+        {
+          "texto": "Three",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P004",
+      "enunciado": "¿Qué número es «four»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "4",
+      "pista": "Es el número de patas de un perro.",
+      "explicacion": "Four es el 4 (se pronuncia «for»).",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": true
+        },
+        {
+          "texto": "5",
+          "es_correcta": false
+        },
+        {
+          "texto": "2",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P005",
+      "enunciado": "¿Qué número es «five»? 🖐️",
+      "tipo": "multiple",
+      "respuesta_esperada": "5",
+      "pista": "Abre una mano y cuenta todos tus dedos.",
+      "explicacion": "Five es el 5 (se pronuncia «fáiv»).",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "5",
+          "es_correcta": true
+        },
+        {
+          "texto": "9",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P006",
+      "enunciado": "¿Cómo se dice «seis» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Six",
+      "pista": "Se parece a «seis» y tiene tres letras.",
+      "explicacion": "Seis se dice six (se pronuncia «siks»).",
+      "opciones": [
+        {
+          "texto": "Seven",
+          "es_correcta": false
+        },
+        {
+          "texto": "Five",
+          "es_correcta": false
+        },
+        {
+          "texto": "Six",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P007",
+      "enunciado": "¿Qué número es «seven»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "7",
+      "pista": "Es el número de días de la semana.",
+      "explicacion": "Seven es el 7 (se pronuncia «séven»).",
+      "opciones": [
+        {
+          "texto": "7",
+          "es_correcta": true
+        },
+        {
+          "texto": "6",
+          "es_correcta": false
+        },
+        {
+          "texto": "11",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P008",
+      "enunciado": "¿Cómo se dice «ocho» en inglés? 🐙",
+      "tipo": "multiple",
+      "respuesta_esperada": "Eight",
+      "pista": "Es el número de brazos de un pulpo.",
+      "explicacion": "Ocho se dice eight (se pronuncia «éit»).",
+      "opciones": [
+        {
+          "texto": "Eighteen",
+          "es_correcta": false
+        },
+        {
+          "texto": "Eight",
+          "es_correcta": true
+        },
+        {
+          "texto": "Nine",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P009",
+      "enunciado": "¿Qué número es «nine»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "9",
+      "pista": "Va justo antes del diez.",
+      "explicacion": "Nine es el 9 (se pronuncia «náin»).",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": false
+        },
+        {
+          "texto": "8",
+          "es_correcta": false
+        },
+        {
+          "texto": "9",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P010",
+      "enunciado": "¿Cómo se dice «diez» en inglés? 🙌",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ten",
+      "pista": "Son todos los dedos de tus dos manos.",
+      "explicacion": "Diez se dice ten (se pronuncia «ten»).",
+      "opciones": [
+        {
+          "texto": "Ten",
+          "es_correcta": true
+        },
+        {
+          "texto": "Two",
+          "es_correcta": false
+        },
+        {
+          "texto": "One",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P011",
+      "enunciado": "¿Cuántas estrellas hay? ⭐⭐⭐ Elige el número en inglés.",
+      "tipo": "multiple",
+      "respuesta_esperada": "Three",
+      "pista": "Cuenta las estrellas en español y luego busca ese número en inglés.",
+      "explicacion": "Hay tres estrellas, y tres se dice three.",
+      "opciones": [
+        {
+          "texto": "Two",
+          "es_correcta": false
+        },
+        {
+          "texto": "Three",
+          "es_correcta": true
+        },
+        {
+          "texto": "Four",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P012",
+      "enunciado": "¿Cuántos globos hay? 🎈🎈 Elige el número en inglés.",
+      "tipo": "multiple",
+      "respuesta_esperada": "Two",
+      "pista": "Cuenta los globos y piensa cómo se dice ese número en inglés.",
+      "explicacion": "Hay dos globos, y dos se dice two.",
+      "opciones": [
+        {
+          "texto": "Ten",
+          "es_correcta": false
+        },
+        {
+          "texto": "One",
+          "es_correcta": false
+        },
+        {
+          "texto": "Two",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P013",
+      "enunciado": "¿Cuántas manzanas hay? 🍎🍎🍎🍎🍎 Elige el número en inglés.",
+      "tipo": "multiple",
+      "respuesta_esperada": "Five",
+      "pista": "Toca cada manzana mientras cuentas.",
+      "explicacion": "Hay cinco manzanas, y cinco se dice five.",
+      "opciones": [
+        {
+          "texto": "Five",
+          "es_correcta": true
+        },
+        {
+          "texto": "Four",
+          "es_correcta": false
+        },
+        {
+          "texto": "Six",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P014",
+      "enunciado": "One, two, three… ¿qué número sigue?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Four",
+      "pista": "Cuenta en español: uno, dos, tres… ¿cuál sigue?",
+      "explicacion": "Después de three viene four, el cuatro.",
+      "opciones": [
+        {
+          "texto": "Five",
+          "es_correcta": false
+        },
+        {
+          "texto": "Four",
+          "es_correcta": true
+        },
+        {
+          "texto": "Ten",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N02-P015",
+      "enunciado": "¿Qué número va antes de «ten»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Nine",
+      "pista": "Ten es el diez. ¿Qué número va antes del diez?",
+      "explicacion": "Antes de ten va nine, el nueve.",
+      "opciones": [
+        {
+          "texto": "Eight",
+          "es_correcta": false
+        },
+        {
+          "texto": "Eleven",
+          "es_correcta": false
+        },
+        {
+          "texto": "Nine",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

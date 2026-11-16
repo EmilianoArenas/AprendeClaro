@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N05-P001",
+      "enunciado": "¿Cómo se dice «mamá» en inglés? 👩",
+      "tipo": "multiple",
+      "respuesta_esperada": "Mom",
+      "pista": "Se parece a «mamá», pero más cortita.",
+      "explicacion": "Mamá se dice mom (se pronuncia «mam»).",
+      "opciones": [
+        {
+          "texto": "Mom",
+          "es_correcta": true
+        },
+        {
+          "texto": "Dad",
+          "es_correcta": false
+        },
+        {
+          "texto": "Baby",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P002",
+      "enunciado": "¿Cómo se dice «papá» en inglés? 👨",
+      "tipo": "multiple",
+      "respuesta_esperada": "Dad",
+      "pista": "Es una palabra corta que empieza y termina con la misma letra.",
+      "explicacion": "Papá se dice dad (se pronuncia «dad»).",
+      "opciones": [
+        {
+          "texto": "Mom",
+          "es_correcta": false
+        },
+        {
+          "texto": "Dad",
+          "es_correcta": true
+        },
+        {
+          "texto": "Brother",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P003",
+      "enunciado": "¿Qué significa «sister»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Hermana",
+      "pista": "Es una niña que tiene los mismos papás que tú.",
+      "explicacion": "Sister quiere decir hermana (se pronuncia «síster»).",
+      "opciones": [
+        {
+          "texto": "Abuela",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tía",
+          "es_correcta": false
+        },
+        {
+          "texto": "Hermana",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P004",
+      "enunciado": "¿Qué significa «brother»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Hermano",
+      "pista": "Es un niño que tiene los mismos papás que tú.",
+      "explicacion": "Brother quiere decir hermano (se pronuncia «bróder»).",
+      "opciones": [
+        {
+          "texto": "Hermano",
+          "es_correcta": true
+        },
+        {
+          "texto": "Papá",
+          "es_correcta": false
+        },
+        {
+          "texto": "Primo",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P005",
+      "enunciado": "¿Qué significa «grandma»? 👵",
+      "tipo": "multiple",
+      "respuesta_esperada": "Abuela",
+      "pista": "Es la mamá de tu mamá o de tu papá.",
+      "explicacion": "Grandma quiere decir abuela (se pronuncia «grándma»).",
+      "opciones": [
+        {
+          "texto": "Mamá",
+          "es_correcta": false
+        },
+        {
+          "texto": "Abuela",
+          "es_correcta": true
+        },
+        {
+          "texto": "Hermana",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P006",
+      "enunciado": "¿Qué significa «grandpa»? 👴",
+      "tipo": "multiple",
+      "respuesta_esperada": "Abuelo",
+      "pista": "Es el papá de tu mamá o de tu papá.",
+      "explicacion": "Grandpa quiere decir abuelo (se pronuncia «grándpa»).",
+      "opciones": [
+        {
+          "texto": "Papá",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tío",
+          "es_correcta": false
+        },
+        {
+          "texto": "Abuelo",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P007",
+      "enunciado": "¿Cómo se dice «bebé» en inglés? 👶",
+      "tipo": "multiple",
+      "respuesta_esperada": "Baby",
+      "pista": "Se parece mucho a «bebé».",
+      "explicacion": "Bebé se dice baby (se pronuncia «béibi»).",
+      "opciones": [
+        {
+          "texto": "Baby",
+          "es_correcta": true
+        },
+        {
+          "texto": "Boy",
+          "es_correcta": false
+        },
+        {
+          "texto": "Dad",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P008",
+      "enunciado": "¿Qué significa «family»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Familia",
+      "pista": "Se parece mucho a una palabra en español.",
+      "explicacion": "Family quiere decir familia (se pronuncia «fámili»).",
+      "opciones": [
+        {
+          "texto": "Escuela",
+          "es_correcta": false
+        },
+        {
+          "texto": "Familia",
+          "es_correcta": true
+        },
+        {
+          "texto": "Casa",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P009",
+      "enunciado": "¿Cómo se dice «hermana» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Sister",
+      "pista": "Brother es hermano. Busca la otra palabra.",
+      "explicacion": "Hermana se dice sister.",
+      "opciones": [
+        {
+          "texto": "Brother",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mom",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sister",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P010",
+      "enunciado": "¿Cómo se dice «abuelo» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Grandpa",
+      "pista": "Empieza con grand y termina parecido a papá.",
+      "explicacion": "Abuelo se dice grandpa.",
+      "opciones": [
+        {
+          "texto": "Grandpa",
+          "es_correcta": true
+        },
+        {
+          "texto": "Grandma",
+          "es_correcta": false
+        },
+        {
+          "texto": "Dad",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P011",
+      "enunciado": "La mamá de tu mamá es tu… ¿cómo se dice en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Grandma",
+      "pista": "Piensa primero cómo se dice en español: es tu abuela.",
+      "explicacion": "La mamá de tu mamá es tu abuela: grandma.",
+      "opciones": [
+        {
+          "texto": "Sister",
+          "es_correcta": false
+        },
+        {
+          "texto": "Grandma",
+          "es_correcta": true
+        },
+        {
+          "texto": "Baby",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P012",
+      "enunciado": "¿Qué significa «I love you»? ❤️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Te quiero",
+      "pista": "Se lo dices a tu familia para mostrar cariño.",
+      "explicacion": "I love you quiere decir te quiero (se pronuncia «ái lov iú»).",
+      "opciones": [
+        {
+          "texto": "Buenos días",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tengo hambre",
+          "es_correcta": false
+        },
+        {
+          "texto": "Te quiero",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P013",
+      "enunciado": "¿Cómo se dice «tía» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Aunt",
+      "pista": "Uncle es tío. ¿Cuál será tía?",
+      "explicacion": "Tía se dice aunt (se pronuncia «ant»).",
+      "opciones": [
+        {
+          "texto": "Aunt",
+          "es_correcta": true
+        },
+        {
+          "texto": "Uncle",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sister",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P014",
+      "enunciado": "¿Qué significa «uncle»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tío",
+      "pista": "Es el hermano de tu mamá o de tu papá.",
+      "explicacion": "Uncle quiere decir tío (se pronuncia «ánkol»).",
+      "opciones": [
+        {
+          "texto": "Abuelo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tío",
+          "es_correcta": true
+        },
+        {
+          "texto": "Hermano",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N05-P015",
+      "enunciado": "¿Qué significa «cousin»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Primo",
+      "pista": "Es el hijo de tu tío o de tu tía.",
+      "explicacion": "Cousin quiere decir primo o prima (se pronuncia «cásin»).",
+      "opciones": [
+        {
+          "texto": "Tío",
+          "es_correcta": false
+        },
+        {
+          "texto": "Bebé",
+          "es_correcta": false
+        },
+        {
+          "texto": "Primo",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

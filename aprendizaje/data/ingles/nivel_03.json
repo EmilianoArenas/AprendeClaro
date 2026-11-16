@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N03-P001",
+      "enunciado": "¿Cómo se dice «rojo» en inglés? 🔴",
+      "tipo": "multiple",
+      "respuesta_esperada": "Red",
+      "pista": "Piensa en el color de una fresa.",
+      "explicacion": "Rojo se dice red (se pronuncia «red»).",
+      "opciones": [
+        {
+          "texto": "Red",
+          "es_correcta": true
+        },
+        {
+          "texto": "Blue",
+          "es_correcta": false
+        },
+        {
+          "texto": "Green",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P002",
+      "enunciado": "¿Cómo se dice «azul» en inglés? 🔵",
+      "tipo": "multiple",
+      "respuesta_esperada": "Blue",
+      "pista": "Es el color del cielo y del mar.",
+      "explicacion": "Azul se dice blue (se pronuncia «blu»).",
+      "opciones": [
+        {
+          "texto": "Black",
+          "es_correcta": false
+        },
+        {
+          "texto": "Blue",
+          "es_correcta": true
+        },
+        {
+          "texto": "Yellow",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P003",
+      "enunciado": "¿Cómo se dice «verde» en inglés? 🟢",
+      "tipo": "multiple",
+      "respuesta_esperada": "Green",
+      "pista": "Es el color del pasto y de las hojas.",
+      "explicacion": "Verde se dice green (se pronuncia «grin»).",
+      "opciones": [
+        {
+          "texto": "Gray",
+          "es_correcta": false
+        },
+        {
+          "texto": "Red",
+          "es_correcta": false
+        },
+        {
+          "texto": "Green",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P004",
+      "enunciado": "¿Cómo se dice «amarillo» en inglés? 🟡",
+      "tipo": "multiple",
+      "respuesta_esperada": "Yellow",
+      "pista": "Es el color del sol y del plátano.",
+      "explicacion": "Amarillo se dice yellow (se pronuncia «iélou»).",
+      "opciones": [
+        {
+          "texto": "Yellow",
+          "es_correcta": true
+        },
+        {
+          "texto": "Purple",
+          "es_correcta": false
+        },
+        {
+          "texto": "White",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P005",
+      "enunciado": "¿Qué color es «black»? ⚫",
+      "tipo": "multiple",
+      "respuesta_esperada": "Negro",
+      "pista": "Es el color de la noche sin estrellas.",
+      "explicacion": "Black quiere decir negro (se pronuncia «blak»).",
+      "opciones": [
+        {
+          "texto": "Blanco",
+          "es_correcta": false
+        },
+        {
+          "texto": "Negro",
+          "es_correcta": true
+        },
+        {
+          "texto": "Café",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P006",
+      "enunciado": "¿Qué color es «white»? ⚪",
+      "tipo": "multiple",
+      "respuesta_esperada": "Blanco",
+      "pista": "Es el color de la nieve y de la leche.",
+      "explicacion": "White quiere decir blanco (se pronuncia «uáit»).",
+      "opciones": [
+        {
+          "texto": "Negro",
+          "es_correcta": false
+        },
+        {
+          "texto": "Rosa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Blanco",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P007",
+      "enunciado": "¿Qué color es «pink»? 🩷",
+      "tipo": "multiple",
+      "respuesta_esperada": "Rosa",
+      "pista": "Es el color de los flamencos.",
+      "explicacion": "Pink quiere decir rosa (se pronuncia «pink»).",
+      "opciones": [
+        {
+          "texto": "Rosa",
+          "es_correcta": true
+        },
+        {
+          "texto": "Morado",
+          "es_correcta": false
+        },
+        {
+          "texto": "Verde",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P008",
+      "enunciado": "¿Qué color es «orange»? 🟠",
+      "tipo": "multiple",
+      "respuesta_esperada": "Naranja",
+      "pista": "Tiene el mismo nombre que una fruta redonda y jugosa.",
+      "explicacion": "Orange quiere decir naranja (se pronuncia «óranch»).",
+      "opciones": [
+        {
+          "texto": "Amarillo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Naranja",
+          "es_correcta": true
+        },
+        {
+          "texto": "Rojo",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P009",
+      "enunciado": "¿Qué color es «purple»? 🟣",
+      "tipo": "multiple",
+      "respuesta_esperada": "Morado",
+      "pista": "Es el color de las uvas oscuras.",
+      "explicacion": "Purple quiere decir morado (se pronuncia «pérpol»).",
+      "opciones": [
+        {
+          "texto": "Rosa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Azul",
+          "es_correcta": false
+        },
+        {
+          "texto": "Morado",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P010",
+      "enunciado": "¿Qué color es «brown»? 🟤",
+      "tipo": "multiple",
+      "respuesta_esperada": "Café",
+      "pista": "Es el color del chocolate y de la tierra.",
+      "explicacion": "Brown quiere decir café (se pronuncia «bráun»).",
+      "opciones": [
+        {
+          "texto": "Café",
+          "es_correcta": true
+        },
+        {
+          "texto": "Gris",
+          "es_correcta": false
+        },
+        {
+          "texto": "Negro",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P011",
+      "enunciado": "¿Qué color en inglés tiene el pasto? 🌿",
+      "tipo": "multiple",
+      "respuesta_esperada": "Green",
+      "pista": "Piensa en el color del pasto en español y busca su nombre en inglés.",
+      "explicacion": "El pasto es verde, y verde se dice green.",
+      "opciones": [
+        {
+          "texto": "Blue",
+          "es_correcta": false
+        },
+        {
+          "texto": "Green",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pink",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P012",
+      "enunciado": "¿Qué color en inglés tiene el sol? ☀️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Yellow",
+      "pista": "Piensa en el color del sol en español.",
+      "explicacion": "El sol es amarillo, y amarillo se dice yellow.",
+      "opciones": [
+        {
+          "texto": "Black",
+          "es_correcta": false
+        },
+        {
+          "texto": "Purple",
+          "es_correcta": false
+        },
+        {
+          "texto": "Yellow",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P013",
+      "enunciado": "¿Qué color en inglés tiene el cielo de día?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Blue",
+      "pista": "Mira hacia arriba en un día bonito.",
+      "explicacion": "El cielo es azul, y azul se dice blue.",
+      "opciones": [
+        {
+          "texto": "Blue",
+          "es_correcta": true
+        },
+        {
+          "texto": "Brown",
+          "es_correcta": false
+        },
+        {
+          "texto": "Orange",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P014",
+      "enunciado": "¿Qué color en inglés tiene la nieve? ❄️",
+      "tipo": "multiple",
+      "respuesta_esperada": "White",
+      "pista": "La nieve es del mismo color que la leche.",
+      "explicacion": "La nieve es blanca, y blanco se dice white.",
+      "opciones": [
+        {
+          "texto": "Red",
+          "es_correcta": false
+        },
+        {
+          "texto": "White",
+          "es_correcta": true
+        },
+        {
+          "texto": "Green",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N03-P015",
+      "enunciado": "¿Qué color en inglés tiene un elefante? 🐘",
+      "tipo": "multiple",
+      "respuesta_esperada": "Gray",
+      "pista": "Piensa en el color de un elefante en español.",
+      "explicacion": "El elefante es gris, y gris se dice gray (se pronuncia «gréi»).",
+      "opciones": [
+        {
+          "texto": "Pink",
+          "es_correcta": false
+        },
+        {
+          "texto": "Yellow",
+          "es_correcta": false
+        },
+        {
+          "texto": "Gray",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

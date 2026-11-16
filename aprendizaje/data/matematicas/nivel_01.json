@@ -1,0 +1,251 @@
+{
+  "preguntas": [
+    {
+      "codigo": "MAT-N01-P001",
+      "enunciado": "¿Cuántas manzanas hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/1.png",
+      "respuesta_esperada": "3",
+      "explicacion": "Vamos a contarlas juntos: una, dos, tres. Hay 3 manzanas.",
+      "opciones": [
+        {
+          "texto": "2",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": true
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        }
+      ],
+      "pista": "¡Casi! Toca cada manzana con tu dedo mientras cuentas."
+    },
+    {
+      "codigo": "MAT-N01-P002",
+      "enunciado": "¿Cuántos soles hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/2.png",
+      "respuesta_esperada": "2",
+      "explicacion": "Contamos: uno, dos. Hay 2 soles.",
+      "opciones": [
+        {
+          "texto": "1",
+          "es_correcta": false
+        },
+        {
+          "texto": "2",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ],
+      "pista": "Señala cada sol con tu dedo y cuenta en voz alta."
+    },
+    {
+      "codigo": "MAT-N01-P003",
+      "enunciado": "¿Cuántas estrellas hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/3.png",
+      "respuesta_esperada": "5",
+      "explicacion": "Contamos juntos: una, dos, tres, cuatro, cinco. Hay 5 estrellas.",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "5",
+          "es_correcta": true
+        },
+        {
+          "texto": "6",
+          "es_correcta": false
+        }
+      ],
+      "pista": "Cuenta las estrellas una por una, sin saltarte ninguna."
+    },
+    {
+      "codigo": "MAT-N01-P004",
+      "enunciado": "¿Cuántos corazones hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/4.png",
+      "respuesta_esperada": "4",
+      "explicacion": "Contamos: uno, dos, tres, cuatro. Hay 4 corazones.",
+      "opciones": [
+        {
+          "texto": "3",
+          "es_correcta": false
+        },
+        {
+          "texto": "5",
+          "es_correcta": false
+        },
+        {
+          "texto": "4",
+          "es_correcta": true
+        }
+      ],
+      "pista": "¡Casi! Toca cada corazón y di un número para cada uno."
+    },
+    {
+      "codigo": "MAT-N01-P005",
+      "enunciado": "¿Cuántas flores hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/5.png",
+      "respuesta_esperada": "6",
+      "explicacion": "Contamos: una, dos, tres, cuatro, cinco, seis. Hay 6 flores.",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": false
+        },
+        {
+          "texto": "6",
+          "es_correcta": true
+        },
+        {
+          "texto": "7",
+          "es_correcta": false
+        }
+      ],
+      "pista": "Empieza por una flor y sigue hacia un lado, sin repetir ninguna."
+    },
+    {
+      "codigo": "MAT-N01-P006",
+      "enunciado": "¿Cuántos peces hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/6.png",
+      "respuesta_esperada": "1",
+      "explicacion": "Solo hay un pez nadando. Hay 1 pez.",
+      "opciones": [
+        {
+          "texto": "1",
+          "es_correcta": true
+        },
+        {
+          "texto": "2",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ],
+      "pista": "Mira con calma toda la imagen y busca cada pez."
+    },
+    {
+      "codigo": "MAT-N01-P007",
+      "enunciado": "¿Cuántos plátanos hay?",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/7.png",
+      "respuesta_esperada": "7",
+      "explicacion": "Arriba hay cuatro y abajo hay tres. Juntos son 7 plátanos.",
+      "opciones": [
+        {
+          "texto": "6",
+          "es_correcta": false
+        },
+        {
+          "texto": "7",
+          "es_correcta": true
+        },
+        {
+          "texto": "8",
+          "es_correcta": false
+        }
+      ],
+      "pista": "Cuenta primero los plátanos de arriba y luego sigue con los de abajo."
+    },
+    {
+      "codigo": "MAT-N01-P008",
+      "enunciado": "¿Cuántos globos hay? ",
+      "tipo": "multiple",
+      "imagen": "preguntas/matematicas/8.png",
+      "respuesta_esperada": "8",
+      "explicacion": "Contamos: uno, dos, tres, cuatro, cinco, seis, siete, ocho. Hay 8 globos.",
+      "opciones": [
+        {
+          "texto": "7",
+          "es_correcta": false
+        },
+        {
+          "texto": "9",
+          "es_correcta": false
+        },
+        {
+          "texto": "8",
+          "es_correcta": true
+        }
+      ],
+      "pista": "Cuenta los globos despacito, uno por uno."
+    },
+    {
+      "codigo": "MAT-N01-P009",
+      "enunciado": "¿Cuántas lunas hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/9.png",
+      "respuesta_esperada": "9",
+      "explicacion": "Contamos las lunas de una en una y llegamos al nueve. Hay 9 lunas.",
+      "pista": "Toca cada luna mientras cuentas y escribe el último número que dijiste."
+    },
+    {
+      "codigo": "MAT-N01-P010",
+      "enunciado": "¿Cuántas mariposas hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/10.png",
+      "respuesta_esperada": "10",
+      "explicacion": "Contamos de una en una hasta llegar a diez. Hay 10 mariposas.",
+      "pista": "Son varias: cuéntalas despacito y no te saltes ninguna."
+    },
+    {
+      "codigo": "MAT-N01-P011",
+      "enunciado": "¿Cuántos perros hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/11.png",
+      "respuesta_esperada": "4",
+      "explicacion": "Contamos: uno, dos, tres, cuatro. Hay 4 perros.",
+      "pista": "Señala cada perrito con tu dedo y cuenta en voz alta."
+    },
+    {
+      "codigo": "MAT-N01-P012",
+      "enunciado": "¿Cuántas pelotas hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/12.png",
+      "respuesta_esperada": "5",
+      "explicacion": "Contamos: una, dos, tres, cuatro, cinco. Hay 5 pelotas.",
+      "pista": "Cuenta las pelotas una por una y escribe cuántas son."
+    },
+    {
+      "codigo": "MAT-N01-P013",
+      "enunciado": "¿Cuántos ositos hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/13.png",
+      "respuesta_esperada": "3",
+      "explicacion": "Contamos: uno, dos, tres. Hay 3 ositos.",
+      "pista": "Toca cada osito con tu dedo mientras cuentas."
+    },
+    {
+      "codigo": "MAT-N01-P014",
+      "enunciado": "¿Cuántas cerezas hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/14.png",
+      "respuesta_esperada": "6",
+      "explicacion": "Contamos: una, dos, tres, cuatro, cinco, seis. Hay 6 cerezas.",
+      "pista": "Cuenta cada cereza con tu dedo, sin repetir ninguna."
+    },
+    {
+      "codigo": "MAT-N01-P015",
+      "enunciado": "¿Cuántos pollitos hay?",
+      "tipo": "texto",
+      "imagen": "preguntas/matematicas/15.png",
+      "respuesta_esperada": "3",
+      "explicacion": "Contamos: uno, dos, tres. Hay 3 pollitos.",
+      "pista": "Mira a cada pollito y cuéntalos de uno en uno."
+    }
+  ]
+}

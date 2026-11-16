@@ -1,0 +1,310 @@
+{
+  "preguntas": [
+    {
+      "codigo": "MAT-N05-P001",
+      "enunciado": "¿Cuánto es 4 + 1?",
+      "tipo": "multiple",
+      "respuesta_esperada": "5",
+      "pista": "Levanta un dedo en cada mano y cuéntalos juntos.",
+      "explicacion": "Uno y uno más son dos. 1 + 1 = 2.",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P002",
+      "enunciado": "¿Cuánto es 2 + 6?",
+      "tipo": "multiple",
+      "respuesta_esperada": "8",
+      "pista": "Empieza en el dos y cuenta uno más.",
+      "explicacion": "Si tienes dos y agregas uno, son tres. 2 + 1 = 3.",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "8",
+          "es_correcta": true
+        },
+        {
+          "texto": "7",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P003",
+      "enunciado": "¿Cuánto es 2 + 2?",
+      "tipo": "multiple",
+      "respuesta_esperada": "4",
+      "pista": "Pon dos dedos en una mano y dos en la otra. Cuéntalos todos.",
+      "explicacion": "Dos y dos más son cuatro. 2 + 2 = 4.",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        },
+        {
+          "texto": "4",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P004",
+      "enunciado": "¿Cuánto es 4 + 2?",
+      "tipo": "multiple",
+      "respuesta_esperada": "5",
+      "pista": "Empieza en el tres y cuenta dos más con tus dedos.",
+      "explicacion": "Tres, y contamos cuatro, cinco. 3 + 2 = 5.",
+      "opciones": [
+        {
+          "texto": "6",
+          "es_correcta": true
+        },
+        {
+          "texto": "7",
+          "es_correcta": false
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P005",
+      "enunciado": "¿Cuánto es 2 + 1?",
+      "tipo": "multiple",
+      "respuesta_esperada": "3",
+      "pista": "Una mano completa y un dedo más. ¿Cuántos son?",
+      "explicacion": "Cinco y uno más son seis. 5 + 1 = 6.",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": true
+        },
+        {
+          "texto": "5",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P006",
+      "enunciado": "Resuelve la suma de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/70.png",
+      "respuesta_esperada": "8",
+      "pista": "Sumar cero es como no agregar nada.",
+      "explicacion": "Si no agregamos nada, se queda igual. 0 + 4 = 4.",
+      "opciones": [
+        {
+          "texto": "0",
+          "es_correcta": false
+        },
+        {
+          "texto": "6",
+          "es_correcta": false
+        },
+        {
+          "texto": "8",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P007",
+      "enunciado": "Resuelve la suma de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/71.png",
+      "respuesta_esperada": "7",
+      "pista": "Empieza en el cuatro y cuenta tres más.",
+      "explicacion": "Cuatro, y contamos cinco, seis, siete. 4 + 3 = 7.",
+      "opciones": [
+        {
+          "texto": "7",
+          "es_correcta": true
+        },
+        {
+          "texto": "6",
+          "es_correcta": false
+        },
+        {
+          "texto": "8",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P008",
+      "enunciado": "Resuelve la suma de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/72.png",
+      "respuesta_esperada": "8",
+      "pista": "Empieza en el seis y cuenta dos más.",
+      "explicacion": "Seis, y contamos siete, ocho. 6 + 2 = 8.",
+      "opciones": [
+        {
+          "texto": "10",
+          "es_correcta": false
+        },
+        {
+          "texto": "9",
+          "es_correcta": true
+        },
+        {
+          "texto": "8",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P009",
+      "enunciado": "Resuelve la suma de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/73.png",
+      "respuesta_esperada": "10",
+      "pista": "Empieza en el siete y cuenta dos más.",
+      "explicacion": "Siete, y contamos ocho, nueve. 7 + 2 = 9.",
+      "opciones": [
+        {
+          "texto": "8",
+          "es_correcta": false
+        },
+        {
+          "texto": "9",
+          "es_correcta": false
+        },
+        {
+          "texto": "10",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P010",
+      "enunciado": "Resuelve la suma de la imagen",
+      "tipo": "texto",
+      "imagen":"preguntas/matematicas/74.png",
+      "respuesta_esperada": "10",
+      "pista": "Abre tus dos manos y cuenta todos los dedos.",
+      "explicacion": "Cinco y cinco son diez, como los dedos de tus dos manos. 5 + 5 = 10."
+    },
+    {
+      "codigo": "MAT-N05-P011",
+      "enunciado": "Resuelve la suma de la imagen",
+      "tipo": "texto",
+      "imagen":"preguntas/matematicas/75.png",
+      "respuesta_esperada": "6",
+      "pista": "Tres dedos en una mano y tres en la otra. Cuéntalos todos.",
+      "explicacion": "Tres y tres más son seis. 3 + 3 = 6.",
+      "opciones": []
+    },
+    {
+      "codigo": "MAT-N05-P012",
+      "enunciado": "Escribe el resultado de 4 + 4.",
+      "tipo": "texto",
+      "imagen":"preguntas/matematicas/76.png",
+      "respuesta_esperada": "8",
+      "pista": "Cuatro dedos en cada mano. ¿Cuántos son en total?",
+      "explicacion": "Cuatro y cuatro más son ocho. 4 + 4 = 8.",
+      "opciones": []
+    },
+    {
+      "codigo": "MAT-N05-P013",
+      "enunciado": "¿Qué resultado tiene 8 + 2?",
+      "tipo": "multiple",
+      "respuesta_esperada": "10",
+      "pista": "Empieza en el ocho y cuenta dos más.",
+      "explicacion": "Ocho, y contamos nueve, diez. 8 + 2 = 10.",
+      "opciones": [
+        {
+          "texto": "10",
+          "imagen": "preguntas/matematicas/80.png",
+          "es_correcta": true
+        },
+        {
+          "texto": "9",
+          "imagen": "preguntas/matematicas/28.png",
+          "es_correcta": false
+        },
+        {
+          "texto": "11",
+          "imagen": "preguntas/matematicas/81.png",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P014",
+      "enunciado": "¿Qué resultado tiene 9 + 3?",
+      "tipo": "multiple",
+      "respuesta_esperada": "12",
+      "pista": "Empieza en el nueve y cuenta tres más.",
+      "explicacion": "Nueve, y contamos diez, once, doce. 9 + 3 = 12.",
+      "opciones": [
+        {
+          "texto": "12",
+          "imagen": "preguntas/matematicas/84.png",
+          "es_correcta": true
+        },
+        {
+          "texto": "11",
+          "imagen": "preguntas/matematicas/81.png",
+          "es_correcta": false
+        },
+        {
+          "texto": "13",
+          "imagen": "preguntas/matematicas/85.png",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N05-P015",
+      "enunciado": "¿Qué resultado tiene 10 + 3?",
+      "tipo": "multiple",
+      "respuesta_esperada": "13",
+      "pista": "Empieza en el diez y cuenta tres más con tus dedos.",
+      "explicacion": "Diez, y contamos once, doce, trece. 10 + 3 = 13.",
+      "opciones": [
+        {
+          "texto": "13",
+          "imagen": "preguntas/matematicas/85.png",
+          "es_correcta": true
+        },
+        {
+          "texto": "12",
+          "imagen": "preguntas/matematicas/84.png",
+          "es_correcta": false
+        },
+        {
+          "texto": "9",
+          "imagen": "preguntas/matematicas/19.png",
+          "es_correcta": false
+        }
+      ]
+    }
+  ]
+}

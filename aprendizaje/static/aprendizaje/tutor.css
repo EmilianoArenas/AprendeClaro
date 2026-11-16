@@ -1,0 +1,601 @@
+
+.tutor-contenedor {
+    width: min(700px, 92%);
+    margin: 35px auto;
+    padding: 38px;
+    background: #fffdf7;
+    border: 2px solid #f3e5c9;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(95, 70, 40, 0.09);
+    box-sizing: border-box;
+    color: #493b32;
+}
+
+.tutor-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.tutor-icono {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff0c9;
+    border-radius: 22px;
+    font-size: 38px;
+}
+
+.tutor-encabezado h1 {
+    margin: 0 0 8px;
+    font-size: 40px;
+    font-weight: 800;
+    color: #493b32;
+}
+
+.tutor-encabezado p {
+    margin: 0;
+    color: #8d7d6d;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.tutor-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.tutor-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tutor-campo label {
+    color: #594638;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Campos de texto */
+
+.tutor-campo input,
+.tutor-campo select,
+.tutor-campo textarea {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 2px solid #eadfcf;
+    border-radius: 13px;
+    background: #ffffff;
+    color: #493b32;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.tutor-campo input:hover,
+.tutor-campo select:hover,
+.tutor-campo textarea:hover {
+    border-color: #e9bd7d;
+}
+
+.tutor-campo input:focus,
+.tutor-campo select:focus,
+.tutor-campo textarea:focus {
+    border-color: #e9a94e;
+    box-shadow: 0 0 0 4px rgba(233, 169, 78, 0.15);
+}
+
+.tutor-campo textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.tutor-campo input::placeholder,
+.tutor-campo textarea::placeholder {
+    color: #b5a99b;
+}
+
+/* Selector deshabilitado */
+
+.tutor-campo select:disabled {
+    background: #f1eee8;
+    color: #a49b91;
+    cursor: not-allowed;
+}
+
+.tutor-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 3px 0;
+}
+
+.tutor-dato {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px;
+    background: #fff4db;
+    border: 1px solid #f3e3c2;
+    border-radius: 16px;
+}
+
+.tutor-dato span {
+    font-size: 30px;
+}
+
+.tutor-dato div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tutor-dato small {
+    color: #a77a42;
+    font-size: 18px;
+    font-weight:900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tutor-dato strong {
+    color: #594638;
+    font-size: 15px;
+}
+
+
+
+.tutor-boton {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 15px;
+    background: #e9a94e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tutor-boton:hover {
+    background: #d99032;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(217, 144, 50, 0.23);
+}
+
+.tutor-boton:active {
+    transform: translateY(0);
+}
+
+
+.tutor-mensaje {
+    padding: 15px 17px;
+    margin-bottom: 22px;
+    border-radius: 13px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.tutor-exito {
+    background: #e5f5e7;
+    border: 1px solid #c5e8ca;
+    color: #286b36;
+}
+
+.tutor-error {
+    background: #fde8e5;
+    border: 1px solid #f5c8c2;
+    color: #a43c32;
+}
+
+
+
+@media (max-width: 600px) {
+
+    .tutor-contenedor {
+        width: 94%;
+        margin: 20px auto;
+        padding: 23px;
+        border-radius: 19px;
+    }
+
+    .tutor-encabezado {
+        gap: 12px;
+        margin-bottom: 27px;
+    }
+
+    .tutor-icono {
+        width: 55px;
+        height: 55px;
+        font-size: 29px;
+    }
+
+    .tutor-encabezado h1 {
+        font-size: 24px;
+    }
+
+    .tutor-encabezado p {
+        font-size: 13px;
+    }
+
+    .tutor-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .tutor-formulario {
+        gap: 19px;
+    }
+}
+
+
+/* Evita el zoom automático de iPhone al tocar un campo (mínimo 16px). */
+.tutor-campo input,
+.tutor-campo select,
+.tutor-campo textarea {
+    font-size: max(16px, 1em);
+    max-width: 100%;
+}
+
+@media (max-width: 480px) {
+    .tutor-contenedor {
+        width: 100%;
+        margin: 8px 0 0;
+        padding: 18px 16px;
+    }
+}
+
+
+/* ==========================================================
+   Zona del tutor: panel y revisión de tareas
+   ========================================================== */
+
+a.tutor-boton {
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.tutor-boton:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.tutor-boton--verde { background: #3FA34D; }
+.tutor-boton--verde:hover { background: #33873F; }
+
+.tutor-boton--secundario {
+    background: #ffffff;
+    border: 2px solid #eadfcf;
+    color: #594638;
+}
+
+.tutor-boton--secundario:hover {
+    background: #fff8ec;
+    color: #594638;
+}
+
+.tutor-enlace {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    border: 0;
+    background: none;
+    color: #a43c32;
+    font: inherit;
+    font-size: 16px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.tutor-encabezado--tarea h1 {
+    margin: 8px 0 6px;
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+.tutor-cita {
+    margin-top: 8px !important;
+    font-style: italic;
+}
+
+.tutor-ayuda {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: #fff4db;
+    color: #594638;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Lista de tareas */
+
+.tutor-lista {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tutor-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid #eadfcf;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #493b32;
+    text-decoration: none;
+}
+
+.tutor-item:hover {
+    border-color: #e9bd7d;
+}
+
+.tutor-item__principal {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.tutor-item__tema {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.tutor-item__detalle,
+.tutor-item__fecha {
+    display: block;
+    color: #8d7d6d;
+    font-size: 14px;
+}
+
+.tutor-vacio {
+    padding: 22px;
+    border: 2px dashed #eadfcf;
+    border-radius: 16px;
+    color: #8d7d6d;
+    text-align: center;
+}
+
+.tutor-chip {
+    display: inline-block;
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1eee8;
+    color: #594638;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.tutor-chip--generando { background: #fff0c9; color: #8a5a00; }
+.tutor-chip--revision { background: #e6f0ff; color: #23558f; }
+.tutor-chip--aprobada { background: #e5f5e7; color: #286b36; }
+.tutor-chip--error { background: #fde8e5; color: #a43c32; }
+
+/* Esperando a la IA */
+
+.tutor-espera {
+    padding: 28px 16px;
+    border: 2px dashed #f3d9a4;
+    border-radius: 18px;
+    background: #fffaf0;
+    text-align: center;
+}
+
+.tutor-espera p {
+    margin: 6px 0;
+}
+
+.tutor-espera__pollito {
+    font-size: 48px;
+    animation: tutor-balanceo 1s ease-in-out infinite;
+}
+
+@keyframes tutor-balanceo {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+.tutor-error--detalle {
+    overflow-wrap: anywhere;
+}
+
+/* Tarjetas de preguntas */
+
+.tutor-preguntas {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tutor-pregunta {
+    padding: 14px;
+    border: 2px solid #eadfcf;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.tutor-pregunta__cabeza {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.tutor-pregunta__numero {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff0c9;
+    font-weight: 800;
+}
+
+.tutor-pregunta__enunciado {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 2px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.tutor-pregunta .boton-leer {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+}
+
+.tutor-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tutor-opcion {
+    padding: 6px 12px;
+    border: 2px solid #e8e2d6;
+    border-radius: 999px;
+    font-size: 16px;
+}
+
+.tutor-opcion--correcta {
+    border-color: #7cc46b;
+    background: #e8f7e4;
+    font-weight: 800;
+}
+
+.tutor-respuesta {
+    margin: 12px 0 0;
+    font-size: 16px;
+}
+
+.tutor-pollito {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #faf7f1;
+    font-size: 15px;
+}
+
+.tutor-pollito dt {
+    color: #8d7d6d;
+    font-weight: 800;
+}
+
+.tutor-pollito dd {
+    margin: 2px 0 0;
+}
+
+.tutor-pregunta__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tutor-mini {
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 2px solid #eadfcf;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #594638;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tutor-mini:hover {
+    border-color: #e9bd7d;
+}
+
+.tutor-mini--quitar {
+    color: #a43c32;
+}
+
+.tutor-mini:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.tutor-pensando {
+    margin: 8px 0 0;
+    color: #8a5a00;
+    font-weight: 700;
+}
+
+.tutor-acciones {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.tutor-acciones form {
+    margin: 0;
+}
+
+/* En el celular, publicar siempre queda a la mano. */
+.tutor-acciones--fijas {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, #fffdf7 80%, rgba(255, 253, 247, 0));
+}
+
+@media (max-width: 480px) {
+    .tutor-encabezado--tarea h1 {
+        font-size: 24px;
+    }
+
+    .tutor-pregunta__enunciado {
+        font-size: 17px;
+    }
+
+    .tutor-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tutor-espera__pollito {
+        animation: none;
+    }
+}

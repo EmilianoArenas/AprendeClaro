@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFF9EC">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AprendeClaro | {% block titulo %}{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+
+    <link rel="stylesheet" href="{% static 'aprendizaje/aprendeclaro.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'aprendizaje/pollito.css' %}?v=12">
+    <script src="{% static 'aprendizaje/pollito.js' %}?v=12" defer></script>
+    <script src="{% static 'aprendizaje/acceso-tutor.js' %}?v=12" defer></script>
+    {% block estilos %}{% endblock %}
+</head>
+<body>
+
+    <header class="barra">
+        {% block barra %}
+            <a class="marca" href="{% url 'listar_materias' %}" data-tutor="{% url 'tutor' %}">🐣 AprendeClaro</a>
+        {% endblock %}
+
+        <button type="button"
+                id="boton-sonido"
+                class="boton-sonido"
+                aria-label="Activar o silenciar sonido"
+                aria-pressed="false"
+                title="Sonido activado">🔊</button>
+    </header>
+
+    <main class="contenido">
+        {% block contenido %}{% endblock %}
+    </main>
+
+</body>
+</html>

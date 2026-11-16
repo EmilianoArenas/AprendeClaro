@@ -1,0 +1,17 @@
+{% extends 'aprendizaje/base.html' %}
+
+{% block titulo %}Aviso{% endblock %}
+
+{% block contenido %}
+
+    {% include 'aprendizaje/_pollito.html' with pose='pensativo' estado='pista' mensaje='¡Ups! Algo no salió como esperábamos. No te preocupes, vamos a intentarlo de nuevo.' %}
+
+    <p class="nota">{{ mensaje }}</p>
+
+    <div class="acciones">
+        <a class="boton boton--azul" href="{% url 'listar_materias' %}">
+            Volver al inicio
+        </a>
+    </div>
+
+{% endblock %}

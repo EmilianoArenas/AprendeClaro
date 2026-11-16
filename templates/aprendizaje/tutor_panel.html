@@ -1,0 +1,59 @@
+{% extends 'aprendizaje/base.html' %}
+{% load static %}
+
+{% block titulo %}Zona del tutor{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=12">
+{% endblock %}
+
+{% block barra %}
+    <a class="boton-volver" href="{% url 'listar_materias' %}" aria-label="Volver al inicio">⬅</a>
+    <span class="marca">Zona del tutor</span>
+{% endblock %}
+
+{% block contenido %}
+
+<section class="tutor-contenedor">
+
+    <header class="tutor-encabezado">
+        <div class="tutor-icono" aria-hidden="true">🐥</div>
+        <div>
+            <h1>Tareas</h1>
+            <p>Crea tareas cortas con IA, revísalas y publícalas para la niña.</p>
+        </div>
+    </header>
+
+    {% include 'aprendizaje/_tutor_mensajes.html' %}
+
+    <a class="tutor-boton" href="{% url 'nueva_actividad' %}">＋ Nueva tarea</a>
+
+    <ul class="tutor-lista">
+        {% for actividad in actividades %}
+            <li>
+                <a class="tutor-item" href="{% url 'ver_actividad' actividad.id %}">
+                    <span class="tutor-item__principal">
+                        <span class="tutor-item__tema">{{ actividad.tema }}</span>
+                        <span class="tutor-item__detalle">
+                            {{ actividad.materia.nombre }} · Nivel {{ actividad.nivel.numero }} ·
+                            {% if actividad.total %}{{ actividad.total }}{% else %}{{ actividad.cantidad }}{% endif %}
+                            pregunta{% if actividad.total %}{{ actividad.total|pluralize }}{% else %}{{ actividad.cantidad|pluralize }}{% endif %}
+                        </span>
+                        <span class="tutor-item__fecha">{{ actividad.creada|date:"j M Y, H:i" }}</span>
+                    </span>
+
+                    <span class="tutor-chip tutor-chip--{{ actividad.estado }}">
+                        {% if actividad.estado == 'generando' %}⏳{% elif actividad.estado == 'revision' %}👀{% elif actividad.estado == 'aprobada' %}{% if actividad.completada %}⭐{% else %}✅{% endif %}{% elif actividad.estado == 'error' %}⚠️{% else %}📦{% endif %}
+                        {% if actividad.estado == 'aprobada' and actividad.completada %}Completada{% else %}{{ actividad.get_estado_display }}{% endif %}
+                    </span>
+                </a>
+            </li>
+        {% empty %}
+            <li class="tutor-vacio">
+                Todavía no hay tareas. Crea la primera con “Nueva tarea”.
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% endblock %}
