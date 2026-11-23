@@ -38,7 +38,7 @@
         <div class="tutor-espera" role="status">
             <div class="tutor-espera__pollito" aria-hidden="true">🐣</div>
             <p><strong>La IA está escribiendo {{ actividad.cantidad }} pregunta{{ actividad.cantidad|pluralize }}…</strong></p>
-            <p>Suele tardar entre 20 segundos y 2 minutos. Esta página se actualiza sola; puedes salir y volver después.</p>
+            <p>Suele tardar entre 20 segundos y 2 minutos. Esta página se actualiza sola, puedes salir y volver después.</p>
         </div>
 
     {% elif actividad.estado == 'error' %}
@@ -60,19 +60,19 @@
 
         {% if editable %}
             <p class="tutor-ayuda">
-                Revisa cada pregunta como si fueras la niña. Toca 🔊 para escucharla con la voz del pollito.
+                Revisa cada pregunta como si fueras Samari. Toca 🔊 para escucharla con la voz del pollito.
                 Si una no te convence, pide <strong>otra versión</strong> o <strong>quítala</strong>.
             </p>
         {% elif actividad.estado == 'aprobada' %}
             <p class="tutor-ayuda">
                 {% if actividad.completada %}
-                    ⭐ La niña ya la completó ({% for n in '123' %}{% if forloop.counter <= estrellas %}★{% else %}☆{% endif %}{% endfor %}, mejor puntaje: {{ actividad.mejor_puntos }}).
+                    ⭐ Samari ya la completó ({% for n in '123' %}{% if forloop.counter <= estrellas %}★{% else %}☆{% endif %}{% endfor %}, mejor puntaje: {{ actividad.mejor_puntos }}).
                 {% else %}
-                    ✅ Publicada: la niña la ve en su inicio como “Tarea de tu tutor”.
+                    ✅ Publicada: Samari la ve en su inicio como “Tarea de tu tutor”.
                 {% endif %}
             </p>
         {% else %}
-            <p class="tutor-ayuda">📦 Archivada: la niña ya no la ve.</p>
+            <p class="tutor-ayuda">📦 Archivada: Samari ya no la ve.</p>
         {% endif %}
 
         <ol class="tutor-preguntas">
@@ -137,7 +137,7 @@
             {% elif actividad.estado == 'aprobada' %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
                     {% csrf_token %}
-                    <button class="tutor-boton tutor-boton--secundario" name="accion" value="archivar">📦 Archivar (ocultar a la niña)</button>
+                    <button class="tutor-boton tutor-boton--secundario" name="accion" value="archivar">📦 Archivar (ocultar a Samari)</button>
                 </form>
             {% else %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}" data-confirmar="¿Eliminar esta tarea para siempre?">
@@ -151,14 +151,14 @@
             {% if editable %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
                     {% csrf_token %}
-                    <button class="tutor-boton tutor-boton--verde" name="accion" value="aprobar">✅ Publicar para la niña</button>
+                    <button class="tutor-boton tutor-boton--verde" name="accion" value="aprobar"> Publicar para Samari</button>
                 </form>
             {% elif actividad.estado == 'aprobada' %}
-                <a class="tutor-boton" href="{% url 'iniciar_actividad' actividad.id %}">👀 Probarla como la niña</a>
+                <a class="tutor-boton" href="{% url 'iniciar_actividad' actividad.id %}"> Probarla como Samari</a>
             {% else %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
                     {% csrf_token %}
-                    <button class="tutor-boton" name="accion" value="publicar">✅ Volver a publicar</button>
+                    <button class="tutor-boton" name="accion" value="publicar"> Volver a publicar</button>
                 </form>
             {% endif %}
         </div>

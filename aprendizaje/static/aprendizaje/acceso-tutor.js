@@ -1,20 +1,20 @@
+
 /*
  * Acceso oculto a la zona del tutor.
- * Un toque normal en "🐣 AprendeClaro" lleva al inicio; mantenerlo
- * presionado 2 segundos abre la zona del tutor.
+ * Mantener presionado "AprendeClaro" durante 2 segundos.
  */
 (function () {
     'use strict';
 
-    var DURACION_MS = 2000;
-    var TOLERANCIA_PX = 12;
+    const DURACION_MS = 2000;
+    const TOLERANCIA_PX = 12;
 
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-tutor]').forEach(function (marca) {
-            var temporizador = null;
-            var abrio = false;
-            var inicioX = 0;
-            var inicioY = 0;
+            let temporizador = null;
+            let inicioX = 0;
+            let inicioY = 0;
+            let pulsacionLarga = false;
 
             function cancelar() {
                 clearTimeout(temporizador);
@@ -26,26 +26,35 @@
                 if (evento.button !== undefined && evento.button > 0) {
                     return;
                 }
-                abrio = false;
+
+                pulsacionLarga = false;
                 inicioX = evento.clientX;
                 inicioY = evento.clientY;
+
+                cancelar();
                 marca.classList.add('marca--presionando');
 
                 temporizador = setTimeout(function () {
-                    abrio = true;
+                    pulsacionLarga = true;
                     cancelar();
+
                     if (navigator.vibrate) {
-                        navigator.vibrate(40);
+                        navigator.vibrate(80);
                     }
-                    window.location.href = marca.getAttribute('data-tutor');
+
+                    window.location.assign(
+                        marca.getAttribute('data-tutor')
+                    );
                 }, DURACION_MS);
             });
 
             marca.addEventListener('pointermove', function (evento) {
                 if (
-                    temporizador
-                    && (Math.abs(evento.clientX - inicioX) > TOLERANCIA_PX
-                        || Math.abs(evento.clientY - inicioY) > TOLERANCIA_PX)
+                    temporizador &&
+                    (
+                        Math.abs(evento.clientX - inicioX) > TOLERANCIA_PX ||
+                        Math.abs(evento.clientY - inicioY) > TOLERANCIA_PX
+                    )
                 ) {
                     cancelar();
                 }
@@ -55,14 +64,14 @@
                 marca.addEventListener(tipo, cancelar);
             });
 
-            // Después de la pulsación larga no se sigue el enlace al inicio.
             marca.addEventListener('click', function (evento) {
-                if (abrio) {
+                if (pulsacionLarga) {
                     evento.preventDefault();
+                    evento.stopPropagation();
+                    pulsacionLarga = false;
                 }
             });
 
-            // Evita el menú del navegador al mantener presionado en el celular.
             marca.addEventListener('contextmenu', function (evento) {
                 evento.preventDefault();
             });
