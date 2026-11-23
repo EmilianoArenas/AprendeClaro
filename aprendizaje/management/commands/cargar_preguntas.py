@@ -145,14 +145,32 @@ class Command(BaseCommand):
 
             with transaction.atomic():
 
-                materia = Materia.objects.get(
-                    nombre=MATERIAS[slug]
-                )
+                with transaction.atomic():
 
-                nivel = Nivel.objects.get(
-                    materia=materia,
-                    numero=numero
-                )
+                    # Crear materia si no existe
+                    materia, _ = Materia.objects.get_or_create(
+                        nombre=MATERIAS[slug]
+                    )
+
+                    # Determinar dificultad
+                    if numero <= 4:
+                        dificultad = Nivel.Dificultad.BASICO
+                    elif numero <= 8:
+                        dificultad = Nivel.Dificultad.INTERMEDIO
+                    else:
+                        dificultad = Nivel.Dificultad.AVANZADO
+
+                    # Crear nivel si no existe
+                    nivel, _ = Nivel.objects.get_or_create(
+                        materia=materia,
+                        numero=numero,
+                        defaults={
+                            'dificultad': dificultad,
+                            'titulo': f'Nivel {numero}'
+                        }
+                    )
+
+    # Aquí continúa tu for datos in preguntas:
 
                 for datos in preguntas:
 

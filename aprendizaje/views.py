@@ -94,12 +94,12 @@ def listar_niveles(request, materia_id):
         for p in Puntos.objects.filter(materia=materia, completado=True)
     }
 
-    niveles_desbloqueados = set()
-    anterior_completado = True
-    for nivel in niveles:
-        if anterior_completado or nivel.id in progreso:
-            niveles_desbloqueados.add(nivel.id)
-        anterior_completado = nivel.id in progreso
+    #niveles_desbloqueados = set()
+    #anterior_completado = True
+    #for nivel in niveles:
+        #if anterior_completado or nivel.id in progreso:
+            #niveles_desbloqueados.add(nivel.id)
+        #anterior_completado = nivel.id in progreso
 
     camino = []
     siguiente_marcado = False
@@ -110,8 +110,8 @@ def listar_niveles(request, materia_id):
 
         if nivel.activas < TOTAL_PREGUNTAS:
             estado = 'proximamente'
-        elif nivel.id not in niveles_desbloqueados:
-            estado = 'bloqueado'
+        #elif nivel.id not in niveles_desbloqueados:
+            #estado = 'bloqueado'
         elif completado:
             estado = 'completado'
         else:
