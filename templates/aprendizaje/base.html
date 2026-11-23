@@ -1,41 +1,95 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
     <meta name="theme-color" content="#FFF9EC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+
     <title>AprendeClaro | {% block titulo %}{% endblock %}</title>
 
+    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
 
-    <link rel="stylesheet" href="{% static 'aprendizaje/aprendeclaro.css' %}?v=12">
-    <link rel="stylesheet" href="{% static 'aprendizaje/pollito.css' %}?v=12">
-    <script src="{% static 'aprendizaje/pollito.js' %}?v=12" defer></script>
-    <script src="{% static 'aprendizaje/acceso-tutor.js' %}?v=12" defer></script>
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap"
+    >
+
+    <!-- Estilos -->
+    <link
+        rel="stylesheet"
+        href="{% static 'aprendizaje/aprendeclaro.css' %}?v=13"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'aprendizaje/pollito.css' %}?v=13"
+    >
+
+    <!-- JavaScript -->
+    <script
+        src="{% static 'aprendizaje/pollito.js' %}?v=13"
+        defer
+    ></script>
+
     {% block estilos %}{% endblock %}
 </head>
+
 <body>
 
+    <!-- Barra superior -->
     <header class="barra">
+
+        <!-- Marca y navegación -->
         {% block barra %}
-            <a class="marca" href="{% url 'listar_materias' %}" data-tutor="{% url 'tutor' %}">🐣 AprendeClaro</a>
+            <a
+                class="marca"
+                href="{% url 'listar_materias' %}"
+            >
+                🐣 AprendeClaro
+            </a>
         {% endblock %}
 
-        <button type="button"
+        <!-- Acciones de la barra -->
+        <div class="barra__acciones">
+
+            <!-- Acceso al tutor -->
+            <a
+                href="{% url 'tutor' %}"
+                class="boton-tutor"
+                aria-label="Entrar a la zona del tutor"
+                title="Zona del tutor"
+            >
+                ⚙ Tutor
+            </a>
+
+            <!-- Control de sonido -->
+            <button
+                type="button"
                 id="boton-sonido"
                 class="boton-sonido"
                 aria-label="Activar o silenciar sonido"
                 aria-pressed="false"
-                title="Sonido activado">🔊</button>
+                title="Sonido activado"
+            >
+                🔊
+            </button>
+
+        </div>
+
     </header>
 
+    <!-- Contenido principal -->
     <main class="contenido">
+
         {% block contenido %}{% endblock %}
+
     </main>
 
 </body>
