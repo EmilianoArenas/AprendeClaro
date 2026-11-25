@@ -2,330 +2,330 @@
   "preguntas": [
     {
       "codigo": "ESP-N10-P001",
-      "enunciado": "Pedro come el pastel. Pedro sopla las velas. Ponen velas al pastel. ¿Qué pasó primero?",
+      "enunciado": "Marta abrió su paraguas porque caían gotas del cielo. ¿Cómo estaba el clima?",
       "tipo": "multiple",
-      "respuesta_esperada": "Ponen velas al pastel",
-      "pista": "Para soplar las velas, primero deben estar en el pastel.",
-      "explicacion": "Primero ponen las velas, luego Pedro las sopla y al final come el pastel.",
+      "respuesta_esperada": "Estaba lloviendo",
+      "pista": "Piensa para qué se usa un paraguas.",
+      "explicacion": "Marta abrió el paraguas porque llovía.",
       "opciones": [
         {
-          "texto": "Ponen velas al pastel",
+          "texto": "Estaba lloviendo",
           "es_correcta": true
         },
         {
-          "texto": "Pedro sopla las velas",
+          "texto": "Hacía mucho sol",
           "es_correcta": false
         },
         {
-          "texto": "Pedro come el pastel",
+          "texto": "Estaba nevando",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P002",
-      "enunciado": "La niña se seca. La niña se mete a bañar. La niña se pone la pijama. ¿Qué pasó primero?",
+      "enunciado": "Diego bostezó y se frotó los ojos. Eran las nueve de la noche. ¿Cómo se sentía Diego?",
       "tipo": "multiple",
-      "respuesta_esperada": "La niña se mete a bañar",
-      "pista": "Para secarse, primero hay que estar mojada.",
-      "explicacion": "Primero se baña, luego se seca y al final se pone la pijama.",
+      "respuesta_esperada": "Tenía sueño",
+      "pista": "Bostezar y frotarse los ojos pasa cuando estás cansado.",
+      "explicacion": "Diego bostezaba porque tenía sueño.",
       "opciones": [
         {
-          "texto": "La niña se seca",
+          "texto": "Tenía hambre",
           "es_correcta": false
         },
         {
-          "texto": "La niña se mete a bañar",
+          "texto": "Tenía sueño",
           "es_correcta": true
         },
         {
-          "texto": "La niña se pone la pijama",
+          "texto": "Estaba enojado",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P003",
-      "enunciado": "El perro come. Lucía sirve croquetas en el plato. El perro mueve la cola feliz. ¿Qué pasó primero?",
+      "enunciado": "Ana se puso su bata blanca y revisó a un perrito enfermo. ¿Cuál es el trabajo de Ana?",
       "tipo": "multiple",
-      "respuesta_esperada": "Lucía sirve croquetas en el plato",
-      "pista": "El perro no puede comer si el plato está vacío.",
-      "explicacion": "Primero Lucía sirve las croquetas, luego el perro come y al final mueve la cola feliz.",
+      "respuesta_esperada": "Es veterinaria",
+      "pista": "Piensa quién cura a los animales.",
+      "explicacion": "Ana cura animales: es veterinaria.",
       "opciones": [
         {
-          "texto": "El perro come",
+          "texto": "Es cocinera",
           "es_correcta": false
         },
         {
-          "texto": "El perro mueve la cola feliz",
+          "texto": "Es piloto",
           "es_correcta": false
         },
         {
-          "texto": "Lucía sirve croquetas en el plato",
+          "texto": "Es veterinaria",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N10-P004",
-      "enunciado": "Mamá mete el pastel al horno. Mamá mezcla harina y huevos. Comemos el pastel. ¿Qué pasó al final?",
+      "enunciado": "Luis estaba feliz porque su equipo ganó el partido de futbol. ¿Por qué estaba feliz Luis?",
       "tipo": "multiple",
-      "respuesta_esperada": "Comemos el pastel",
-      "pista": "Piensa qué se hace cuando el pastel ya está listo.",
-      "explicacion": "Primero mamá mezcla, luego lo hornea y al final comemos el pastel.",
+      "respuesta_esperada": "Porque su equipo ganó",
+      "pista": "Escucha lo que dice el cuento después de «porque».",
+      "explicacion": "Luis estaba feliz porque su equipo ganó.",
       "opciones": [
         {
-          "texto": "Comemos el pastel",
+          "texto": "Porque su equipo ganó",
           "es_correcta": true
         },
         {
-          "texto": "Mamá mezcla harina y huevos",
+          "texto": "Porque llovió",
           "es_correcta": false
         },
         {
-          "texto": "Mamá mete el pastel al horno",
+          "texto": "Porque perdió su gorra",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P005",
-      "enunciado": "Juan se pone los zapatos. Juan se pone los calcetines. Juan sale a jugar. ¿Qué pasó primero?",
+      "enunciado": "En la mesa había un pastel con velas y muchos regalos. ¿Qué celebraban?",
       "tipo": "multiple",
-      "respuesta_esperada": "Juan se pone los calcetines",
-      "pista": "Piensa qué va pegado al pie, debajo de los zapatos.",
-      "explicacion": "Primero los calcetines, luego los zapatos y al final sale a jugar.",
+      "respuesta_esperada": "Un cumpleaños",
+      "pista": "Piensa cuándo se apagan velas en un pastel.",
+      "explicacion": "El pastel con velas y los regalos son de un cumpleaños.",
       "opciones": [
         {
-          "texto": "Juan se pone los zapatos",
+          "texto": "Una boda",
           "es_correcta": false
         },
         {
-          "texto": "Juan se pone los calcetines",
+          "texto": "Un cumpleaños",
           "es_correcta": true
         },
         {
-          "texto": "Juan sale a jugar",
+          "texto": "Un examen",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P006",
-      "enunciado": "Las flores crecen. Sembramos semillas. Regamos la tierra. ¿Qué pasó después de sembrar?",
+      "enunciado": "Paco guardó su chamarra, se puso shorts y fue a nadar. ¿Qué tiempo hacía?",
       "tipo": "multiple",
-      "respuesta_esperada": "Regamos la tierra",
-      "pista": "Las semillas necesitan agua para empezar a crecer.",
-      "explicacion": "Primero sembramos, luego regamos y al final crecen las flores.",
+      "respuesta_esperada": "Hacía calor",
+      "pista": "Piensa cuándo nos ponemos shorts y vamos a nadar.",
+      "explicacion": "Paco se puso shorts y fue a nadar porque hacía calor.",
       "opciones": [
         {
-          "texto": "Las flores crecen",
+          "texto": "Hacía frío",
           "es_correcta": false
         },
         {
-          "texto": "Sembramos semillas",
+          "texto": "Estaba nevando",
           "es_correcta": false
         },
         {
-          "texto": "Regamos la tierra",
+          "texto": "Hacía calor",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N10-P007",
-      "enunciado": "Ana abre su regalo. Ana juega con su muñeca nueva. Ana recibe un regalo. ¿Qué pasó primero?",
+      "enunciado": "Rita olvidó su lonche en casa. Su amiga Julia compartió su sándwich con ella. ¿Cómo es Julia?",
       "tipo": "multiple",
-      "respuesta_esperada": "Ana recibe un regalo",
-      "pista": "Para abrir un regalo, primero alguien te lo tiene que dar.",
-      "explicacion": "Primero Ana recibe el regalo, luego lo abre y al final juega con su muñeca.",
+      "respuesta_esperada": "Generosa",
+      "pista": "Piensa cómo llamamos a alguien que comparte lo que tiene.",
+      "explicacion": "Julia compartió su comida: es generosa.",
       "opciones": [
         {
-          "texto": "Ana recibe un regalo",
+          "texto": "Generosa",
           "es_correcta": true
         },
         {
-          "texto": "Ana abre su regalo",
+          "texto": "Enojona",
           "es_correcta": false
         },
         {
-          "texto": "Ana juega con su muñeca nueva",
+          "texto": "Dormilona",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P008",
-      "enunciado": "Leo se duerme. Leo se lava los dientes. Leo se acuesta en su cama. ¿Qué pasó al final?",
+      "enunciado": "El niño se puso guantes, gorro y bufanda antes de salir. ¿Cómo estaba el día?",
       "tipo": "multiple",
-      "respuesta_esperada": "Leo se duerme",
-      "pista": "Piensa qué pasa cuando ya estás en la cama con los ojos cerrados.",
-      "explicacion": "Primero se lava los dientes, luego se acuesta y al final se duerme.",
+      "respuesta_esperada": "Hacía frío",
+      "pista": "Los guantes y la bufanda nos protegen de algo.",
+      "explicacion": "Se abrigó con guantes, gorro y bufanda porque hacía frío.",
       "opciones": [
         {
-          "texto": "Leo se lava los dientes",
+          "texto": "Hacía calor",
           "es_correcta": false
         },
         {
-          "texto": "Leo se duerme",
+          "texto": "Hacía frío",
           "es_correcta": true
         },
         {
-          "texto": "Leo se acuesta en su cama",
+          "texto": "Había un arcoíris",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P009",
-      "enunciado": "El pollito sale del cascarón. La gallina cuida su huevo. El pollito camina con su mamá. ¿Qué pasó primero?",
+      "enunciado": "Elena regó sus plantas, pero olvidó cerrar la llave. El jardín se llenó de charcos. ¿Qué pasó en el jardín?",
       "tipo": "multiple",
-      "respuesta_esperada": "La gallina cuida su huevo",
-      "pista": "Antes de nacer, el pollito está dentro de algo.",
-      "explicacion": "Primero la gallina cuida el huevo, luego sale el pollito y al final camina con su mamá.",
+      "respuesta_esperada": "Se llenó de charcos",
+      "pista": "Escucha la última oración con atención.",
+      "explicacion": "Como la llave quedó abierta, el jardín se llenó de charcos.",
       "opciones": [
         {
-          "texto": "El pollito sale del cascarón",
+          "texto": "Se secó",
           "es_correcta": false
         },
         {
-          "texto": "El pollito camina con su mamá",
+          "texto": "Salió el sol",
           "es_correcta": false
         },
         {
-          "texto": "La gallina cuida su huevo",
+          "texto": "Se llenó de charcos",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N10-P010",
-      "enunciado": "Tomás pinta su dibujo. Tomás dibuja una casa. Tomás le regala el dibujo a su abuela. ¿Qué pasó en medio?",
+      "enunciado": "Iván practicó mucho la bicicleta. Al final pudo andar sin rueditas. ¿Qué aprendió Iván?",
       "tipo": "multiple",
-      "respuesta_esperada": "Tomás pinta su dibujo",
-      "pista": "Para pintar, primero necesitas tener algo dibujado.",
-      "explicacion": "Primero dibuja la casa, en medio la pinta y al final se la regala a su abuela.",
+      "respuesta_esperada": "A andar en bicicleta",
+      "pista": "Piensa en qué practicó Iván todos los días.",
+      "explicacion": "Iván practicó mucho y aprendió a andar en bicicleta.",
       "opciones": [
         {
-          "texto": "Tomás pinta su dibujo",
+          "texto": "A andar en bicicleta",
           "es_correcta": true
         },
         {
-          "texto": "Tomás dibuja una casa",
+          "texto": "A nadar",
           "es_correcta": false
         },
         {
-          "texto": "Tomás le regala el dibujo a su abuela",
+          "texto": "A cocinar",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P011",
-      "enunciado": "Llueve mucho. Salen nubes grises. Sale un arcoíris. ¿Qué pasó primero?",
+      "enunciado": "La familia se sentó a la mesa a las dos de la tarde. Mamá sirvió sopa y arroz. ¿Qué estaban haciendo?",
       "tipo": "multiple",
-      "respuesta_esperada": "Salen nubes grises",
-      "pista": "La lluvia cae de algo que está en el cielo.",
-      "explicacion": "Primero salen las nubes, luego llueve y al final sale el arcoíris.",
+      "respuesta_esperada": "Estaban comiendo",
+      "pista": "Piensa para qué se sirve la sopa.",
+      "explicacion": "La familia se sentó a la mesa a comer sopa y arroz.",
       "opciones": [
         {
-          "texto": "Llueve mucho",
+          "texto": "Estaban durmiendo",
           "es_correcta": false
         },
         {
-          "texto": "Salen nubes grises",
+          "texto": "Estaban comiendo",
           "es_correcta": true
         },
         {
-          "texto": "Sale un arcoíris",
+          "texto": "Estaban jugando futbol",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P012",
-      "enunciado": "Sofía planta un árbol. Sofía cava un hoyo. Sofía riega el árbol. ¿Qué pasó primero?",
+      "enunciado": "Nico vio que su planta tenía las hojas secas. Le puso agua y al otro día estaba verde. ¿Qué necesitaba la planta?",
       "tipo": "multiple",
-      "respuesta_esperada": "Sofía cava un hoyo",
-      "pista": "Para meter el árbol en la tierra, necesitas un lugar donde ponerlo.",
-      "explicacion": "Primero cava un hoyo, luego planta el árbol y al final lo riega.",
+      "respuesta_esperada": "Agua",
+      "pista": "Escucha qué le dio Nico a la planta.",
+      "explicacion": "La planta necesitaba agua; por eso se puso verde otra vez.",
       "opciones": [
         {
-          "texto": "Sofía planta un árbol",
+          "texto": "Juguetes",
           "es_correcta": false
         },
         {
-          "texto": "Sofía riega el árbol",
+          "texto": "Una cobija",
           "es_correcta": false
         },
         {
-          "texto": "Sofía cava un hoyo",
+          "texto": "Agua",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N10-P013",
-      "enunciado": "Papá lava los platos. Comemos la cena. Papá seca los platos. ¿Qué pasó al final?",
+      "enunciado": "El gallo cantó quiquiriquí y el sol empezó a salir. ¿Qué momento del día era?",
       "tipo": "multiple",
-      "respuesta_esperada": "Papá seca los platos",
-      "pista": "Los platos se secan cuando ya están limpios.",
-      "explicacion": "Primero comemos, luego papá lava los platos y al final los seca.",
+      "respuesta_esperada": "La mañana",
+      "pista": "Piensa cuándo sale el sol.",
+      "explicacion": "El sol estaba saliendo: era la mañana.",
       "opciones": [
         {
-          "texto": "Papá seca los platos",
+          "texto": "La mañana",
           "es_correcta": true
         },
         {
-          "texto": "Comemos la cena",
+          "texto": "La noche",
           "es_correcta": false
         },
         {
-          "texto": "Papá lava los platos",
+          "texto": "La tarde",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P014",
-      "enunciado": "El niño llega a la escuela. El niño sube al autobús. El niño espera el autobús. ¿Qué pasó primero?",
+      "enunciado": "Clara se lavó las manos, se puso un mandil y sacó harina. ¿Qué va a hacer Clara?",
       "tipo": "multiple",
-      "respuesta_esperada": "El niño espera el autobús",
-      "pista": "Antes de subir al autobús, tiene que llegar a la parada.",
-      "explicacion": "Primero espera el autobús, luego se sube y al final llega a la escuela.",
+      "respuesta_esperada": "Va a cocinar",
+      "pista": "Piensa para qué se usa la harina.",
+      "explicacion": "Con mandil y harina, Clara va a cocinar algo rico.",
       "opciones": [
         {
-          "texto": "El niño sube al autobús",
+          "texto": "Va a dormir",
           "es_correcta": false
         },
         {
-          "texto": "El niño espera el autobús",
+          "texto": "Va a cocinar",
           "es_correcta": true
         },
         {
-          "texto": "El niño llega a la escuela",
+          "texto": "Va a nadar",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N10-P015",
-      "enunciado": "Mía infla un globo. Mía amarra el globo. Mía juega con el globo. ¿Qué pasó en medio?",
+      "enunciado": "Tomás le dio de comer a su perro, lo peinó y lo sacó a pasear. ¿Cómo trata Tomás a su perro?",
       "tipo": "multiple",
-      "respuesta_esperada": "Mía amarra el globo",
-      "pista": "Después de llenarlo de aire, hay que cerrarlo para que no se escape.",
-      "explicacion": "Primero infla el globo, en medio lo amarra y al final juega con él.",
+      "respuesta_esperada": "Con mucho cariño",
+      "pista": "Piensa en todo lo que Tomás hace por su perro.",
+      "explicacion": "Tomás cuida, peina y pasea a su perro: lo trata con mucho cariño.",
       "opciones": [
         {
-          "texto": "Mía infla un globo",
+          "texto": "Con descuido",
           "es_correcta": false
         },
         {
-          "texto": "Mía juega con el globo",
+          "texto": "Con enojo",
           "es_correcta": false
         },
         {
-          "texto": "Mía amarra el globo",
+          "texto": "Con mucho cariño",
           "es_correcta": true
         }
       ]

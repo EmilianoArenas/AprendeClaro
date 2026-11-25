@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N01-P001",
-      "enunciado": "¿Cómo se dice «hola» en inglés? 👋",
+      "enunciado": "¿Cómo se dice «hola» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Hello",
       "pista": "Es la palabra que dices cuando llegas y saludas.",
@@ -20,7 +20,8 @@
           "texto": "Please",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/saludo.png"
     },
     {
       "codigo": "ING-N01-P002",
@@ -46,7 +47,7 @@
     },
     {
       "codigo": "ING-N01-P003",
-      "enunciado": "¿Cómo se dice «gracias» en inglés? 🙏",
+      "enunciado": "¿Cómo se dice «gracias» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Thank you",
       "pista": "La dices cuando alguien te regala algo.",
@@ -64,7 +65,8 @@
           "texto": "Thank you",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/gracias.png"
     },
     {
       "codigo": "ING-N01-P004",
@@ -90,7 +92,7 @@
     },
     {
       "codigo": "ING-N01-P005",
-      "enunciado": "¿Cómo se dice «buenos días» en inglés? 🌅",
+      "enunciado": "¿Cómo se dice «buenos días» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Good morning",
       "pista": "Se usa cuando sale el sol, en la mañana.",
@@ -108,11 +110,12 @@
           "texto": "Goodbye",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/amanecer.png"
     },
     {
       "codigo": "ING-N01-P006",
-      "enunciado": "¿Cómo se dice «buenas noches» en inglés? 🌙",
+      "enunciado": "¿Cómo se dice «buenas noches» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Good night",
       "pista": "Se dice antes de dormir.",
@@ -130,7 +133,8 @@
           "texto": "Good night",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/luna.png"
     },
     {
       "codigo": "ING-N01-P007",
@@ -266,7 +270,7 @@
     },
     {
       "codigo": "ING-N01-P013",
-      "enunciado": "¿Qué significa «teacher»? 👩‍🏫",
+      "enunciado": "¿Qué significa «teacher»? ‍",
       "tipo": "multiple",
       "respuesta_esperada": "Maestra",
       "pista": "Es la persona que te enseña en la escuela.",
@@ -284,11 +288,12 @@
           "texto": "Amiga",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/escuela.png"
     },
     {
       "codigo": "ING-N01-P014",
-      "enunciado": "¿Cómo se dice «niña» en inglés? 👧",
+      "enunciado": "¿Cómo se dice «niña» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Girl",
       "pista": "Boy es niño. ¿Cuál será niña?",
@@ -306,11 +311,12 @@
           "texto": "Baby",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/nina.png"
     },
     {
       "codigo": "ING-N01-P015",
-      "enunciado": "¿Cómo se dice «niño» en inglés? 👦",
+      "enunciado": "¿Cómo se dice «niño» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Boy",
       "pista": "Es una palabra muy cortita, de tres letras.",
@@ -328,7 +334,8 @@
           "texto": "Boy",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/nino.png"
     }
   ]
 }

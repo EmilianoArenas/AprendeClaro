@@ -56,7 +56,6 @@ class Command(BaseCommand):
                     'Vocabulario',
                     'Completar palabras',
                     'Completar oraciones',
-                    'Descripción de imágenes',
                     'Descripción de situaciones',
                     'Secuencias de imágenes',
                     'Ordenar historias',
@@ -70,7 +69,6 @@ class Command(BaseCommand):
                     Nivel.Dificultad.BASICO,
                     Nivel.Dificultad.BASICO,
 
-                    Nivel.Dificultad.INTERMEDIO,
                     Nivel.Dificultad.INTERMEDIO,
                     Nivel.Dificultad.INTERMEDIO,
 
