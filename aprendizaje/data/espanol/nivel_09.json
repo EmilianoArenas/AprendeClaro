@@ -2,330 +2,330 @@
   "preguntas": [
     {
       "codigo": "ESP-N09-P001",
-      "enunciado": "Primero siembras una semilla 🌱. ¿Qué pasa después?",
+      "enunciado": "Lola es una gata blanca. Le gusta dormir junto a la ventana. ¿De qué color es Lola?",
       "tipo": "multiple",
-      "respuesta_esperada": "Crece una planta 🌿",
-      "pista": "Las semillas necesitan agua y sol para crecer.",
-      "explicacion": "Primero sembramos la semilla y después crece una planta.",
+      "respuesta_esperada": "Blanca",
+      "pista": "Vuelve a escuchar la primera oración del cuento.",
+      "explicacion": "El cuento dice que Lola es una gata blanca.",
       "opciones": [
         {
-          "texto": "Crece una planta 🌿",
+          "texto": "Blanca",
           "es_correcta": true
         },
         {
-          "texto": "Se vuelve una piedra",
+          "texto": "Negra",
           "es_correcta": false
         },
         {
-          "texto": "Sale un pollito",
+          "texto": "Café",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P002",
-      "enunciado": "¿Qué pasa primero? 🥚🐣🐔",
+      "enunciado": "Beto tiene un perro llamado Max. Max corre por el parque. ¿Cómo se llama el perro?",
       "tipo": "multiple",
-      "respuesta_esperada": "Hay un huevo",
-      "pista": "Piensa de dónde sale un pollito.",
-      "explicacion": "Primero hay un huevo, luego nace el pollito y al final crece la gallina.",
+      "respuesta_esperada": "Max",
+      "pista": "Fíjate en el nombre del perro, no en el del niño.",
+      "explicacion": "El perro de Beto se llama Max.",
       "opciones": [
         {
-          "texto": "Hay una gallina grande",
+          "texto": "Beto",
           "es_correcta": false
         },
         {
-          "texto": "Hay un huevo",
+          "texto": "Max",
           "es_correcta": true
         },
         {
-          "texto": "El pollito camina",
+          "texto": "Lola",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P003",
-      "enunciado": "Te pones los calcetines 🧦. ¿Qué te pones después?",
+      "enunciado": "Un pajarito hizo su nido en un árbol. Puso tres huevos azules. ¿Cuántos huevos puso?",
       "tipo": "multiple",
-      "respuesta_esperada": "Los zapatos 👟",
-      "pista": "Piensa qué va encima de los calcetines.",
-      "explicacion": "Primero los calcetines y después los zapatos.",
+      "respuesta_esperada": "Tres",
+      "pista": "Escucha la segunda oración con atención.",
+      "explicacion": "El cuento dice que el pajarito puso tres huevos azules.",
       "opciones": [
         {
-          "texto": "La pijama",
+          "texto": "Dos",
           "es_correcta": false
         },
         {
-          "texto": "El gorro de baño",
+          "texto": "Cinco",
           "es_correcta": false
         },
         {
-          "texto": "Los zapatos 👟",
+          "texto": "Tres",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P004",
-      "enunciado": "¿Qué haces primero para lavarte las manos?",
+      "enunciado": "Sara fue a la playa con su abuelo. Juntos hicieron un castillo de arena. ¿Con quién fue Sara?",
       "tipo": "multiple",
-      "respuesta_esperada": "Abrir la llave del agua",
-      "pista": "Sin agua no puedes mojarte las manos.",
-      "explicacion": "Primero abrimos la llave, luego usamos jabón y al final nos secamos.",
+      "respuesta_esperada": "Con su abuelo",
+      "pista": "Escucha la primera oración: ahí dice quién la acompañó.",
+      "explicacion": "Sara fue a la playa con su abuelo.",
       "opciones": [
         {
-          "texto": "Abrir la llave del agua",
+          "texto": "Con su abuelo",
           "es_correcta": true
         },
         {
-          "texto": "Secarme con la toalla",
+          "texto": "Con su maestra",
           "es_correcta": false
         },
         {
-          "texto": "Cerrar la llave",
+          "texto": "Con su perro",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P005",
-      "enunciado": "Después de enjabonarte las manos 🧼, ¿qué haces?",
+      "enunciado": "El conejo Pipo tenía hambre. Buscó en el huerto y encontró una zanahoria. ¿Qué encontró Pipo?",
       "tipo": "multiple",
-      "respuesta_esperada": "Enjuagarlas con agua",
-      "pista": "Hay que quitar toda la espuma.",
-      "explicacion": "Después del jabón, enjuagamos las manos con agua.",
+      "respuesta_esperada": "Una zanahoria",
+      "pista": "Piensa en la comida favorita de los conejos.",
+      "explicacion": "Pipo encontró una zanahoria en el huerto.",
       "opciones": [
         {
-          "texto": "Ponerme los zapatos",
+          "texto": "Una manzana",
           "es_correcta": false
         },
         {
-          "texto": "Enjuagarlas con agua",
+          "texto": "Una zanahoria",
           "es_correcta": true
         },
         {
-          "texto": "Comer",
+          "texto": "Una pelota",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P006",
-      "enunciado": "Del huevo sale un pollito 🐣. ¿Qué pasa al final?",
+      "enunciado": "Hoy llovió mucho. Mateo se puso sus botas y saltó en los charcos. ¿Qué se puso Mateo?",
       "tipo": "multiple",
-      "respuesta_esperada": "Crece y es una gallina 🐔",
-      "pista": "Piensa en qué se convierte un pollito cuando crece.",
-      "explicacion": "El pollito crece y se convierte en gallina.",
+      "respuesta_esperada": "Sus botas",
+      "pista": "Para saltar en los charcos, necesita algo en los pies.",
+      "explicacion": "Mateo se puso sus botas para saltar en los charcos.",
       "opciones": [
         {
-          "texto": "Vuelve a ser huevo",
+          "texto": "Sus sandalias",
           "es_correcta": false
         },
         {
-          "texto": "Se hace un pez",
+          "texto": "Su gorra",
           "es_correcta": false
         },
         {
-          "texto": "Crece y es una gallina 🐔",
+          "texto": "Sus botas",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P007",
-      "enunciado": "Para hacer un sándwich, ¿qué haces primero? 🥪",
+      "enunciado": "La tortuga Tita camina despacio. Un día ganó una carrera porque nunca se detuvo. ¿Cómo camina Tita?",
       "tipo": "multiple",
-      "respuesta_esperada": "Tomar dos panes",
-      "pista": "Piensa qué necesitas antes de ponerle jamón y queso.",
-      "explicacion": "Primero tomamos el pan, luego le ponemos jamón y queso, y al final lo comemos.",
+      "respuesta_esperada": "Despacio",
+      "pista": "Piensa cómo caminan las tortugas.",
+      "explicacion": "El cuento dice que Tita camina despacio.",
       "opciones": [
         {
-          "texto": "Tomar dos panes",
+          "texto": "Despacio",
           "es_correcta": true
         },
         {
-          "texto": "Comerme el sándwich",
+          "texto": "Muy rápido",
           "es_correcta": false
         },
         {
-          "texto": "Lavar el plato",
+          "texto": "Saltando",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P008",
-      "enunciado": "La oruga 🐛 come hojas y hace un capullo. ¿Qué sale después?",
+      "enunciado": "Valeria plantó una semilla. La regó todos los días y nació una flor roja. ¿De qué color fue la flor?",
       "tipo": "multiple",
-      "respuesta_esperada": "Una mariposa 🦋",
-      "pista": "Sale con alas de colores.",
-      "explicacion": "Del capullo sale una mariposa.",
+      "respuesta_esperada": "Roja",
+      "pista": "Escucha el final del cuento.",
+      "explicacion": "De la semilla nació una flor roja.",
       "opciones": [
         {
-          "texto": "Un pájaro",
+          "texto": "Azul",
           "es_correcta": false
         },
         {
-          "texto": "Una mariposa 🦋",
+          "texto": "Roja",
           "es_correcta": true
         },
         {
-          "texto": "Una flor",
+          "texto": "Amarilla",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P009",
-      "enunciado": "En la mañana te despiertas ⏰. ¿Qué haces después?",
+      "enunciado": "El oso Bruno tenía frío. Se metió a su cueva y durmió todo el invierno. ¿Dónde durmió Bruno?",
       "tipo": "multiple",
-      "respuesta_esperada": "Me levanto y me visto",
-      "pista": "Piensa qué haces para estar listo para la escuela.",
-      "explicacion": "Al despertar nos levantamos y nos vestimos.",
+      "respuesta_esperada": "En su cueva",
+      "pista": "Los osos tienen una casa de piedra en el bosque.",
+      "explicacion": "Bruno durmió en su cueva todo el invierno.",
       "opciones": [
         {
-          "texto": "Me voy a dormir",
+          "texto": "En un barco",
           "es_correcta": false
         },
         {
-          "texto": "Ceno",
+          "texto": "En la escuela",
           "es_correcta": false
         },
         {
-          "texto": "Me levanto y me visto",
+          "texto": "En su cueva",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P010",
-      "enunciado": "Para pintar un dibujo, ¿qué haces primero? 🎨",
+      "enunciado": "Emilio perdió su pelota. Su hermana lo ayudó a buscarla debajo de la cama. ¿Quién ayudó a Emilio?",
       "tipo": "multiple",
-      "respuesta_esperada": "Dibujar con lápiz",
-      "pista": "Antes de pintar necesitas tener el dibujo.",
-      "explicacion": "Primero dibujamos, luego pintamos y al final lo ponemos a secar.",
+      "respuesta_esperada": "Su hermana",
+      "pista": "Escucha la segunda oración con atención.",
+      "explicacion": "La hermana de Emilio lo ayudó a buscar su pelota.",
       "opciones": [
         {
-          "texto": "Dibujar con lápiz",
+          "texto": "Su hermana",
           "es_correcta": true
         },
         {
-          "texto": "Ponerlo a secar",
+          "texto": "Su abuelo",
           "es_correcta": false
         },
         {
-          "texto": "Colgarlo en la pared",
+          "texto": "Su perro",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P011",
-      "enunciado": "El cielo se pone oscuro y salen las estrellas. ¿Qué momento del día es?",
+      "enunciado": "En la granja vivía un patito que no sabía nadar. Su mamá le enseñó en el estanque. ¿Quién le enseñó a nadar?",
       "tipo": "multiple",
-      "respuesta_esperada": "La noche",
-      "pista": "Es cuando la luna sale.",
-      "explicacion": "Cuando oscurece y salen las estrellas, es de noche.",
+      "respuesta_esperada": "Su mamá",
+      "pista": "Escucha la última oración del cuento.",
+      "explicacion": "La mamá del patito le enseñó a nadar.",
       "opciones": [
         {
-          "texto": "La mañana",
+          "texto": "Un gato",
           "es_correcta": false
         },
         {
-          "texto": "La noche",
+          "texto": "Su mamá",
           "es_correcta": true
         },
         {
-          "texto": "El mediodía",
+          "texto": "El granjero",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P012",
-      "enunciado": "Inflas un globo 🎈 muy, muy grande. ¿Qué puede pasar al final?",
+      "enunciado": "Camila cumplió seis años. Sus amigos le cantaron las mañanitas. ¿Cuántos años cumplió Camila?",
       "tipo": "multiple",
-      "respuesta_esperada": "Se revienta",
-      "pista": "Piensa qué pasa si le metes demasiado aire.",
-      "explicacion": "Si le metemos mucho aire, el globo se revienta.",
+      "respuesta_esperada": "Seis",
+      "pista": "Escucha la primera oración con atención.",
+      "explicacion": "Camila cumplió seis años.",
       "opciones": [
         {
-          "texto": "Se hace pequeño solo",
+          "texto": "Cinco",
           "es_correcta": false
         },
         {
-          "texto": "Se vuelve pelota",
+          "texto": "Siete",
           "es_correcta": false
         },
         {
-          "texto": "Se revienta",
+          "texto": "Seis",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P013",
-      "enunciado": "Pones un hielo 🧊 al sol. ¿Qué pasa después?",
+      "enunciado": "Una ardilla guardó nueces en un árbol. En el invierno tuvo mucha comida. ¿Qué guardó la ardilla?",
       "tipo": "multiple",
-      "respuesta_esperada": "Se derrite",
-      "pista": "Piensa qué le hace el calor al hielo.",
-      "explicacion": "Con el calor del sol, el hielo se derrite y se vuelve agua.",
+      "respuesta_esperada": "Nueces",
+      "pista": "Piensa en la comida que les gusta a las ardillas.",
+      "explicacion": "La ardilla guardó nueces para el invierno.",
       "opciones": [
         {
-          "texto": "Se derrite",
+          "texto": "Nueces",
           "es_correcta": true
         },
         {
-          "texto": "Se hace más grande",
+          "texto": "Piedras",
           "es_correcta": false
         },
         {
-          "texto": "Se vuelve piedra",
+          "texto": "Juguetes",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P014",
-      "enunciado": "¿Qué haces antes de cruzar la calle?",
+      "enunciado": "A Dani no le gustaba la oscuridad. Su papá le regaló una lamparita y durmió tranquilo. ¿Qué le regaló su papá?",
       "tipo": "multiple",
-      "respuesta_esperada": "Mirar a los dos lados",
-      "pista": "Hay que revisar que no vengan carros.",
-      "explicacion": "Antes de cruzar miramos a los dos lados, de la mano de un adulto.",
+      "respuesta_esperada": "Una lamparita",
+      "pista": "Piensa en algo que da luz en la noche.",
+      "explicacion": "Su papá le regaló una lamparita para dormir tranquilo.",
       "opciones": [
         {
-          "texto": "Correr sin ver",
+          "texto": "Un perrito",
           "es_correcta": false
         },
         {
-          "texto": "Mirar a los dos lados",
+          "texto": "Una lamparita",
           "es_correcta": true
         },
         {
-          "texto": "Cerrar los ojos",
+          "texto": "Una bicicleta",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P015",
-      "enunciado": "Riegas una planta todos los días 💧🌱. ¿Qué pasa al final?",
+      "enunciado": "El gato Simón subió a un árbol muy alto. Los bomberos lo bajaron con una escalera. ¿Quién bajó a Simón?",
       "tipo": "multiple",
-      "respuesta_esperada": "Crece y da flores 🌸",
-      "pista": "El agua ayuda a las plantas a crecer.",
-      "explicacion": "Con agua y sol, la planta crece y da flores.",
+      "respuesta_esperada": "Los bomberos",
+      "pista": "Escucha la segunda oración: ellos traían una escalera.",
+      "explicacion": "Los bomberos bajaron a Simón con una escalera.",
       "opciones": [
         {
-          "texto": "Se hace pequeña",
+          "texto": "Su dueña",
           "es_correcta": false
         },
         {
-          "texto": "Se va caminando",
+          "texto": "Un pájaro",
           "es_correcta": false
         },
         {
-          "texto": "Crece y da flores 🌸",
+          "texto": "Los bomberos",
           "es_correcta": true
         }
       ]

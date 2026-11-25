@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N10-P001",
-      "enunciado": "¿Cómo se dice «pelota» en inglés? ⚽",
+      "enunciado": "¿Cómo se dice «pelota» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Ball",
       "pista": "Es redonda y la puedes patear.",
@@ -20,7 +20,8 @@
           "texto": "Car",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pelota.png"
     },
     {
       "codigo": "ING-N10-P002",
@@ -46,7 +47,7 @@
     },
     {
       "codigo": "ING-N10-P003",
-      "enunciado": "¿Cómo se dice «carrito» en inglés? 🚗",
+      "enunciado": "¿Cómo se dice «carrito» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Car",
       "pista": "Tiene cuatro ruedas y hace brum brum.",
@@ -64,11 +65,12 @@
           "texto": "Car",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/carrito.png"
     },
     {
       "codigo": "ING-N10-P004",
-      "enunciado": "¿Qué significa «kite»? 🪁",
+      "enunciado": "¿Qué significa «kite»?",
       "tipo": "multiple",
       "respuesta_esperada": "Papalote",
       "pista": "Vuela en el cielo cuando hay viento.",
@@ -86,11 +88,12 @@
           "texto": "Muñeca",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/cometa.png"
     },
     {
       "codigo": "ING-N10-P005",
-      "enunciado": "¿Qué significa «teddy bear»? 🧸",
+      "enunciado": "¿Qué significa «teddy bear»?",
       "tipo": "multiple",
       "respuesta_esperada": "Osito de peluche",
       "pista": "Es suave y lo abrazas para dormir.",
@@ -108,11 +111,12 @@
           "texto": "Globo",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/osito_peluche.png"
     },
     {
       "codigo": "ING-N10-P006",
-      "enunciado": "¿Qué significa «balloon»? 🎈",
+      "enunciado": "¿Qué significa «balloon»?",
       "tipo": "multiple",
       "respuesta_esperada": "Globo",
       "pista": "Se infla con aire y se usa en las fiestas.",
@@ -130,11 +134,12 @@
           "texto": "Globo",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/globo.png"
     },
     {
       "codigo": "ING-N10-P007",
-      "enunciado": "¿Cómo se dice «camisa» en inglés? 👕",
+      "enunciado": "¿Cómo se dice «camisa» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Shirt",
       "pista": "Te la pones arriba, en el pecho.",
@@ -152,11 +157,12 @@
           "texto": "Hat",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/camisa.png"
     },
     {
       "codigo": "ING-N10-P008",
-      "enunciado": "¿Qué significa «shoes»? 👟",
+      "enunciado": "¿Qué significa «shoes»?",
       "tipo": "multiple",
       "respuesta_esperada": "Zapatos",
       "pista": "Te los pones en los pies para salir.",
@@ -174,11 +180,12 @@
           "texto": "Gorros",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/zapato.png"
     },
     {
       "codigo": "ING-N10-P009",
-      "enunciado": "¿Qué significa «hat»? 🎩",
+      "enunciado": "¿Qué significa «hat»?",
       "tipo": "multiple",
       "respuesta_esperada": "Sombrero",
       "pista": "Te lo pones en la cabeza.",
@@ -196,11 +203,12 @@
           "texto": "Sombrero",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/sombrero.png"
     },
     {
       "codigo": "ING-N10-P010",
-      "enunciado": "¿Qué significa «dress»? 👗",
+      "enunciado": "¿Qué significa «dress»?",
       "tipo": "multiple",
       "respuesta_esperada": "Vestido",
       "pista": "Lo usan algunas niñas para ir a una fiesta.",
@@ -218,11 +226,12 @@
           "texto": "Calcetín",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/vestido.png"
     },
     {
       "codigo": "ING-N10-P011",
-      "enunciado": "¿Qué significa «pants»? 👖",
+      "enunciado": "¿Qué significa «pants»?",
       "tipo": "multiple",
       "respuesta_esperada": "Pantalón",
       "pista": "Te lo pones en las piernas.",
@@ -240,11 +249,12 @@
           "texto": "Camisa",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pantalon.png"
     },
     {
       "codigo": "ING-N10-P012",
-      "enunciado": "¿Qué significa «socks»? 🧦",
+      "enunciado": "¿Qué significa «socks»?",
       "tipo": "multiple",
       "respuesta_esperada": "Calcetines",
       "pista": "Te los pones antes de los zapatos.",
@@ -262,11 +272,12 @@
           "texto": "Calcetines",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/calcetines.png"
     },
     {
       "codigo": "ING-N10-P013",
-      "enunciado": "¿Qué significa «jacket»? 🧥",
+      "enunciado": "¿Qué significa «jacket»?",
       "tipo": "multiple",
       "respuesta_esperada": "Chamarra",
       "pista": "Te la pones cuando hace frío, encima de la camisa.",
@@ -284,7 +295,8 @@
           "texto": "Gorra",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/chamarra.png"
     },
     {
       "codigo": "ING-N10-P014",
