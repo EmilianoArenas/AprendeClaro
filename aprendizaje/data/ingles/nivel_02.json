@@ -90,7 +90,7 @@
     },
     {
       "codigo": "ING-N02-P005",
-      "enunciado": "¿Qué número es «five»? 🖐️",
+      "enunciado": "¿Qué número es «five»?",
       "tipo": "multiple",
       "respuesta_esperada": "5",
       "pista": "Abre una mano y cuenta todos tus dedos.",
@@ -108,7 +108,8 @@
           "texto": "9",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/mano.png"
     },
     {
       "codigo": "ING-N02-P006",
@@ -156,7 +157,7 @@
     },
     {
       "codigo": "ING-N02-P008",
-      "enunciado": "¿Cómo se dice «ocho» en inglés? 🐙",
+      "enunciado": "¿Cómo se dice «ocho» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Eight",
       "pista": "Es el número de brazos de un pulpo.",
@@ -174,7 +175,8 @@
           "texto": "Nine",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pulpo.png"
     },
     {
       "codigo": "ING-N02-P009",
@@ -200,7 +202,7 @@
     },
     {
       "codigo": "ING-N02-P010",
-      "enunciado": "¿Cómo se dice «diez» en inglés? 🙌",
+      "enunciado": "¿Cómo se dice «diez» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Ten",
       "pista": "Son todos los dedos de tus dos manos.",
@@ -218,11 +220,12 @@
           "texto": "One",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/manos_arriba.png"
     },
     {
       "codigo": "ING-N02-P011",
-      "enunciado": "¿Cuántas estrellas hay? ⭐⭐⭐ Elige el número en inglés.",
+      "enunciado": "¿Cuántas estrellas hay? Elige el número en inglés.",
       "tipo": "multiple",
       "respuesta_esperada": "Three",
       "pista": "Cuenta las estrellas en español y luego busca ese número en inglés.",
@@ -240,11 +243,12 @@
           "texto": "Four",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/estrella.png"
     },
     {
       "codigo": "ING-N02-P012",
-      "enunciado": "¿Cuántos globos hay? 🎈🎈 Elige el número en inglés.",
+      "enunciado": "¿Cuántos globos hay? Elige el número en inglés.",
       "tipo": "multiple",
       "respuesta_esperada": "Two",
       "pista": "Cuenta los globos y piensa cómo se dice ese número en inglés.",
@@ -262,11 +266,12 @@
           "texto": "Two",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/globo.png"
     },
     {
       "codigo": "ING-N02-P013",
-      "enunciado": "¿Cuántas manzanas hay? 🍎🍎🍎🍎🍎 Elige el número en inglés.",
+      "enunciado": "¿Cuántas manzanas hay? Elige el número en inglés.",
       "tipo": "multiple",
       "respuesta_esperada": "Five",
       "pista": "Toca cada manzana mientras cuentas.",
@@ -284,7 +289,8 @@
           "texto": "Six",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/manzana.png"
     },
     {
       "codigo": "ING-N02-P014",

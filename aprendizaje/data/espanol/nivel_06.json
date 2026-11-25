@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ESP-N06-P001",
-      "enunciado": "Completa: El perro dice ___. 🐶",
+      "enunciado": "Completa: El perro dice ___.",
       "tipo": "multiple",
       "respuesta_esperada": "guau",
       "pista": "Piensa en el sonido que hace un perro cuando ladra.",
@@ -20,11 +20,12 @@
           "texto": "muu",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/perro.png"
     },
     {
       "codigo": "ESP-N06-P002",
-      "enunciado": "Completa: De noche vemos la ___ en el cielo. 🌙",
+      "enunciado": "Completa: De noche vemos la ___ en el cielo.",
       "tipo": "multiple",
       "respuesta_esperada": "luna",
       "pista": "Es redonda o en forma de sonrisa y brilla de noche.",
@@ -42,11 +43,12 @@
           "texto": "sopa",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/luna.png"
     },
     {
       "codigo": "ESP-N06-P003",
-      "enunciado": "Completa: Me lavo las manos con agua y ___. 🧼",
+      "enunciado": "Completa: Me lavo las manos con agua y ___.",
       "tipo": "multiple",
       "respuesta_esperada": "jabón",
       "pista": "Hace espuma y huele rico.",
@@ -64,11 +66,12 @@
           "texto": "jabón",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/jabon.png"
     },
     {
       "codigo": "ESP-N06-P004",
-      "enunciado": "Completa: Los pájaros tienen ___ para volar. 🐦",
+      "enunciado": "Completa: Los pájaros tienen ___ para volar.",
       "tipo": "multiple",
       "respuesta_esperada": "alas",
       "pista": "Las mueven arriba y abajo para subir al cielo.",
@@ -86,11 +89,12 @@
           "texto": "aletas",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pajaro.png"
     },
     {
       "codigo": "ESP-N06-P005",
-      "enunciado": "Completa: En invierno hace mucho ___. ❄️",
+      "enunciado": "Completa: En invierno hace mucho ___.",
       "tipo": "multiple",
       "respuesta_esperada": "frío",
       "pista": "Por eso usamos chamarra y bufanda.",
@@ -108,11 +112,12 @@
           "texto": "sol",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/copo_nieve.png"
     },
     {
       "codigo": "ESP-N06-P006",
-      "enunciado": "Completa: Mi mamá prepara la comida en la ___. 🍳",
+      "enunciado": "Completa: Mi mamá prepara la comida en la ___.",
       "tipo": "multiple",
       "respuesta_esperada": "cocina",
       "pista": "Ahí está la estufa.",
@@ -130,11 +135,12 @@
           "texto": "cocina",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/huevo_frito.png"
     },
     {
       "codigo": "ESP-N06-P007",
-      "enunciado": "Completa: La vaca nos da ___. 🐄",
+      "enunciado": "Completa: La vaca nos da ___.",
       "tipo": "multiple",
       "respuesta_esperada": "leche",
       "pista": "Es blanca y la tomas en un vaso.",
@@ -152,11 +158,12 @@
           "texto": "miel",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/vaca.png"
     },
     {
       "codigo": "ESP-N06-P008",
-      "enunciado": "Completa: Para escribir uso un ___. ✏️",
+      "enunciado": "Completa: Para escribir uso un ___.",
       "tipo": "multiple",
       "respuesta_esperada": "lápiz",
       "pista": "Tiene punta y deja una línea en el papel.",
@@ -174,11 +181,12 @@
           "texto": "zapato",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/lapiz.png"
     },
     {
       "codigo": "ESP-N06-P009",
-      "enunciado": "Completa: Las gallinas ponen ___. 🐔",
+      "enunciado": "Completa: Las gallinas ponen ___.",
       "tipo": "multiple",
       "respuesta_esperada": "huevos",
       "pista": "Son ovalados y de ahí pueden nacer pollitos.",
@@ -196,11 +204,12 @@
           "texto": "huevos",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/gallina.png"
     },
     {
       "codigo": "ESP-N06-P010",
-      "enunciado": "Completa: Cuando tengo sueño, me voy a ___. 😴",
+      "enunciado": "Completa: Cuando tengo sueño, me voy a ___.",
       "tipo": "multiple",
       "respuesta_esperada": "dormir",
       "pista": "Lo haces en tu cama, con los ojos cerrados.",
@@ -218,11 +227,12 @@
           "texto": "nadar",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/dormir.png"
     },
     {
       "codigo": "ESP-N06-P011",
-      "enunciado": "Completa: El semáforo en rojo dice ___. 🚦",
+      "enunciado": "Completa: El semáforo en rojo dice ___.",
       "tipo": "multiple",
       "respuesta_esperada": "alto",
       "pista": "Cuando lo ves, los carros se detienen.",
@@ -240,11 +250,12 @@
           "texto": "salta",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/semaforo.png"
     },
     {
       "codigo": "ESP-N06-P012",
-      "enunciado": "Completa: Para cruzar la calle tomo la ___ de un adulto. 🤝",
+      "enunciado": "Completa: Para cruzar la calle tomo la ___ de un adulto.",
       "tipo": "multiple",
       "respuesta_esperada": "mano",
       "pista": "Tiene cinco dedos.",
@@ -262,11 +273,12 @@
           "texto": "mano",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/apreton_manos.png"
     },
     {
       "codigo": "ESP-N06-P013",
-      "enunciado": "Completa: Las plantas necesitan ___ para crecer. 🌱",
+      "enunciado": "Completa: Las plantas necesitan ___ para crecer.",
       "tipo": "multiple",
       "respuesta_esperada": "agua",
       "pista": "Las regamos con una regadera.",
@@ -284,11 +296,12 @@
           "texto": "juguetes",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/planta.png"
     },
     {
       "codigo": "ESP-N06-P014",
-      "enunciado": "Completa: En la noche las estrellas ___. ✨",
+      "enunciado": "Completa: En la noche las estrellas ___.",
       "tipo": "multiple",
       "respuesta_esperada": "brillan",
       "pista": "Piensa qué hacen las estrellas en el cielo oscuro.",
@@ -306,11 +319,12 @@
           "texto": "nadan",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/brillo.png"
     },
     {
       "codigo": "ESP-N06-P015",
-      "enunciado": "Completa: Si estoy triste, mi familia me da un ___. 🤗",
+      "enunciado": "Completa: Si estoy triste, mi familia me da un ___.",
       "tipo": "multiple",
       "respuesta_esperada": "abrazo",
       "pista": "Lo das con tus brazos para mostrar cariño.",
@@ -328,7 +342,8 @@
           "texto": "abrazo",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/abrazo.png"
     }
   ]
 }

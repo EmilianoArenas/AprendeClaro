@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ESP-N01-P001",
-      "enunciado": "¿Con qué letra empieza la palabra oso? 🐻",
+      "enunciado": "¿Con qué letra empieza la palabra oso?",
       "tipo": "multiple",
       "respuesta_esperada": "O",
       "pista": "Di la palabra despacito y escucha el primer sonido.",
@@ -20,11 +20,12 @@
           "texto": "U",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/oso.png"
     },
     {
       "codigo": "ESP-N01-P002",
-      "enunciado": "¿Con qué letra empieza la palabra abeja? 🐝",
+      "enunciado": "¿Con qué letra empieza la palabra abeja?",
       "tipo": "multiple",
       "respuesta_esperada": "A",
       "pista": "Di la palabra despacito y escucha cómo suena al principio.",
@@ -42,11 +43,12 @@
           "texto": "I",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/abeja.png"
     },
     {
       "codigo": "ESP-N01-P003",
-      "enunciado": "¿Con qué letra empieza la palabra elefante? 🐘",
+      "enunciado": "¿Con qué letra empieza la palabra elefante?",
       "tipo": "multiple",
       "respuesta_esperada": "E",
       "pista": "Abre la boca y di la palabra despacito. ¿Qué sonido sale primero?",
@@ -64,11 +66,12 @@
           "texto": "E",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/elefante.png"
     },
     {
       "codigo": "ESP-N01-P004",
-      "enunciado": "¿Con qué letra empieza la palabra iglesia? ⛪",
+      "enunciado": "¿Con qué letra empieza la palabra iglesia?",
       "tipo": "multiple",
       "respuesta_esperada": "I",
       "pista": "Di la palabra en voz alta y fíjate en el primer sonido.",
@@ -86,11 +89,12 @@
           "texto": "U",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/iglesia.png"
     },
     {
       "codigo": "ESP-N01-P005",
-      "enunciado": "¿Con qué letra empieza la palabra uva? 🍇",
+      "enunciado": "¿Con qué letra empieza la palabra uva?",
       "tipo": "multiple",
       "respuesta_esperada": "U",
       "pista": "Pon tus labios redonditos y di la palabra despacio.",
@@ -108,11 +112,12 @@
           "texto": "A",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/uvas.png"
     },
     {
       "codigo": "ESP-N01-P006",
-      "enunciado": "¿Con qué letra empieza la palabra mamá? 👩",
+      "enunciado": "¿Con qué letra empieza la palabra mamá?",
       "tipo": "multiple",
       "respuesta_esperada": "M",
       "pista": "Cierra los labios y di la palabra. ¿Qué sonido haces al principio?",
@@ -130,11 +135,12 @@
           "texto": "M",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/mama.png"
     },
     {
       "codigo": "ESP-N01-P007",
-      "enunciado": "¿Con qué letra empieza la palabra sol? ☀️",
+      "enunciado": "¿Con qué letra empieza la palabra sol?",
       "tipo": "multiple",
       "respuesta_esperada": "S",
       "pista": "Di la palabra y escucha el sonido que suena como una serpiente.",
@@ -152,11 +158,12 @@
           "texto": "M",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sol.png"
     },
     {
       "codigo": "ESP-N01-P008",
-      "enunciado": "¿Con qué letra empieza la palabra pato? 🦆",
+      "enunciado": "¿Con qué letra empieza la palabra pato?",
       "tipo": "multiple",
       "respuesta_esperada": "P",
       "pista": "Junta tus labios y suelta el aire al decir la palabra.",
@@ -174,11 +181,12 @@
           "texto": "T",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/pato.png"
     },
     {
       "codigo": "ESP-N01-P009",
-      "enunciado": "¿Con qué letra empieza la palabra luna? 🌙",
+      "enunciado": "¿Con qué letra empieza la palabra luna?",
       "tipo": "multiple",
       "respuesta_esperada": "L",
       "pista": "Pon tu lengua arriba, detrás de los dientes, y di la palabra.",
@@ -196,11 +204,12 @@
           "texto": "L",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/luna.png"
     },
     {
       "codigo": "ESP-N01-P010",
-      "enunciado": "¿Con qué letra empieza la palabra nube? ☁️",
+      "enunciado": "¿Con qué letra empieza la palabra nube?",
       "tipo": "multiple",
       "respuesta_esperada": "N",
       "pista": "Di la palabra despacio. El sonido sale por la nariz.",
@@ -218,11 +227,12 @@
           "texto": "L",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/nube.png"
     },
     {
       "codigo": "ESP-N01-P011",
-      "enunciado": "¿Con qué vocal termina la palabra casa? 🏠",
+      "enunciado": "¿Con qué vocal termina la palabra casa?",
       "tipo": "multiple",
       "respuesta_esperada": "A",
       "pista": "Di la palabra despacito y escucha el último sonido.",
@@ -240,11 +250,12 @@
           "texto": "E",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/casa.png"
     },
     {
       "codigo": "ESP-N01-P012",
-      "enunciado": "¿Con qué vocal termina la palabra perro? 🐶",
+      "enunciado": "¿Con qué vocal termina la palabra perro?",
       "tipo": "multiple",
       "respuesta_esperada": "O",
       "pista": "Di la palabra despacito y escucha cómo termina.",
@@ -262,7 +273,8 @@
           "texto": "O",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/perro.png"
     },
     {
       "codigo": "ESP-N01-P013",
@@ -310,7 +322,7 @@
     },
     {
       "codigo": "ESP-N01-P015",
-      "enunciado": "¿Qué letra suena como una abeja zumbando: zzz? 🐝",
+      "enunciado": "¿Qué letra suena como una abeja zumbando: zzz?",
       "tipo": "multiple",
       "respuesta_esperada": "Z",
       "pista": "Junta tus dientes y haz el sonido de la abeja.",
@@ -328,7 +340,8 @@
           "texto": "Z",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/abeja.png"
     }
   ]
 }

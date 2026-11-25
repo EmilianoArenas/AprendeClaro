@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ESP-N03-P001",
-      "enunciado": "Con las letras s, o, l se forma algo que brilla en el cielo. ¿Qué palabra es? ☀️",
+      "enunciado": "Con las letras s, o, l se forma algo que brilla en el cielo. ¿Qué palabra es?",
       "tipo": "multiple",
       "respuesta_esperada": "sol",
       "pista": "Piensa en lo que brilla en el cielo de día.",
@@ -20,11 +20,12 @@
           "texto": "lso",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sol.png"
     },
     {
       "codigo": "ESP-N03-P002",
-      "enunciado": "¿Qué palabra está bien escrita? 🐱",
+      "enunciado": "¿Qué palabra está bien escrita?",
       "tipo": "multiple",
       "respuesta_esperada": "gato",
       "pista": "Di la palabra despacito y busca las letras en ese orden.",
@@ -42,11 +43,12 @@
           "texto": "agto",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/gato.png"
     },
     {
       "codigo": "ESP-N03-P003",
-      "enunciado": "Elige la palabra bien escrita para esta fruta: 🍎",
+      "enunciado": "Elige la palabra bien escrita para esta fruta:",
       "tipo": "multiple",
       "respuesta_esperada": "manzana",
       "pista": "Di la palabra despacio, sílaba por sílaba: tres pedacitos.",
@@ -64,11 +66,12 @@
           "texto": "manzana",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/manzana.png"
     },
     {
       "codigo": "ESP-N03-P004",
-      "enunciado": "¿Qué letra le falta a ca_a para decir casa? 🏠",
+      "enunciado": "¿Qué letra le falta a ca_a para decir casa?",
       "tipo": "multiple",
       "respuesta_esperada": "s",
       "pista": "Di la palabra y escucha el sonido de serpiente en el medio.",
@@ -86,11 +89,12 @@
           "texto": "p",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/casa.png"
     },
     {
       "codigo": "ESP-N03-P005",
-      "enunciado": "¿Qué letra le falta a _ato para decir pato? 🦆",
+      "enunciado": "¿Qué letra le falta a _ato para decir pato?",
       "tipo": "multiple",
       "respuesta_esperada": "p",
       "pista": "Junta tus labios y suelta el aire al empezar la palabra.",
@@ -108,11 +112,12 @@
           "texto": "r",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/pato.png"
     },
     {
       "codigo": "ESP-N03-P006",
-      "enunciado": "¿Qué letra le falta a lu_a para decir luna? 🌙",
+      "enunciado": "¿Qué letra le falta a lu_a para decir luna?",
       "tipo": "multiple",
       "respuesta_esperada": "n",
       "pista": "Di la palabra y escucha el sonido que sale por la nariz.",
@@ -130,7 +135,8 @@
           "texto": "n",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/luna.png"
     },
     {
       "codigo": "ESP-N03-P007",
@@ -156,7 +162,7 @@
     },
     {
       "codigo": "ESP-N03-P008",
-      "enunciado": "Con las sílabas pi y ña, ¿qué fruta se forma? 🍍",
+      "enunciado": "Con las sílabas pi y ña, ¿qué fruta se forma?",
       "tipo": "multiple",
       "respuesta_esperada": "piña",
       "pista": "Junta las dos sílabas rapidito, en el mismo orden.",
@@ -174,11 +180,12 @@
           "texto": "niña",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pina.png"
     },
     {
       "codigo": "ESP-N03-P009",
-      "enunciado": "Ordena las sílabas to y ga para formar un animal. 🐱",
+      "enunciado": "Ordena las sílabas to y ga para formar un animal.",
       "tipo": "multiple",
       "respuesta_esperada": "gato",
       "pista": "Piensa en el animal que dice miau y escucha cómo empieza.",
@@ -196,11 +203,12 @@
           "texto": "gato",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/gato.png"
     },
     {
       "codigo": "ESP-N03-P010",
-      "enunciado": "Ordena las sílabas sa y ca para formar el lugar donde vives. 🏠",
+      "enunciado": "Ordena las sílabas sa y ca para formar el lugar donde vives.",
       "tipo": "multiple",
       "respuesta_esperada": "casa",
       "pista": "Piensa dónde duermes cada noche y escucha su primer pedacito.",
@@ -218,11 +226,12 @@
           "texto": "sacca",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/casa.png"
     },
     {
       "codigo": "ESP-N03-P011",
-      "enunciado": "¿Qué palabra se forma con las letras m, a, r? 🌊",
+      "enunciado": "¿Qué palabra se forma con las letras m, a, r?",
       "tipo": "multiple",
       "respuesta_esperada": "mar",
       "pista": "Es un lugar con mucha agua y olas.",
@@ -240,7 +249,8 @@
           "texto": "amr",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/mar.png"
     },
     {
       "codigo": "ESP-N03-P012",
@@ -266,7 +276,7 @@
     },
     {
       "codigo": "ESP-N03-P013",
-      "enunciado": "¿Cuál palabra rima con ratón? 🐭",
+      "enunciado": "¿Cuál palabra rima con ratón?",
       "tipo": "multiple",
       "respuesta_esperada": "botón",
       "pista": "Rimar es terminar con el mismo sonido. Escucha el final de ratón.",
@@ -284,7 +294,8 @@
           "texto": "mesa",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/raton.png"
     },
     {
       "codigo": "ESP-N03-P014",
@@ -310,7 +321,7 @@
     },
     {
       "codigo": "ESP-N03-P015",
-      "enunciado": "¿Cuál palabra rima con flor? 🌸",
+      "enunciado": "¿Cuál palabra rima con flor?",
       "tipo": "multiple",
       "respuesta_esperada": "color",
       "pista": "Escucha el final de flor y busca otra palabra que suene igual.",
@@ -328,7 +339,8 @@
           "texto": "color",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/flor.png"
     }
   ]
 }

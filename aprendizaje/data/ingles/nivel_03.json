@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N03-P001",
-      "enunciado": "¿Cómo se dice «rojo» en inglés? 🔴",
+      "enunciado": "¿Cómo se dice «rojo» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Red",
       "pista": "Piensa en el color de una fresa.",
@@ -20,11 +20,12 @@
           "texto": "Green",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/rojo.png"
     },
     {
       "codigo": "ING-N03-P002",
-      "enunciado": "¿Cómo se dice «azul» en inglés? 🔵",
+      "enunciado": "¿Cómo se dice «azul» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Blue",
       "pista": "Es el color del cielo y del mar.",
@@ -42,11 +43,12 @@
           "texto": "Yellow",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/azul.png"
     },
     {
       "codigo": "ING-N03-P003",
-      "enunciado": "¿Cómo se dice «verde» en inglés? 🟢",
+      "enunciado": "¿Cómo se dice «verde» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Green",
       "pista": "Es el color del pasto y de las hojas.",
@@ -64,11 +66,12 @@
           "texto": "Green",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/verde.png"
     },
     {
       "codigo": "ING-N03-P004",
-      "enunciado": "¿Cómo se dice «amarillo» en inglés? 🟡",
+      "enunciado": "¿Cómo se dice «amarillo» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Yellow",
       "pista": "Es el color del sol y del plátano.",
@@ -86,11 +89,12 @@
           "texto": "White",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/amarillo.png"
     },
     {
       "codigo": "ING-N03-P005",
-      "enunciado": "¿Qué color es «black»? ⚫",
+      "enunciado": "¿Qué color es «black»?",
       "tipo": "multiple",
       "respuesta_esperada": "Negro",
       "pista": "Es el color de la noche sin estrellas.",
@@ -108,11 +112,12 @@
           "texto": "Café",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/negro.png"
     },
     {
       "codigo": "ING-N03-P006",
-      "enunciado": "¿Qué color es «white»? ⚪",
+      "enunciado": "¿Qué color es «white»?",
       "tipo": "multiple",
       "respuesta_esperada": "Blanco",
       "pista": "Es el color de la nieve y de la leche.",
@@ -130,11 +135,12 @@
           "texto": "Blanco",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/blanco.png"
     },
     {
       "codigo": "ING-N03-P007",
-      "enunciado": "¿Qué color es «pink»? 🩷",
+      "enunciado": "¿Qué color es «pink»?",
       "tipo": "multiple",
       "respuesta_esperada": "Rosa",
       "pista": "Es el color de los flamencos.",
@@ -152,11 +158,12 @@
           "texto": "Verde",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/rosa.png"
     },
     {
       "codigo": "ING-N03-P008",
-      "enunciado": "¿Qué color es «orange»? 🟠",
+      "enunciado": "¿Qué color es «orange»?",
       "tipo": "multiple",
       "respuesta_esperada": "Naranja",
       "pista": "Tiene el mismo nombre que una fruta redonda y jugosa.",
@@ -174,11 +181,12 @@
           "texto": "Rojo",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/naranja_color.png"
     },
     {
       "codigo": "ING-N03-P009",
-      "enunciado": "¿Qué color es «purple»? 🟣",
+      "enunciado": "¿Qué color es «purple»?",
       "tipo": "multiple",
       "respuesta_esperada": "Morado",
       "pista": "Es el color de las uvas oscuras.",
@@ -196,11 +204,12 @@
           "texto": "Morado",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/morado.png"
     },
     {
       "codigo": "ING-N03-P010",
-      "enunciado": "¿Qué color es «brown»? 🟤",
+      "enunciado": "¿Qué color es «brown»?",
       "tipo": "multiple",
       "respuesta_esperada": "Café",
       "pista": "Es el color del chocolate y de la tierra.",
@@ -218,11 +227,12 @@
           "texto": "Negro",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/cafe.png"
     },
     {
       "codigo": "ING-N03-P011",
-      "enunciado": "¿Qué color en inglés tiene el pasto? 🌿",
+      "enunciado": "¿Qué color en inglés tiene el pasto?",
       "tipo": "multiple",
       "respuesta_esperada": "Green",
       "pista": "Piensa en el color del pasto en español y busca su nombre en inglés.",
@@ -240,11 +250,12 @@
           "texto": "Pink",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pasto.png"
     },
     {
       "codigo": "ING-N03-P012",
-      "enunciado": "¿Qué color en inglés tiene el sol? ☀️",
+      "enunciado": "¿Qué color en inglés tiene el sol?",
       "tipo": "multiple",
       "respuesta_esperada": "Yellow",
       "pista": "Piensa en el color del sol en español.",
@@ -262,7 +273,8 @@
           "texto": "Yellow",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sol.png"
     },
     {
       "codigo": "ING-N03-P013",
@@ -288,7 +300,7 @@
     },
     {
       "codigo": "ING-N03-P014",
-      "enunciado": "¿Qué color en inglés tiene la nieve? ❄️",
+      "enunciado": "¿Qué color en inglés tiene la nieve?",
       "tipo": "multiple",
       "respuesta_esperada": "White",
       "pista": "La nieve es del mismo color que la leche.",
@@ -306,11 +318,12 @@
           "texto": "Green",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/copo_nieve.png"
     },
     {
       "codigo": "ING-N03-P015",
-      "enunciado": "¿Qué color en inglés tiene un elefante? 🐘",
+      "enunciado": "¿Qué color en inglés tiene un elefante?",
       "tipo": "multiple",
       "respuesta_esperada": "Gray",
       "pista": "Piensa en el color de un elefante en español.",
@@ -328,7 +341,8 @@
           "texto": "Gray",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/elefante.png"
     }
   ]
 }

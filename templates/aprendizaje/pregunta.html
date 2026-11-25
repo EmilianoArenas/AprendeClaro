@@ -27,12 +27,33 @@
                     aria-label="Escuchar la pregunta">🔊</button>
         </h1>
 
-        {% if pregunta.imagen %}
-            <img
-                class="imagen-pregunta"
-                src="{{ pregunta.imagen }}"
-                alt="Imagen de la pregunta"
-            >
+     {% if pregunta.imagen %}
+            {% if pregunta.codigo == 'ING-N02-P011' %}
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Estrella 1">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Estrella 2">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Estrella 3">
+                </div>
+            {% elif pregunta.codigo == 'ING-N02-P012' %}
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Globo 1">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Globo 2">
+                </div>
+            {% elif pregunta.codigo == 'ING-N02-P013' %}
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 1">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 2">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 3">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 4">
+                    <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 5">
+                </div>
+            {% else %}
+                <img
+                    class="imagen-pregunta"
+                    src="{{ pregunta.imagen }}"
+                    alt="Imagen de la pregunta"
+                >
+            {% endif %}
         {% endif %}
 
         {% if retro %}

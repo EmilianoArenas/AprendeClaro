@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ESP-N05-P001",
-      "enunciado": "Completa la palabra: ga_o 🐱",
+      "enunciado": "Completa la palabra: ga_o",
       "tipo": "multiple",
       "respuesta_esperada": "t",
       "pista": "Es un animal que dice miau. Di su nombre despacito.",
@@ -20,11 +20,12 @@
           "texto": "l",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/gato.png"
     },
     {
       "codigo": "ESP-N05-P002",
-      "enunciado": "Completa la palabra: pe_ro 🐶",
+      "enunciado": "Completa la palabra: pe_ro",
       "tipo": "multiple",
       "respuesta_esperada": "r",
       "pista": "Es un animal que ladra. Su nombre suena fuerte en medio.",
@@ -42,7 +43,8 @@
           "texto": "s",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/perro.png"
     },
     {
       "codigo": "ESP-N05-P003",
@@ -68,7 +70,7 @@
     },
     {
       "codigo": "ESP-N05-P004",
-      "enunciado": "Completa la palabra: ár_ol 🌳",
+      "enunciado": "Completa la palabra: ár_ol",
       "tipo": "multiple",
       "respuesta_esperada": "b",
       "pista": "Tiene tronco, ramas y hojas. Junta los labios en medio de la palabra.",
@@ -86,11 +88,12 @@
           "texto": "p",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/arbol.png"
     },
     {
       "codigo": "ESP-N05-P005",
-      "enunciado": "Completa la palabra: flo_ 🌸",
+      "enunciado": "Completa la palabra: flo_",
       "tipo": "multiple",
       "respuesta_esperada": "r",
       "pista": "Crece en el jardín y huele rico. Escucha cómo termina.",
@@ -108,11 +111,12 @@
           "texto": "n",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/flor.png"
     },
     {
       "codigo": "ESP-N05-P006",
-      "enunciado": "Completa la palabra: _apato 👟",
+      "enunciado": "Completa la palabra: _apato",
       "tipo": "multiple",
       "respuesta_esperada": "z",
       "pista": "Te lo pones en el pie. Empieza con la última letra del abecedario.",
@@ -130,11 +134,12 @@
           "texto": "z",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/zapato.png"
     },
     {
       "codigo": "ESP-N05-P007",
-      "enunciado": "Completa la palabra: es_rella ⭐",
+      "enunciado": "Completa la palabra: es_rella",
       "tipo": "multiple",
       "respuesta_esperada": "t",
       "pista": "Brilla en el cielo de noche. Di la palabra despacito.",
@@ -152,11 +157,12 @@
           "texto": "c",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/estrella.png"
     },
     {
       "codigo": "ESP-N05-P008",
-      "enunciado": "Completa la palabra: l_bro 📖",
+      "enunciado": "Completa la palabra: l_bro",
       "tipo": "multiple",
       "respuesta_esperada": "i",
       "pista": "Lo lees en la escuela y tiene muchas hojas.",
@@ -174,11 +180,12 @@
           "texto": "o",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/libro.png"
     },
     {
       "codigo": "ESP-N05-P009",
-      "enunciado": "¿Qué sílaba completa la palabra ma__posa? 🦋",
+      "enunciado": "¿Qué sílaba completa la palabra ma__posa?",
       "tipo": "multiple",
       "respuesta_esperada": "ri",
       "pista": "Es un insecto con alas de colores. Di su nombre en aplausos.",
@@ -196,11 +203,12 @@
           "texto": "ri",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/mariposa.png"
     },
     {
       "codigo": "ESP-N05-P010",
-      "enunciado": "¿Qué sílaba completa la palabra pe__ta? ⚽",
+      "enunciado": "¿Qué sílaba completa la palabra pe__ta?",
       "tipo": "multiple",
       "respuesta_esperada": "lo",
       "pista": "Es redonda y se patea. Di su nombre en aplausos.",
@@ -218,11 +226,12 @@
           "texto": "to",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pelota.png"
     },
     {
       "codigo": "ESP-N05-P011",
-      "enunciado": "¿Qué sílaba completa la palabra __nejo? 🐰",
+      "enunciado": "¿Qué sílaba completa la palabra __nejo?",
       "tipo": "multiple",
       "respuesta_esperada": "co",
       "pista": "Es un animal de orejas largas que salta.",
@@ -240,11 +249,12 @@
           "texto": "to",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/conejo.png"
     },
     {
       "codigo": "ESP-N05-P012",
-      "enunciado": "¿Qué sílaba completa la palabra plá__no? 🍌",
+      "enunciado": "¿Qué sílaba completa la palabra plá__no?",
       "tipo": "multiple",
       "respuesta_esperada": "ta",
       "pista": "Es una fruta amarilla. Di su nombre en tres aplausos.",
@@ -262,11 +272,12 @@
           "texto": "ta",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/platano.png"
     },
     {
       "codigo": "ESP-N05-P013",
-      "enunciado": "¿Qué sílaba completa la palabra ca__llo? 🐴",
+      "enunciado": "¿Qué sílaba completa la palabra ca__llo?",
       "tipo": "multiple",
       "respuesta_esperada": "ba",
       "pista": "Es un animal que relincha y se puede montar.",
@@ -284,11 +295,12 @@
           "texto": "ma",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/caballo.png"
     },
     {
       "codigo": "ESP-N05-P014",
-      "enunciado": "¿Qué sílaba completa la palabra ven__na? 🪟",
+      "enunciado": "¿Qué sílaba completa la palabra ven__na?",
       "tipo": "multiple",
       "respuesta_esperada": "ta",
       "pista": "Por ahí entra la luz a tu casa.",
@@ -306,11 +318,12 @@
           "texto": "ca",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/ventana.png"
     },
     {
       "codigo": "ESP-N05-P015",
-      "enunciado": "¿Qué sílaba completa la palabra tor__ga? 🐢",
+      "enunciado": "¿Qué sílaba completa la palabra tor__ga?",
       "tipo": "multiple",
       "respuesta_esperada": "tu",
       "pista": "Es un animal lento que lleva su casa en la espalda.",
@@ -328,7 +341,8 @@
           "texto": "tu",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/tortuga.png"
     }
   ]
 }

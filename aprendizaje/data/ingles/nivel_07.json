@@ -24,7 +24,7 @@
     },
     {
       "codigo": "ING-N07-P002",
-      "enunciado": "¿Cómo se dice «mano» en inglés? ✋",
+      "enunciado": "¿Cómo se dice «mano» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Hand",
       "pista": "Tiene cinco dedos.",
@@ -42,11 +42,12 @@
           "texto": "Nose",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/mano.png"
     },
     {
       "codigo": "ING-N07-P003",
-      "enunciado": "¿Qué significa «eyes»? 👀",
+      "enunciado": "¿Qué significa «eyes»?",
       "tipo": "multiple",
       "respuesta_esperada": "Ojos",
       "pista": "Los usas para ver.",
@@ -64,11 +65,12 @@
           "texto": "Ojos",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/ojos.png"
     },
     {
       "codigo": "ING-N07-P004",
-      "enunciado": "¿Qué significa «nose»? 👃",
+      "enunciado": "¿Qué significa «nose»?",
       "tipo": "multiple",
       "respuesta_esperada": "Nariz",
       "pista": "La usas para oler las flores.",
@@ -86,11 +88,12 @@
           "texto": "Mano",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/nariz.png"
     },
     {
       "codigo": "ING-N07-P005",
-      "enunciado": "¿Qué significa «mouth»? 👄",
+      "enunciado": "¿Qué significa «mouth»?",
       "tipo": "multiple",
       "respuesta_esperada": "Boca",
       "pista": "La usas para comer y para hablar.",
@@ -108,11 +111,12 @@
           "texto": "Pelo",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/boca.png"
     },
     {
       "codigo": "ING-N07-P006",
-      "enunciado": "¿Qué significa «ears»? 👂",
+      "enunciado": "¿Qué significa «ears»?",
       "tipo": "multiple",
       "respuesta_esperada": "Orejas",
       "pista": "Las usas para escuchar.",
@@ -130,11 +134,12 @@
           "texto": "Orejas",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/orejas.png"
     },
     {
       "codigo": "ING-N07-P007",
-      "enunciado": "¿Cómo se dice «pie» en inglés? 🦶",
+      "enunciado": "¿Cómo se dice «pie» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Foot",
       "pista": "Lo usas para caminar y patear la pelota.",
@@ -152,11 +157,12 @@
           "texto": "Arm",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pie.png"
     },
     {
       "codigo": "ING-N07-P008",
-      "enunciado": "¿Qué significa «arm»? 💪",
+      "enunciado": "¿Qué significa «arm»?",
       "tipo": "multiple",
       "respuesta_esperada": "Brazo",
       "pista": "Lo usas para abrazar y cargar cosas.",
@@ -174,11 +180,12 @@
           "texto": "Cabeza",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/brazo.png"
     },
     {
       "codigo": "ING-N07-P009",
-      "enunciado": "¿Qué significa «leg»? 🦵",
+      "enunciado": "¿Qué significa «leg»?",
       "tipo": "multiple",
       "respuesta_esperada": "Pierna",
       "pista": "La usas para caminar y saltar.",
@@ -196,7 +203,8 @@
           "texto": "Pierna",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pierna.png"
     },
     {
       "codigo": "ING-N07-P010",
@@ -288,7 +296,7 @@
     },
     {
       "codigo": "ING-N07-P014",
-      "enunciado": "¿Qué significa «teeth»? 🦷",
+      "enunciado": "¿Qué significa «teeth»?",
       "tipo": "multiple",
       "respuesta_esperada": "Dientes",
       "pista": "Los lavas con cepillo después de comer.",
@@ -306,7 +314,8 @@
           "texto": "Ojos",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/diente.png"
     },
     {
       "codigo": "ING-N07-P015",
