@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N08-P001",
-      "enunciado": "¿Cómo se dice «agua» en inglés? 💧",
+      "enunciado": "¿Cómo se dice «agua» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Water",
       "pista": "La tomas cuando tienes sed y es transparente.",
@@ -20,11 +20,12 @@
           "texto": "Juice",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/agua.png"
     },
     {
       "codigo": "ING-N08-P002",
-      "enunciado": "¿Cómo se dice «leche» en inglés? 🥛",
+      "enunciado": "¿Cómo se dice «leche» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Milk",
       "pista": "Es blanca y nos la da la vaca.",
@@ -42,11 +43,12 @@
           "texto": "Bread",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/leche.png"
     },
     {
       "codigo": "ING-N08-P003",
-      "enunciado": "¿Qué significa «bread»? 🍞",
+      "enunciado": "¿Qué significa «bread»?",
       "tipo": "multiple",
       "respuesta_esperada": "Pan",
       "pista": "Se usa para hacer sándwiches.",
@@ -64,11 +66,12 @@
           "texto": "Pan",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pan.png"
     },
     {
       "codigo": "ING-N08-P004",
-      "enunciado": "¿Qué significa «egg»? 🥚",
+      "enunciado": "¿Qué significa «egg»?",
       "tipo": "multiple",
       "respuesta_esperada": "Huevo",
       "pista": "Lo ponen las gallinas.",
@@ -86,11 +89,12 @@
           "texto": "Arroz",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/huevo.png"
     },
     {
       "codigo": "ING-N08-P005",
-      "enunciado": "¿Qué significa «cheese»? 🧀",
+      "enunciado": "¿Qué significa «cheese»?",
       "tipo": "multiple",
       "respuesta_esperada": "Queso",
       "pista": "Es amarillo y les gusta mucho a los ratones.",
@@ -108,11 +112,12 @@
           "texto": "Pastel",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/queso.png"
     },
     {
       "codigo": "ING-N08-P006",
-      "enunciado": "¿Cómo se dice «pastel» en inglés? 🎂",
+      "enunciado": "¿Cómo se dice «pastel» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Cake",
       "pista": "Lo comes en tu cumpleaños.",
@@ -130,11 +135,12 @@
           "texto": "Cake",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pastel.png"
     },
     {
       "codigo": "ING-N08-P007",
-      "enunciado": "¿Qué significa «rice»? 🍚",
+      "enunciado": "¿Qué significa «rice»?",
       "tipo": "multiple",
       "respuesta_esperada": "Arroz",
       "pista": "Son granitos blancos que se cocinan.",
@@ -152,11 +158,12 @@
           "texto": "Pollo",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/arroz.png"
     },
     {
       "codigo": "ING-N08-P008",
-      "enunciado": "¿Qué significa «soup»? 🍲",
+      "enunciado": "¿Qué significa «soup»?",
       "tipo": "multiple",
       "respuesta_esperada": "Sopa",
       "pista": "Se come caliente con cuchara.",
@@ -174,11 +181,12 @@
           "texto": "Jugo",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sopa.png"
     },
     {
       "codigo": "ING-N08-P009",
-      "enunciado": "¿Cómo se dice «pollo» en inglés? 🍗",
+      "enunciado": "¿Cómo se dice «pollo» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Chicken",
       "pista": "Es también el nombre del ave que pone huevos.",
@@ -196,11 +204,12 @@
           "texto": "Chicken",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pollo.png"
     },
     {
       "codigo": "ING-N08-P010",
-      "enunciado": "¿Qué significa «juice»? 🧃",
+      "enunciado": "¿Qué significa «juice»?",
       "tipo": "multiple",
       "respuesta_esperada": "Jugo",
       "pista": "Se hace exprimiendo frutas.",
@@ -218,11 +227,12 @@
           "texto": "Agua",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/jugo.png"
     },
     {
       "codigo": "ING-N08-P011",
-      "enunciado": "¿Qué significa «ice cream»? 🍦",
+      "enunciado": "¿Qué significa «ice cream»?",
       "tipo": "multiple",
       "respuesta_esperada": "Helado",
       "pista": "Es frío, dulce y se derrite con el sol.",
@@ -240,11 +250,12 @@
           "texto": "Dulce",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/helado.png"
     },
     {
       "codigo": "ING-N08-P012",
-      "enunciado": "¿Qué significa «cookie»? 🍪",
+      "enunciado": "¿Qué significa «cookie»?",
       "tipo": "multiple",
       "respuesta_esperada": "Galleta",
       "pista": "Es redonda, crujiente y a veces tiene chispas de chocolate.",
@@ -262,7 +273,8 @@
           "texto": "Galleta",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/galleta.png"
     },
     {
       "codigo": "ING-N08-P013",

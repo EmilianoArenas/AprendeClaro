@@ -2,330 +2,390 @@
   "preguntas": [
     {
       "codigo": "ESP-N07-P001",
-      "enunciado": "¿Qué está haciendo esta persona? 🏊",
+      "enunciado": "Primero siembras una semilla. ¿Qué pasa después?",
       "tipo": "multiple",
-      "respuesta_esperada": "Está nadando",
-      "pista": "Mira dónde está: hay agua a su alrededor.",
-      "explicacion": "Está en el agua moviendo los brazos: está nadando.",
+      "imagen": "preguntas/espanol/planta.png",
+      "respuesta_esperada": "Crece una planta",
+      "pista": "Las semillas necesitan agua y sol para crecer.",
+      "explicacion": "Primero sembramos la semilla y después crece una planta.",
       "opciones": [
         {
-          "texto": "Está nadando",
+          "texto": "Crece una planta",
+          "imagen": "preguntas/espanol/planta.png",
           "es_correcta": true
         },
         {
-          "texto": "Está durmiendo",
+          "texto": "Se vuelve una pelota",
+          "imagen": "preguntas/comunes/pelota.png",
           "es_correcta": false
         },
         {
-          "texto": "Está comiendo",
+          "texto": "Sale un pez",
+          "imagen": "preguntas/ingles/pez.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P002",
-      "enunciado": "¿Qué ves en la imagen? 🌧️☂️",
+      "enunciado": "Observa la gallina: ¿qué hubo primero antes de que naciera?",
       "tipo": "multiple",
-      "respuesta_esperada": "Está lloviendo",
-      "pista": "Fíjate en lo que cae de la nube.",
-      "explicacion": "Cae agua de la nube: está lloviendo.",
+      "imagen": "preguntas/comunes/gallina.png",
+      "respuesta_esperada": "Un huevo",
+      "pista": "Piensa de dónde sale un pollito.",
+      "explicacion": "Primero hay un huevo, luego nace el pollito y al final crece la gallina.",
       "opciones": [
         {
-          "texto": "Hace mucho sol",
+          "texto": "Una manzana",
+          "imagen": "preguntas/comunes/manzana.png",
           "es_correcta": false
         },
         {
-          "texto": "Está lloviendo",
+          "texto": "Un huevo",
+          "imagen": "preguntas/ingles/huevo.png",
           "es_correcta": true
         },
         {
-          "texto": "Está nevando",
+          "texto": "Una flor",
+          "imagen": "preguntas/espanol/flor.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P003",
-      "enunciado": "¿Cómo se siente esta carita? 😢",
+      "enunciado": "Primero te pones los calcetines. ¿Qué te pones después?",
       "tipo": "multiple",
-      "respuesta_esperada": "Triste",
-      "pista": "Mira sus ojos: le cae una lágrima.",
-      "explicacion": "La carita llora: se siente triste.",
+      "imagen": "preguntas/ingles/calcetines.png",
+      "respuesta_esperada": "Los zapatos",
+      "pista": "Piensa qué va encima de los calcetines.",
+      "explicacion": "Primero los calcetines y después los zapatos.",
       "opciones": [
         {
-          "texto": "Feliz",
+          "texto": "El sombrero",
+          "imagen": "preguntas/ingles/sombrero.png",
           "es_correcta": false
         },
         {
-          "texto": "Enojada",
+          "texto": "La mochila",
+          "imagen": "preguntas/ingles/mochila.png",
           "es_correcta": false
         },
         {
-          "texto": "Triste",
+          "texto": "Los zapatos",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N07-P004",
-      "enunciado": "¿Qué emoción muestra esta carita? 😄",
+      "enunciado": "¿Qué necesitas primero para lavarte las manos?",
       "tipo": "multiple",
-      "respuesta_esperada": "Feliz",
-      "pista": "Mira su boca: está sonriendo.",
-      "explicacion": "La carita sonríe: se siente feliz.",
+      "imagen": "preguntas/comunes/mano.png",
+      "respuesta_esperada": "Abrir el agua",
+      "pista": "Sin agua no puedes mojarte las manos.",
+      "explicacion": "Primero abrimos la llave del agua, luego usamos jabón y al final nos secamos.",
       "opciones": [
         {
-          "texto": "Feliz",
+          "texto": "Abrir el agua",
+          "imagen": "preguntas/ingles/agua.png",
           "es_correcta": true
         },
         {
-          "texto": "Triste",
+          "texto": "Comer pan",
+          "imagen": "preguntas/ingles/pan.png",
           "es_correcta": false
         },
         {
-          "texto": "Enojada",
+          "texto": "Ponerse los zapatos",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P005",
-      "enunciado": "¿Qué hay en el cielo? 🌙⭐⭐",
+      "enunciado": "Después de enjabonarte las manos, ¿qué usas para enjuagarlas?",
       "tipo": "multiple",
-      "respuesta_esperada": "La luna y estrellas",
-      "pista": "Piensa qué vemos en el cielo de noche.",
-      "explicacion": "Es de noche: se ven la luna y las estrellas.",
+      "imagen": "preguntas/comunes/jabon.png",
+      "respuesta_esperada": "Agua limpia",
+      "pista": "Hay que quitar toda la espuma.",
+      "explicacion": "Después del jabón, enjuagamos las manos con agua.",
       "opciones": [
         {
-          "texto": "El sol y nubes",
+          "texto": "Leche",
+          "imagen": "preguntas/ingles/leche.png",
           "es_correcta": false
         },
         {
-          "texto": "La luna y estrellas",
+          "texto": "Agua limpia",
+          "imagen": "preguntas/ingles/agua.png",
           "es_correcta": true
         },
         {
-          "texto": "Un arcoíris",
+          "texto": "Jugo",
+          "imagen": "preguntas/ingles/jugo.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P006",
-      "enunciado": "¿Qué animal ves? 🦒",
+      "enunciado": "Del huevo nace un pollito. ¿En qué se convierte cuando crece?",
       "tipo": "multiple",
-      "respuesta_esperada": "Una jirafa",
-      "pista": "Tiene el cuello muy, muy largo.",
-      "explicacion": "Es una jirafa: tiene el cuello largo y manchas.",
+      "imagen": "preguntas/ingles/huevo.png",
+      "respuesta_esperada": "En una gallina",
+      "pista": "Piensa en qué se convierte un pollito cuando crece.",
+      "explicacion": "El pollito crece y se convierte en gallina.",
       "opciones": [
         {
-          "texto": "Un caballo",
+          "texto": "En un gato",
+          "imagen": "preguntas/comunes/gato.png",
           "es_correcta": false
         },
         {
-          "texto": "Una vaca",
+          "texto": "En un pez",
+          "imagen": "preguntas/ingles/pez.png",
           "es_correcta": false
         },
         {
-          "texto": "Una jirafa",
+          "texto": "En una gallina",
+          "imagen": "preguntas/comunes/gallina.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N07-P007",
-      "enunciado": "¿Qué hace esta persona? 🧑‍🍳",
+      "enunciado": "Para preparar un sándwich, ¿qué tomas primero?",
       "tipo": "multiple",
-      "respuesta_esperada": "Está cocinando",
-      "pista": "Mira su gorro blanco de chef.",
-      "explicacion": "Es un chef: está cocinando.",
+      "imagen": "preguntas/ingles/queso.png",
+      "respuesta_esperada": "El pan",
+      "pista": "Piensa qué necesitas antes de ponerle jamón y queso.",
+      "explicacion": "Primero tomamos el pan, luego le ponemos queso y al final lo comemos.",
       "opciones": [
         {
-          "texto": "Está cocinando",
+          "texto": "El pan",
+          "imagen": "preguntas/ingles/pan.png",
           "es_correcta": true
         },
         {
-          "texto": "Está nadando",
+          "texto": "Un helado",
+          "imagen": "preguntas/ingles/helado.png",
           "es_correcta": false
         },
         {
-          "texto": "Está volando",
+          "texto": "Una sopa",
+          "imagen": "preguntas/comunes/sopa.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P008",
-      "enunciado": "¿De qué color es esta fruta? 🍓",
+      "enunciado": "La oruga come hojas y hace un capullo. ¿Qué sale después?",
       "tipo": "multiple",
-      "respuesta_esperada": "Roja",
-      "pista": "Es del mismo color que un camión de bomberos.",
-      "explicacion": "La fresa es roja.",
+      "imagen": "preguntas/espanol/arbol.png",
+      "respuesta_esperada": "Una mariposa",
+      "pista": "Sale con alas de colores.",
+      "explicacion": "Del capullo sale una mariposa.",
       "opciones": [
         {
-          "texto": "Azul",
+          "texto": "Una tortuga",
+          "imagen": "preguntas/espanol/tortuga.png",
           "es_correcta": false
         },
         {
-          "texto": "Roja",
+          "texto": "Una mariposa",
+          "imagen": "preguntas/espanol/mariposa.png",
           "es_correcta": true
         },
         {
-          "texto": "Morada",
+          "texto": "Un ratón",
+          "imagen": "preguntas/espanol/raton.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P009",
-      "enunciado": "¿Qué oración describe la imagen? 🐶⚽",
+      "enunciado": "En la mañana sale el sol y te despiertas. ¿Qué te pones para vestirte?",
       "tipo": "multiple",
-      "respuesta_esperada": "El perro juega con la pelota",
-      "pista": "Mira bien qué animal y qué objeto hay.",
-      "explicacion": "Vemos un perro y una pelota: el perro juega con la pelota.",
+      "imagen": "preguntas/comunes/sol.png",
+      "respuesta_esperada": "La ropa",
+      "pista": "Piensa qué te pones para estar listo.",
+      "explicacion": "Al despertar nos levantamos y nos ponemos la ropa.",
       "opciones": [
         {
-          "texto": "El gato duerme",
+          "texto": "La pelota",
+          "imagen": "preguntas/comunes/pelota.png",
           "es_correcta": false
         },
         {
-          "texto": "El pez nada",
+          "texto": "La silla",
+          "imagen": "preguntas/ingles/silla.png",
           "es_correcta": false
         },
         {
-          "texto": "El perro juega con la pelota",
+          "texto": "La camisa",
+          "imagen": "preguntas/ingles/camisa.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N07-P010",
-      "enunciado": "¿Qué estación del año muestra la imagen? ☃️❄️",
+      "enunciado": "Para hacer un dibujo en tu cuaderno, ¿qué usas primero?",
       "tipo": "multiple",
-      "respuesta_esperada": "Invierno",
-      "pista": "Fíjate en el muñeco de nieve y los copos.",
-      "explicacion": "Hay nieve y un muñeco de nieve: es invierno.",
+      "imagen": "preguntas/ingles/cuaderno.png",
+      "respuesta_esperada": "El lápiz",
+      "pista": "Antes de pintar necesitas trazar el dibujo.",
+      "explicacion": "Primero dibujamos con lápiz y luego pintamos.",
       "opciones": [
         {
-          "texto": "Invierno",
+          "texto": "El lápiz",
+          "imagen": "preguntas/comunes/lapiz.png",
           "es_correcta": true
         },
         {
-          "texto": "Verano",
+          "texto": "Las tijeras",
+          "imagen": "preguntas/ingles/tijeras.png",
           "es_correcta": false
         },
         {
-          "texto": "Primavera",
+          "texto": "La regla",
+          "imagen": "preguntas/ingles/regla.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P011",
-      "enunciado": "¿Dónde viven estos animales? 🐄🐖🐔",
+      "enunciado": "El cielo se pone oscuro y salen las estrellas. ¿Qué aparece en el cielo?",
       "tipo": "multiple",
-      "respuesta_esperada": "En la granja",
-      "pista": "Piensa en el lugar donde trabaja el granjero.",
-      "explicacion": "La vaca, el cerdo y la gallina viven en la granja.",
+      "imagen": "preguntas/espanol/estrella.png",
+      "respuesta_esperada": "La luna",
+      "pista": "Sale cuando ya es de noche.",
+      "explicacion": "Cuando oscurece y salen las estrellas, vemos la luna en la noche.",
       "opciones": [
         {
-          "texto": "En el mar",
+          "texto": "El sol",
+          "imagen": "preguntas/comunes/sol.png",
           "es_correcta": false
         },
         {
-          "texto": "En la granja",
+          "texto": "La luna",
+          "imagen": "preguntas/comunes/luna.png",
           "es_correcta": true
         },
         {
-          "texto": "En el espacio",
+          "texto": "El arcoíris y la lluvia",
+          "imagen": "preguntas/espanol/lluvia.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P012",
-      "enunciado": "¿Qué medio de transporte ves? 🚌",
+      "enunciado": "Para ir a estudiar después de desayunar, ¿qué llevas contigo?",
       "tipo": "multiple",
-      "respuesta_esperada": "Un autobús",
-      "pista": "Lleva a muchas personas por la calle y tiene muchas ventanas.",
-      "explicacion": "Es un autobús: lleva a muchas personas por la calle.",
+      "imagen": "preguntas/ingles/escuela.png",
+      "respuesta_esperada": "La mochila",
+      "pista": "Ahí guardas tus cuadernos y lápices.",
+      "explicacion": "Después de desayunar tomamos la mochila para ir a la escuela.",
       "opciones": [
         {
-          "texto": "Un avión",
+          "texto": "La sopa",
+          "imagen": "preguntas/comunes/sopa.png",
           "es_correcta": false
         },
         {
-          "texto": "Un barco",
+          "texto": "El pastel",
+          "imagen": "preguntas/ingles/pastel.png",
           "es_correcta": false
         },
         {
-          "texto": "Un autobús",
+          "texto": "La mochila",
+          "imagen": "preguntas/ingles/mochila.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N07-P013",
-      "enunciado": "¿Cómo está el clima? ☀️😎",
+      "enunciado": "Cuando hace mucho frío y cae nieve, ¿qué prenda te pones?",
       "tipo": "multiple",
-      "respuesta_esperada": "Hace calor",
-      "pista": "Mira el sol grande y los lentes oscuros.",
-      "explicacion": "Hay mucho sol: hace calor.",
+      "imagen": "preguntas/espanol/copo_nieve.png",
+      "respuesta_esperada": "La chamarra",
+      "pista": "Sirve para mantenerte calientito.",
+      "explicacion": "Cuando hace frío nos ponemos la chamarra.",
       "opciones": [
         {
-          "texto": "Hace calor",
+          "texto": "La chamarra",
+          "imagen": "preguntas/ingles/chamarra.png",
           "es_correcta": true
         },
         {
-          "texto": "Hace frío",
+          "texto": "El helado",
+          "imagen": "preguntas/ingles/helado.png",
           "es_correcta": false
         },
         {
-          "texto": "Está nevando",
+          "texto": "La sandía",
+          "imagen": "preguntas/ingles/sandia.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P014",
-      "enunciado": "¿Qué está pasando? 🎂🎈🎉",
+      "enunciado": "Cuando el semáforo está en rojo, ¿qué haces antes de cruzar la calle?",
       "tipo": "multiple",
-      "respuesta_esperada": "Es una fiesta de cumpleaños",
-      "pista": "Fíjate en el pastel y los globos.",
-      "explicacion": "Hay pastel, globos y confeti: es una fiesta de cumpleaños.",
+      "imagen": "preguntas/espanol/semaforo.png",
+      "respuesta_esperada": "Detenerte y esperar",
+      "pista": "Hay que revisar que no pasen carros.",
+      "explicacion": "Con el semáforo en rojo nos detenemos y esperamos.",
       "opciones": [
         {
-          "texto": "Es una clase de matemáticas",
+          "texto": "Jugar con la pelota",
+          "imagen": "preguntas/comunes/pelota.png",
           "es_correcta": false
         },
         {
-          "texto": "Es una fiesta de cumpleaños",
+          "texto": "Detenerte y esperar",
+          "imagen": "preguntas/comunes/mano.png",
           "es_correcta": true
         },
         {
-          "texto": "Es hora de dormir",
+          "texto": "Correr rápido",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N07-P015",
-      "enunciado": "¿Qué está haciendo el bebé? 👶🍼",
+      "enunciado": "Riegas una planta con agua todos los días. ¿Qué le sale al final?",
       "tipo": "multiple",
-      "respuesta_esperada": "Está tomando leche",
-      "pista": "Mira lo que tiene cerca: un biberón.",
-      "explicacion": "El bebé está tomando leche de su biberón.",
+      "imagen": "preguntas/espanol/planta.png",
+      "respuesta_esperada": "Una flor",
+      "pista": "El agua y el sol ayudan a que florezca.",
+      "explicacion": "Con agua y sol, la planta crece y da flores.",
       "opciones": [
         {
-          "texto": "Está manejando",
+          "texto": "Un hueso",
+          "imagen": "preguntas/comunes/diente.png",
           "es_correcta": false
         },
         {
-          "texto": "Está leyendo",
+          "texto": "Un zapato",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": false
         },
         {
-          "texto": "Está tomando leche",
+          "texto": "Una flor",
+          "imagen": "preguntas/espanol/flor.png",
           "es_correcta": true
         }
       ]

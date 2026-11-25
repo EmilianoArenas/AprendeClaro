@@ -2,330 +2,390 @@
   "preguntas": [
     {
       "codigo": "ESP-N08-P001",
-      "enunciado": "Tu amigo se cayó y está llorando. ¿Qué puedes hacer?",
+      "enunciado": "Primero siembras una semilla. ¿Qué pasa después?",
       "tipo": "multiple",
-      "respuesta_esperada": "Ayudarlo y avisar a un adulto",
-      "pista": "Piensa cómo te gustaría que te trataran a ti.",
-      "explicacion": "Cuando alguien se lastima, lo ayudamos y avisamos a un adulto.",
+      "imagen": "preguntas/espanol/planta.png",
+      "respuesta_esperada": "Crece una planta",
+      "pista": "Las semillas necesitan agua y sol para crecer.",
+      "explicacion": "Primero sembramos la semilla y después crece una planta.",
       "opciones": [
         {
-          "texto": "Ayudarlo y avisar a un adulto",
+          "texto": "Crece una planta",
+          "imagen": "preguntas/espanol/planta.png",
           "es_correcta": true
         },
         {
-          "texto": "Reírme de él",
+          "texto": "Se vuelve una pelota",
+          "imagen": "preguntas/comunes/pelota.png",
           "es_correcta": false
         },
         {
-          "texto": "Irme a jugar",
+          "texto": "Sale un pez",
+          "imagen": "preguntas/ingles/pez.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P002",
-      "enunciado": "Está lloviendo y quieres salir. ¿Qué te pones?",
+      "enunciado": "Observa la gallina: ¿qué hubo primero antes de que naciera?",
       "tipo": "multiple",
-      "respuesta_esperada": "Un impermeable",
-      "pista": "Necesitas algo que no deje pasar el agua.",
-      "explicacion": "Con el impermeable no nos mojamos con la lluvia.",
+      "imagen": "preguntas/comunes/gallina.png",
+      "respuesta_esperada": "Un huevo",
+      "pista": "Piensa de dónde sale un pollito.",
+      "explicacion": "Primero hay un huevo, luego nace el pollito y al final crece la gallina.",
       "opciones": [
         {
-          "texto": "Un traje de baño",
+          "texto": "Una manzana",
+          "imagen": "preguntas/comunes/manzana.png",
           "es_correcta": false
         },
         {
-          "texto": "Un impermeable",
+          "texto": "Un huevo",
+          "imagen": "preguntas/ingles/huevo.png",
           "es_correcta": true
         },
         {
-          "texto": "Unas sandalias",
+          "texto": "Una flor",
+          "imagen": "preguntas/espanol/flor.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P003",
-      "enunciado": "Terminaste de comer. ¿Qué haces después?",
+      "enunciado": "Primero te pones los calcetines. ¿Qué te pones después?",
       "tipo": "multiple",
-      "respuesta_esperada": "Me lavo los dientes",
-      "pista": "Piensa qué cuida tu sonrisa.",
-      "explicacion": "Después de comer, nos lavamos los dientes.",
+      "imagen": "preguntas/ingles/calcetines.png",
+      "respuesta_esperada": "Los zapatos",
+      "pista": "Piensa qué va encima de los calcetines.",
+      "explicacion": "Primero los calcetines y después los zapatos.",
       "opciones": [
         {
-          "texto": "Juego con la comida",
+          "texto": "El sombrero",
+          "imagen": "preguntas/ingles/sombrero.png",
           "es_correcta": false
         },
         {
-          "texto": "Me subo a la mesa",
+          "texto": "La mochila",
+          "imagen": "preguntas/ingles/mochila.png",
           "es_correcta": false
         },
         {
-          "texto": "Me lavo los dientes",
+          "texto": "Los zapatos",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N08-P004",
-      "enunciado": "Alguien te regala un dulce. ¿Qué dices?",
+      "enunciado": "¿Qué necesitas primero para lavarte las manos?",
       "tipo": "multiple",
-      "respuesta_esperada": "Gracias",
-      "pista": "Es la palabra mágica para agradecer.",
-      "explicacion": "Cuando nos regalan algo, decimos gracias.",
+      "imagen": "preguntas/comunes/mano.png",
+      "respuesta_esperada": "Abrir el agua",
+      "pista": "Sin agua no puedes mojarte las manos.",
+      "explicacion": "Primero abrimos la llave del agua, luego usamos jabón y al final nos secamos.",
       "opciones": [
         {
-          "texto": "Gracias",
+          "texto": "Abrir el agua",
+          "imagen": "preguntas/ingles/agua.png",
           "es_correcta": true
         },
         {
-          "texto": "Adiós",
+          "texto": "Comer pan",
+          "imagen": "preguntas/ingles/pan.png",
           "es_correcta": false
         },
         {
-          "texto": "No sé",
+          "texto": "Ponerse los zapatos",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P005",
-      "enunciado": "Quieres un juguete que tiene tu amigo. ¿Qué haces?",
+      "enunciado": "Después de enjabonarte las manos, ¿qué usas para enjuagarlas?",
       "tipo": "multiple",
-      "respuesta_esperada": "Se lo pido prestado por favor",
-      "pista": "Usa palabras amables para pedir las cosas.",
-      "explicacion": "Pedimos las cosas por favor y esperamos nuestro turno.",
+      "imagen": "preguntas/comunes/jabon.png",
+      "respuesta_esperada": "Agua limpia",
+      "pista": "Hay que quitar toda la espuma.",
+      "explicacion": "Después del jabón, enjuagamos las manos con agua.",
       "opciones": [
         {
-          "texto": "Se lo quito",
+          "texto": "Leche",
+          "imagen": "preguntas/ingles/leche.png",
           "es_correcta": false
         },
         {
-          "texto": "Se lo pido prestado por favor",
+          "texto": "Agua limpia",
+          "imagen": "preguntas/ingles/agua.png",
           "es_correcta": true
         },
         {
-          "texto": "Lloro muy fuerte",
+          "texto": "Jugo",
+          "imagen": "preguntas/ingles/jugo.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P006",
-      "enunciado": "Hace mucho calor en el parque. ¿Qué necesitas?",
+      "enunciado": "Del huevo nace un pollito. ¿En qué se convierte cuando crece?",
       "tipo": "multiple",
-      "respuesta_esperada": "Tomar agua",
-      "pista": "Tu cuerpo necesita algo fresco para no tener sed.",
-      "explicacion": "Cuando hace calor, tomamos agua para refrescarnos.",
+      "imagen": "preguntas/ingles/huevo.png",
+      "respuesta_esperada": "En una gallina",
+      "pista": "Piensa en qué se convierte un pollito cuando crece.",
+      "explicacion": "El pollito crece y se convierte en gallina.",
       "opciones": [
         {
-          "texto": "Ponerme una chamarra",
+          "texto": "En un gato",
+          "imagen": "preguntas/comunes/gato.png",
           "es_correcta": false
         },
         {
-          "texto": "Comer sopa caliente",
+          "texto": "En un pez",
+          "imagen": "preguntas/ingles/pez.png",
           "es_correcta": false
         },
         {
-          "texto": "Tomar agua",
+          "texto": "En una gallina",
+          "imagen": "preguntas/comunes/gallina.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N08-P007",
-      "enunciado": "El semáforo para peatones está en rojo. ¿Qué haces?",
+      "enunciado": "Para preparar un sándwich, ¿qué tomas primero?",
       "tipo": "multiple",
-      "respuesta_esperada": "Espero en la banqueta",
-      "pista": "El rojo es para detenerse y esperar.",
-      "explicacion": "Con la luz roja esperamos en la banqueta hasta que sea nuestro turno.",
+      "imagen": "preguntas/ingles/queso.png",
+      "respuesta_esperada": "El pan",
+      "pista": "Piensa qué necesitas antes de ponerle jamón y queso.",
+      "explicacion": "Primero tomamos el pan, luego le ponemos queso y al final lo comemos.",
       "opciones": [
         {
-          "texto": "Espero en la banqueta",
+          "texto": "El pan",
+          "imagen": "preguntas/ingles/pan.png",
           "es_correcta": true
         },
         {
-          "texto": "Cruzo corriendo",
+          "texto": "Un helado",
+          "imagen": "preguntas/ingles/helado.png",
           "es_correcta": false
         },
         {
-          "texto": "Me siento en la calle",
+          "texto": "Una sopa",
+          "imagen": "preguntas/comunes/sopa.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P008",
-      "enunciado": "Tu hermanito está dormido. ¿Cómo debes hablar?",
+      "enunciado": "La oruga come hojas y hace un capullo. ¿Qué sale después?",
       "tipo": "multiple",
-      "respuesta_esperada": "En voz bajita",
-      "pista": "Piensa cómo no despertarlo.",
-      "explicacion": "Hablamos bajito para no despertar a quien duerme.",
+      "imagen": "preguntas/espanol/arbol.png",
+      "respuesta_esperada": "Una mariposa",
+      "pista": "Sale con alas de colores.",
+      "explicacion": "Del capullo sale una mariposa.",
       "opciones": [
         {
-          "texto": "Gritando",
+          "texto": "Una tortuga",
+          "imagen": "preguntas/espanol/tortuga.png",
           "es_correcta": false
         },
         {
-          "texto": "En voz bajita",
+          "texto": "Una mariposa",
+          "imagen": "preguntas/espanol/mariposa.png",
           "es_correcta": true
         },
         {
-          "texto": "Cantando muy fuerte",
+          "texto": "Un ratón",
+          "imagen": "preguntas/espanol/raton.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P009",
-      "enunciado": "Se te cayó un papel en el salón. ¿Qué haces?",
+      "enunciado": "En la mañana sale el sol y te despiertas. ¿Qué te pones para vestirte?",
       "tipo": "multiple",
-      "respuesta_esperada": "Lo levanto y lo tiro a la basura",
-      "pista": "Piensa cómo mantener limpio el salón.",
-      "explicacion": "Recogemos la basura para mantener limpio nuestro salón.",
+      "imagen": "preguntas/comunes/sol.png",
+      "respuesta_esperada": "La ropa",
+      "pista": "Piensa qué te pones para estar listo.",
+      "explicacion": "Al despertar nos levantamos y nos ponemos la ropa.",
       "opciones": [
         {
-          "texto": "Lo dejo en el piso",
+          "texto": "La pelota",
+          "imagen": "preguntas/comunes/pelota.png",
           "es_correcta": false
         },
         {
-          "texto": "Lo pateo",
+          "texto": "La silla",
+          "imagen": "preguntas/ingles/silla.png",
           "es_correcta": false
         },
         {
-          "texto": "Lo levanto y lo tiro a la basura",
+          "texto": "La camisa",
+          "imagen": "preguntas/ingles/camisa.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N08-P010",
-      "enunciado": "Llegas a la escuela en la mañana. ¿Qué le dices a tu maestra?",
+      "enunciado": "Para hacer un dibujo en tu cuaderno, ¿qué usas primero?",
       "tipo": "multiple",
-      "respuesta_esperada": "Buenos días",
-      "pista": "Es el saludo que usamos cuando sale el sol.",
-      "explicacion": "En la mañana saludamos diciendo buenos días.",
+      "imagen": "preguntas/ingles/cuaderno.png",
+      "respuesta_esperada": "El lápiz",
+      "pista": "Antes de pintar necesitas trazar el dibujo.",
+      "explicacion": "Primero dibujamos con lápiz y luego pintamos.",
       "opciones": [
         {
-          "texto": "Buenos días",
+          "texto": "El lápiz",
+          "imagen": "preguntas/comunes/lapiz.png",
           "es_correcta": true
         },
         {
-          "texto": "Buenas noches",
+          "texto": "Las tijeras",
+          "imagen": "preguntas/ingles/tijeras.png",
           "es_correcta": false
         },
         {
-          "texto": "Hasta mañana",
+          "texto": "La regla",
+          "imagen": "preguntas/ingles/regla.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P011",
-      "enunciado": "Tienes frío en la noche. ¿Qué puedes hacer?",
+      "enunciado": "El cielo se pone oscuro y salen las estrellas. ¿Qué aparece en el cielo?",
       "tipo": "multiple",
-      "respuesta_esperada": "Taparme con una cobija",
-      "pista": "Busca algo que te dé calorcito en la cama.",
-      "explicacion": "Una cobija nos ayuda a sentir calor.",
+      "imagen": "preguntas/espanol/estrella.png",
+      "respuesta_esperada": "La luna",
+      "pista": "Sale cuando ya es de noche.",
+      "explicacion": "Cuando oscurece y salen las estrellas, vemos la luna en la noche.",
       "opciones": [
         {
-          "texto": "Abrir la ventana",
+          "texto": "El sol",
+          "imagen": "preguntas/comunes/sol.png",
           "es_correcta": false
         },
         {
-          "texto": "Taparme con una cobija",
+          "texto": "La luna",
+          "imagen": "preguntas/comunes/luna.png",
           "es_correcta": true
         },
         {
-          "texto": "Quitarme los calcetines",
+          "texto": "El arcoíris y la lluvia",
+          "imagen": "preguntas/espanol/lluvia.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P012",
-      "enunciado": "Tu amiga hizo un dibujo muy bonito. ¿Qué le dices?",
+      "enunciado": "Para ir a estudiar después de desayunar, ¿qué llevas contigo?",
       "tipo": "multiple",
-      "respuesta_esperada": "¡Qué bonito dibujo!",
-      "pista": "Piensa en palabras que la hagan sentir bien.",
-      "explicacion": "Decir cosas bonitas hace sentir bien a nuestros amigos.",
+      "imagen": "preguntas/ingles/escuela.png",
+      "respuesta_esperada": "La mochila",
+      "pista": "Ahí guardas tus cuadernos y lápices.",
+      "explicacion": "Después de desayunar tomamos la mochila para ir a la escuela.",
       "opciones": [
         {
-          "texto": "Dame tu dibujo",
+          "texto": "La sopa",
+          "imagen": "preguntas/comunes/sopa.png",
           "es_correcta": false
         },
         {
-          "texto": "No me importa",
+          "texto": "El pastel",
+          "imagen": "preguntas/ingles/pastel.png",
           "es_correcta": false
         },
         {
-          "texto": "¡Qué bonito dibujo!",
+          "texto": "La mochila",
+          "imagen": "preguntas/ingles/mochila.png",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N08-P013",
-      "enunciado": "Ves a un niño nuevo solo en el recreo. ¿Qué puedes hacer?",
+      "enunciado": "Cuando hace mucho frío y cae nieve, ¿qué prenda te pones?",
       "tipo": "multiple",
-      "respuesta_esperada": "Invitarlo a jugar",
-      "pista": "Piensa cómo se sentiría si alguien le hablara.",
-      "explicacion": "Invitar a jugar a alguien nuevo lo hace sentir bienvenido.",
+      "imagen": "preguntas/espanol/copo_nieve.png",
+      "respuesta_esperada": "La chamarra",
+      "pista": "Sirve para mantenerte calientito.",
+      "explicacion": "Cuando hace frío nos ponemos la chamarra.",
       "opciones": [
         {
-          "texto": "Invitarlo a jugar",
+          "texto": "La chamarra",
+          "imagen": "preguntas/ingles/chamarra.png",
           "es_correcta": true
         },
         {
-          "texto": "No hablarle",
+          "texto": "El helado",
+          "imagen": "preguntas/ingles/helado.png",
           "es_correcta": false
         },
         {
-          "texto": "Esconderme",
+          "texto": "La sandía",
+          "imagen": "preguntas/ingles/sandia.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P014",
-      "enunciado": "Tu mamá está cargando muchas bolsas. ¿Qué puedes hacer?",
+      "enunciado": "Cuando el semáforo está en rojo, ¿qué haces antes de cruzar la calle?",
       "tipo": "multiple",
-      "respuesta_esperada": "Ayudarle con una bolsa",
-      "pista": "Piensa cómo puedes echarle una mano.",
-      "explicacion": "Ayudar en casa es una forma de cuidar a nuestra familia.",
+      "imagen": "preguntas/espanol/semaforo.png",
+      "respuesta_esperada": "Detenerte y esperar",
+      "pista": "Hay que revisar que no pasen carros.",
+      "explicacion": "Con el semáforo en rojo nos detenemos y esperamos.",
       "opciones": [
         {
-          "texto": "Pedirle un dulce",
+          "texto": "Jugar con la pelota",
+          "imagen": "preguntas/comunes/pelota.png",
           "es_correcta": false
         },
         {
-          "texto": "Ayudarle con una bolsa",
+          "texto": "Detenerte y esperar",
+          "imagen": "preguntas/comunes/mano.png",
           "es_correcta": true
         },
         {
-          "texto": "Correr lejos",
+          "texto": "Correr rápido",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N08-P015",
-      "enunciado": "Es hora de dormir. ¿Qué te pones primero?",
+      "enunciado": "Riegas una planta con agua todos los días. ¿Qué le sale al final?",
       "tipo": "multiple",
-      "respuesta_esperada": "La pijama",
-      "pista": "Piensa en la ropa cómoda que usas para dormir.",
-      "explicacion": "Antes de dormir nos ponemos la pijama.",
+      "imagen": "preguntas/espanol/planta.png",
+      "respuesta_esperada": "Una flor",
+      "pista": "El agua y el sol ayudan a que florezca.",
+      "explicacion": "Con agua y sol, la planta crece y da flores.",
       "opciones": [
         {
-          "texto": "El uniforme",
+          "texto": "Un hueso",
+          "imagen": "preguntas/comunes/diente.png",
           "es_correcta": false
         },
         {
-          "texto": "Los tenis",
+          "texto": "Un zapato",
+          "imagen": "preguntas/comunes/zapato.png",
           "es_correcta": false
         },
         {
-          "texto": "La pijama",
+          "texto": "Una flor",
+          "imagen": "preguntas/espanol/flor.png",
           "es_correcta": true
         }
       ]

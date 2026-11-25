@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N05-P001",
-      "enunciado": "¿Cómo se dice «mamá» en inglés? 👩",
+      "enunciado": "¿Cómo se dice «mamá» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Mom",
       "pista": "Se parece a «mamá», pero más cortita.",
@@ -20,11 +20,12 @@
           "texto": "Baby",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/mama.png"
     },
     {
       "codigo": "ING-N05-P002",
-      "enunciado": "¿Cómo se dice «papá» en inglés? 👨",
+      "enunciado": "¿Cómo se dice «papá» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Dad",
       "pista": "Es una palabra corta que empieza y termina con la misma letra.",
@@ -42,7 +43,8 @@
           "texto": "Brother",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/papa_persona.png"
     },
     {
       "codigo": "ING-N05-P003",
@@ -90,7 +92,7 @@
     },
     {
       "codigo": "ING-N05-P005",
-      "enunciado": "¿Qué significa «grandma»? 👵",
+      "enunciado": "¿Qué significa «grandma»?",
       "tipo": "multiple",
       "respuesta_esperada": "Abuela",
       "pista": "Es la mamá de tu mamá o de tu papá.",
@@ -108,11 +110,12 @@
           "texto": "Hermana",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/abuela.png"
     },
     {
       "codigo": "ING-N05-P006",
-      "enunciado": "¿Qué significa «grandpa»? 👴",
+      "enunciado": "¿Qué significa «grandpa»?",
       "tipo": "multiple",
       "respuesta_esperada": "Abuelo",
       "pista": "Es el papá de tu mamá o de tu papá.",
@@ -130,11 +133,12 @@
           "texto": "Abuelo",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/abuelo.png"
     },
     {
       "codigo": "ING-N05-P007",
-      "enunciado": "¿Cómo se dice «bebé» en inglés? 👶",
+      "enunciado": "¿Cómo se dice «bebé» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Baby",
       "pista": "Se parece mucho a «bebé».",
@@ -152,7 +156,8 @@
           "texto": "Dad",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/bebe.png"
     },
     {
       "codigo": "ING-N05-P008",
@@ -244,7 +249,7 @@
     },
     {
       "codigo": "ING-N05-P012",
-      "enunciado": "¿Qué significa «I love you»? ❤️",
+      "enunciado": "¿Qué significa «I love you»?",
       "tipo": "multiple",
       "respuesta_esperada": "Te quiero",
       "pista": "Se lo dices a tu familia para mostrar cariño.",
@@ -262,7 +267,8 @@
           "texto": "Te quiero",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/corazon.png"
     },
     {
       "codigo": "ING-N05-P013",

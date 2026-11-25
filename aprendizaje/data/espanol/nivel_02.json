@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ESP-N02-P001",
-      "enunciado": "¿Con qué sílaba empieza la palabra mano? ✋",
+      "enunciado": "¿Con qué sílaba empieza la palabra mano?",
       "tipo": "multiple",
       "respuesta_esperada": "ma",
       "pista": "Aplaude una vez por cada pedacito de la palabra y escucha el primero.",
@@ -20,11 +20,12 @@
           "texto": "me",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/mano.png"
     },
     {
       "codigo": "ESP-N02-P002",
-      "enunciado": "¿Con qué sílaba empieza la palabra pato? 🦆",
+      "enunciado": "¿Con qué sílaba empieza la palabra pato?",
       "tipo": "multiple",
       "respuesta_esperada": "pa",
       "pista": "Di la palabra aplaudiendo: el primer aplauso es la sílaba.",
@@ -42,11 +43,12 @@
           "texto": "ta",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/pato.png"
     },
     {
       "codigo": "ESP-N02-P003",
-      "enunciado": "¿Con qué sílaba empieza la palabra sopa? 🍲",
+      "enunciado": "¿Con qué sílaba empieza la palabra sopa?",
       "tipo": "multiple",
       "respuesta_esperada": "so",
       "pista": "Separa la palabra en aplausos y escucha el primero.",
@@ -64,11 +66,12 @@
           "texto": "so",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sopa.png"
     },
     {
       "codigo": "ESP-N02-P004",
-      "enunciado": "¿Con qué sílaba empieza la palabra luna? 🌙",
+      "enunciado": "¿Con qué sílaba empieza la palabra luna?",
       "tipo": "multiple",
       "respuesta_esperada": "lu",
       "pista": "Di la palabra despacio, en dos pedacitos.",
@@ -86,11 +89,12 @@
           "texto": "na",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/luna.png"
     },
     {
       "codigo": "ESP-N02-P005",
-      "enunciado": "¿Con qué sílaba termina la palabra gato? 🐱",
+      "enunciado": "¿Con qué sílaba termina la palabra gato?",
       "tipo": "multiple",
       "respuesta_esperada": "to",
       "pista": "Aplaude la palabra y escucha el último aplauso.",
@@ -108,11 +112,12 @@
           "texto": "ta",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/gato.png"
     },
     {
       "codigo": "ESP-N02-P006",
-      "enunciado": "¿Con qué sílaba termina la palabra casa? 🏠",
+      "enunciado": "¿Con qué sílaba termina la palabra casa?",
       "tipo": "multiple",
       "respuesta_esperada": "sa",
       "pista": "Di la palabra en pedacitos y fíjate en el último.",
@@ -130,11 +135,12 @@
           "texto": "sa",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/casa.png"
     },
     {
       "codigo": "ESP-N02-P007",
-      "enunciado": "¿Cuántas sílabas tiene la palabra sol? ☀️",
+      "enunciado": "¿Cuántas sílabas tiene la palabra sol?",
       "tipo": "multiple",
       "respuesta_esperada": "1",
       "pista": "Aplaude cada pedacito de la palabra y cuenta los aplausos.",
@@ -152,7 +158,8 @@
           "texto": "3",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sol.png"
     },
     {
       "codigo": "ESP-N02-P008",
@@ -178,7 +185,7 @@
     },
     {
       "codigo": "ESP-N02-P009",
-      "enunciado": "¿Cuántas sílabas tiene la palabra pelota? ⚽",
+      "enunciado": "¿Cuántas sílabas tiene la palabra pelota?",
       "tipo": "multiple",
       "respuesta_esperada": "3",
       "pista": "Di la palabra aplaudiendo en cada pedacito y cuenta.",
@@ -196,11 +203,12 @@
           "texto": "3",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pelota.png"
     },
     {
       "codigo": "ESP-N02-P010",
-      "enunciado": "¿Cuántas sílabas tiene la palabra mariposa? 🦋",
+      "enunciado": "¿Cuántas sílabas tiene la palabra mariposa?",
       "tipo": "multiple",
       "respuesta_esperada": "4",
       "pista": "Es una palabra larga. Aplaude despacito cada pedacito.",
@@ -218,7 +226,8 @@
           "texto": "5",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/espanol/mariposa.png"
     },
     {
       "codigo": "ESP-N02-P011",
@@ -244,7 +253,7 @@
     },
     {
       "codigo": "ESP-N02-P012",
-      "enunciado": "Si juntas las sílabas pe y rro, ¿qué palabra se forma? 🐶",
+      "enunciado": "Si juntas las sílabas pe y rro, ¿qué palabra se forma?",
       "tipo": "multiple",
       "respuesta_esperada": "perro",
       "pista": "Junta los dos pedacitos rapidito: el primero y luego el segundo.",
@@ -262,11 +271,12 @@
           "texto": "perro",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/perro.png"
     },
     {
       "codigo": "ESP-N02-P013",
-      "enunciado": "Si juntas las sílabas lu y na, ¿qué palabra se forma? 🌙",
+      "enunciado": "Si juntas las sílabas lu y na, ¿qué palabra se forma?",
       "tipo": "multiple",
       "respuesta_esperada": "luna",
       "pista": "Di las dos sílabas una detrás de otra, sin parar.",
@@ -284,11 +294,12 @@
           "texto": "cuna",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/luna.png"
     },
     {
       "codigo": "ESP-N02-P014",
-      "enunciado": "¿Qué sílaba falta en za__to para decir zapato? 👟",
+      "enunciado": "¿Qué sílaba falta en za__to para decir zapato?",
       "tipo": "multiple",
       "respuesta_esperada": "pa",
       "pista": "Di la palabra completa despacito y escucha el pedacito del medio.",
@@ -306,7 +317,8 @@
           "texto": "ta",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/zapato.png"
     },
     {
       "codigo": "ESP-N02-P015",

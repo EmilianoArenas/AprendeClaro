@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N11-P001",
-      "enunciado": "¿Qué significa «I am happy»? 😊",
+      "enunciado": "¿Qué significa «I am happy»?",
       "tipo": "multiple",
       "respuesta_esperada": "Estoy feliz",
       "pista": "Happy es cuando sonríes.",
@@ -20,11 +20,12 @@
           "texto": "Tengo sueño",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/feliz.png"
     },
     {
       "codigo": "ING-N11-P002",
-      "enunciado": "¿Qué significa «I am sad»? 😢",
+      "enunciado": "¿Qué significa «I am sad»?",
       "tipo": "multiple",
       "respuesta_esperada": "Estoy triste",
       "pista": "Sad es cuando tienes ganas de llorar.",
@@ -42,7 +43,8 @@
           "texto": "Tengo hambre",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/triste.png"
     },
     {
       "codigo": "ING-N11-P003",
@@ -68,7 +70,7 @@
     },
     {
       "codigo": "ING-N11-P004",
-      "enunciado": "¿Qué significa «I like apples»? 🍎",
+      "enunciado": "¿Qué significa «I like apples»?",
       "tipo": "multiple",
       "respuesta_esperada": "Me gustan las manzanas",
       "pista": "Like quiere decir gustar, y apples son manzanas.",
@@ -86,11 +88,12 @@
           "texto": "Quiero un perro",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/manzana.png"
     },
     {
       "codigo": "ING-N11-P005",
-      "enunciado": "¿Qué significa «Let's play»? ⚽",
+      "enunciado": "¿Qué significa «Let's play»?",
       "tipo": "multiple",
       "respuesta_esperada": "Vamos a jugar",
       "pista": "Play quiere decir jugar.",
@@ -108,11 +111,12 @@
           "texto": "Vamos a comer",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pelota.png"
     },
     {
       "codigo": "ING-N11-P006",
-      "enunciado": "¿Qué significa «Sit down»? 🪑",
+      "enunciado": "¿Qué significa «Sit down»?",
       "tipo": "multiple",
       "respuesta_esperada": "Siéntate",
       "pista": "Lo dice la maestra cuando quiere que uses tu silla.",
@@ -130,7 +134,8 @@
           "texto": "Siéntate",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/silla.png"
     },
     {
       "codigo": "ING-N11-P007",
@@ -156,7 +161,7 @@
     },
     {
       "codigo": "ING-N11-P008",
-      "enunciado": "¿Qué significa «Open the door»? 🚪",
+      "enunciado": "¿Qué significa «Open the door»?",
       "tipo": "multiple",
       "respuesta_esperada": "Abre la puerta",
       "pista": "Door quiere decir puerta, y open es abrir.",
@@ -174,11 +179,12 @@
           "texto": "Apaga la luz",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/puerta.png"
     },
     {
       "codigo": "ING-N11-P009",
-      "enunciado": "¿Qué significa «I want water»? 💧",
+      "enunciado": "¿Qué significa «I want water»?",
       "tipo": "multiple",
       "respuesta_esperada": "Quiero agua",
       "pista": "Water quiere decir agua.",
@@ -196,11 +202,12 @@
           "texto": "Quiero agua",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/agua.png"
     },
     {
       "codigo": "ING-N11-P010",
-      "enunciado": "¿Qué significa «Good job»? 👍",
+      "enunciado": "¿Qué significa «Good job»?",
       "tipo": "multiple",
       "respuesta_esperada": "Buen trabajo",
       "pista": "Lo dice la maestra cuando hiciste algo muy bien.",
@@ -218,11 +225,12 @@
           "texto": "Hasta luego",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pulgar_arriba.png"
     },
     {
       "codigo": "ING-N11-P011",
-      "enunciado": "¿Qué significa «See you later»? 👋",
+      "enunciado": "¿Qué significa «See you later»?",
       "tipo": "multiple",
       "respuesta_esperada": "Nos vemos luego",
       "pista": "Lo dices cuando te despides de un amigo.",
@@ -240,11 +248,12 @@
           "texto": "Mucho gusto",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/saludo.png"
     },
     {
       "codigo": "ING-N11-P012",
-      "enunciado": "¿Qué significa «I have a dog»? 🐶",
+      "enunciado": "¿Qué significa «I have a dog»?",
       "tipo": "multiple",
       "respuesta_esperada": "Tengo un perro",
       "pista": "Have quiere decir tener y dog es perro.",
@@ -262,11 +271,12 @@
           "texto": "Tengo un perro",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/perro.png"
     },
     {
       "codigo": "ING-N11-P013",
-      "enunciado": "¿Cómo dices «me gusta el helado» en inglés? 🍦",
+      "enunciado": "¿Cómo dices «me gusta el helado» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "I like ice cream",
       "pista": "Like es gustar e ice cream es helado.",
@@ -284,11 +294,12 @@
           "texto": "I am sad",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/helado.png"
     },
     {
       "codigo": "ING-N11-P014",
-      "enunciado": "¿Qué significa «It's sunny»? ☀️",
+      "enunciado": "¿Qué significa «It's sunny»?",
       "tipo": "multiple",
       "respuesta_esperada": "Hace sol",
       "pista": "Sun quiere decir sol.",
@@ -306,11 +317,12 @@
           "texto": "Hace frío",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/sol.png"
     },
     {
       "codigo": "ING-N11-P015",
-      "enunciado": "¿Qué significa «Wash your hands»? 🧼",
+      "enunciado": "¿Qué significa «Wash your hands»?",
       "tipo": "multiple",
       "respuesta_esperada": "Lávate las manos",
       "pista": "Hands quiere decir manos.",
@@ -328,7 +340,8 @@
           "texto": "Lávate las manos",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/jabon.png"
     }
   ]
 }

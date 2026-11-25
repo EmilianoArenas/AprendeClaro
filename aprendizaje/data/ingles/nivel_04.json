@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N04-P001",
-      "enunciado": "¿Cómo se dice «perro» en inglés? 🐶",
+      "enunciado": "¿Cómo se dice «perro» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Dog",
       "pista": "Es el animal que ladra.",
@@ -20,11 +20,12 @@
           "texto": "Duck",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/perro.png"
     },
     {
       "codigo": "ING-N04-P002",
-      "enunciado": "¿Cómo se dice «gato» en inglés? 🐱",
+      "enunciado": "¿Cómo se dice «gato» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Cat",
       "pista": "Es el animal que dice miau.",
@@ -42,11 +43,12 @@
           "texto": "Cow",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/gato.png"
     },
     {
       "codigo": "ING-N04-P003",
-      "enunciado": "¿Cómo se dice «pájaro» en inglés? 🐦",
+      "enunciado": "¿Cómo se dice «pájaro» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Bird",
       "pista": "Es el animal que vuela y canta.",
@@ -64,11 +66,12 @@
           "texto": "Bird",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pajaro.png"
     },
     {
       "codigo": "ING-N04-P004",
-      "enunciado": "¿Cómo se dice «pez» en inglés? 🐟",
+      "enunciado": "¿Cómo se dice «pez» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Fish",
       "pista": "Es el animal que nada en el agua.",
@@ -86,26 +89,27 @@
           "texto": "Frog",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pez.png"
     },
     {
       "codigo": "ING-N04-P005",
       "enunciado": "¿Qué animal es «cow»?",
       "tipo": "multiple",
-      "respuesta_esperada": "Vaca 🐄",
+      "respuesta_esperada": "Vaca",
       "pista": "Es el animal que dice muu y da leche.",
       "explicacion": "Cow quiere decir vaca (se pronuncia «cáu»).",
       "opciones": [
         {
-          "texto": "Caballo 🐴",
+          "texto": "Caballo",
           "es_correcta": false
         },
         {
-          "texto": "Vaca 🐄",
+          "texto": "Vaca",
           "es_correcta": true
         },
         {
-          "texto": "Cerdo 🐷",
+          "texto": "Cerdo",
           "es_correcta": false
         }
       ]
@@ -114,20 +118,20 @@
       "codigo": "ING-N04-P006",
       "enunciado": "¿Qué animal es «horse»?",
       "tipo": "multiple",
-      "respuesta_esperada": "Caballo 🐴",
+      "respuesta_esperada": "Caballo",
       "pista": "Es un animal grande que se puede montar.",
       "explicacion": "Horse quiere decir caballo (se pronuncia «jors»).",
       "opciones": [
         {
-          "texto": "Vaca 🐄",
+          "texto": "Vaca",
           "es_correcta": false
         },
         {
-          "texto": "Perro 🐶",
+          "texto": "Perro",
           "es_correcta": false
         },
         {
-          "texto": "Caballo 🐴",
+          "texto": "Caballo",
           "es_correcta": true
         }
       ]
@@ -136,20 +140,20 @@
       "codigo": "ING-N04-P007",
       "enunciado": "¿Qué animal es «duck»?",
       "tipo": "multiple",
-      "respuesta_esperada": "Pato 🦆",
+      "respuesta_esperada": "Pato",
       "pista": "Es un animal que nada y dice cuac.",
       "explicacion": "Duck quiere decir pato (se pronuncia «dak»).",
       "opciones": [
         {
-          "texto": "Pato 🦆",
+          "texto": "Pato",
           "es_correcta": true
         },
         {
-          "texto": "Pollito 🐥",
+          "texto": "Pollito",
           "es_correcta": false
         },
         {
-          "texto": "Pez 🐟",
+          "texto": "Pez",
           "es_correcta": false
         }
       ]
@@ -158,27 +162,27 @@
       "codigo": "ING-N04-P008",
       "enunciado": "¿Qué animal es «pig»?",
       "tipo": "multiple",
-      "respuesta_esperada": "Cerdo 🐷",
+      "respuesta_esperada": "Cerdo",
       "pista": "Es rosado y le gusta el lodo.",
       "explicacion": "Pig quiere decir cerdo (se pronuncia «pig»).",
       "opciones": [
         {
-          "texto": "Vaca 🐄",
+          "texto": "Vaca",
           "es_correcta": false
         },
         {
-          "texto": "Cerdo 🐷",
+          "texto": "Cerdo",
           "es_correcta": true
         },
         {
-          "texto": "Oveja 🐑",
+          "texto": "Oveja",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ING-N04-P009",
-      "enunciado": "¿Cómo se dice «león» en inglés? 🦁",
+      "enunciado": "¿Cómo se dice «león» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Lion",
       "pista": "Es el rey de la selva y ruge fuerte.",
@@ -196,11 +200,12 @@
           "texto": "Lion",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/leon.png"
     },
     {
       "codigo": "ING-N04-P010",
-      "enunciado": "¿Cómo se dice «mono» en inglés? 🐒",
+      "enunciado": "¿Cómo se dice «mono» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Monkey",
       "pista": "Le encantan los plátanos y trepa árboles.",
@@ -218,26 +223,27 @@
           "texto": "Snake",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/mono.png"
     },
     {
       "codigo": "ING-N04-P011",
       "enunciado": "¿Qué animal es «rabbit»?",
       "tipo": "multiple",
-      "respuesta_esperada": "Conejo 🐰",
+      "respuesta_esperada": "Conejo",
       "pista": "Tiene orejas largas y salta.",
       "explicacion": "Rabbit quiere decir conejo (se pronuncia «rábit»).",
       "opciones": [
         {
-          "texto": "Ratón 🐭",
+          "texto": "Ratón",
           "es_correcta": false
         },
         {
-          "texto": "Conejo 🐰",
+          "texto": "Conejo",
           "es_correcta": true
         },
         {
-          "texto": "Oso 🐻",
+          "texto": "Oso",
           "es_correcta": false
         }
       ]
@@ -246,27 +252,27 @@
       "codigo": "ING-N04-P012",
       "enunciado": "¿Qué animal es «bear»?",
       "tipo": "multiple",
-      "respuesta_esperada": "Oso 🐻",
+      "respuesta_esperada": "Oso",
       "pista": "Es grande, peludo y le gusta la miel.",
       "explicacion": "Bear quiere decir oso (se pronuncia «ber»).",
       "opciones": [
         {
-          "texto": "Pájaro 🐦",
+          "texto": "Pájaro",
           "es_correcta": false
         },
         {
-          "texto": "Perro 🐶",
+          "texto": "Perro",
           "es_correcta": false
         },
         {
-          "texto": "Oso 🐻",
+          "texto": "Oso",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ING-N04-P013",
-      "enunciado": "¿Cómo se dice «elefante» en inglés? 🐘",
+      "enunciado": "¿Cómo se dice «elefante» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Elephant",
       "pista": "Se parece mucho a la palabra en español.",
@@ -284,7 +290,8 @@
           "texto": "Horse",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/elefante.png"
     },
     {
       "codigo": "ING-N04-P014",

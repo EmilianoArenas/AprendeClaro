@@ -24,7 +24,7 @@
     },
     {
       "codigo": "ING-N12-P002",
-      "enunciado": "Repaso: ¿qué significa «red»? 🔴",
+      "enunciado": "Repaso: ¿qué significa «red»?",
       "tipo": "multiple",
       "respuesta_esperada": "Rojo",
       "pista": "Es el color de las fresas.",
@@ -42,7 +42,8 @@
           "texto": "Verde",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/rojo.png"
     },
     {
       "codigo": "ING-N12-P003",
@@ -90,7 +91,7 @@
     },
     {
       "codigo": "ING-N12-P005",
-      "enunciado": "Repaso: ¿cómo se dice «libro» en inglés? 📖",
+      "enunciado": "Repaso: ¿cómo se dice «libro» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Book",
       "pista": "Tiene hojas y cuentos para leer.",
@@ -108,11 +109,12 @@
           "texto": "Ball",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/libro.png"
     },
     {
       "codigo": "ING-N12-P006",
-      "enunciado": "Repaso: ¿qué significa «hand»? ✋",
+      "enunciado": "Repaso: ¿qué significa «hand»?",
       "tipo": "multiple",
       "respuesta_esperada": "Mano",
       "pista": "Tiene cinco dedos.",
@@ -130,11 +132,12 @@
           "texto": "Mano",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/mano.png"
     },
     {
       "codigo": "ING-N12-P007",
-      "enunciado": "Repaso: ¿cómo se dice «leche» en inglés? 🥛",
+      "enunciado": "Repaso: ¿cómo se dice «leche» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Milk",
       "pista": "Es blanca y viene de la vaca.",
@@ -152,11 +155,12 @@
           "texto": "Juice",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/leche.png"
     },
     {
       "codigo": "ING-N12-P008",
-      "enunciado": "Repaso: ¿qué significa «apple»? 🍎",
+      "enunciado": "Repaso: ¿qué significa «apple»?",
       "tipo": "multiple",
       "respuesta_esperada": "Manzana",
       "pista": "Es roja o verde y crujiente.",
@@ -174,11 +178,12 @@
           "texto": "Naranja",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/manzana.png"
     },
     {
       "codigo": "ING-N12-P009",
-      "enunciado": "Repaso: ¿cómo se dice «pelota» en inglés? ⚽",
+      "enunciado": "Repaso: ¿cómo se dice «pelota» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Ball",
       "pista": "Es redonda y rebota.",
@@ -196,11 +201,12 @@
           "texto": "Ball",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/pelota.png"
     },
     {
       "codigo": "ING-N12-P010",
-      "enunciado": "Repaso: ¿qué significa «hello»? 👋",
+      "enunciado": "Repaso: ¿qué significa «hello»?",
       "tipo": "multiple",
       "respuesta_esperada": "Hola",
       "pista": "Es lo que dices al llegar y saludar.",
@@ -218,11 +224,12 @@
           "texto": "Gracias",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/saludo.png"
     },
     {
       "codigo": "ING-N12-P011",
-      "enunciado": "Repaso: ¿qué significa «blue»? 🔵",
+      "enunciado": "Repaso: ¿qué significa «blue»?",
       "tipo": "multiple",
       "respuesta_esperada": "Azul",
       "pista": "Es el color del cielo.",
@@ -240,11 +247,12 @@
           "texto": "Negro",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/azul.png"
     },
     {
       "codigo": "ING-N12-P012",
-      "enunciado": "Repaso: ¿cómo se dice «diez» en inglés? 🙌",
+      "enunciado": "Repaso: ¿cómo se dice «diez» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Ten",
       "pista": "Son todos los dedos de tus dos manos.",
@@ -262,11 +270,12 @@
           "texto": "Ten",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/manos_arriba.png"
     },
     {
       "codigo": "ING-N12-P013",
-      "enunciado": "Repaso: ¿qué significa «shoes»? 👟",
+      "enunciado": "Repaso: ¿qué significa «shoes»?",
       "tipo": "multiple",
       "respuesta_esperada": "Zapatos",
       "pista": "Te los pones en los pies.",
@@ -284,11 +293,12 @@
           "texto": "Gorros",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/zapato.png"
     },
     {
       "codigo": "ING-N12-P014",
-      "enunciado": "Repaso: ¿qué significa «thank you»? 🙏",
+      "enunciado": "Repaso: ¿qué significa «thank you»?",
       "tipo": "multiple",
       "respuesta_esperada": "Gracias",
       "pista": "Lo dices cuando alguien te ayuda o te regala algo.",
@@ -306,11 +316,12 @@
           "texto": "Hola",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/gracias.png"
     },
     {
       "codigo": "ING-N12-P015",
-      "enunciado": "Repaso: ¿qué significa «I am happy»? 😊",
+      "enunciado": "Repaso: ¿qué significa «I am happy»?",
       "tipo": "multiple",
       "respuesta_esperada": "Estoy feliz",
       "pista": "Happy es cuando sonríes.",
@@ -328,7 +339,8 @@
           "texto": "Estoy feliz",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/feliz.png"
     }
   ]
 }

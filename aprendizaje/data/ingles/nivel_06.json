@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "codigo": "ING-N06-P001",
-      "enunciado": "¿Cómo se dice «lápiz» en inglés? ✏️",
+      "enunciado": "¿Cómo se dice «lápiz» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Pencil",
       "pista": "Lo usas para escribir y tiene punta.",
@@ -20,11 +20,12 @@
           "texto": "Chair",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/lapiz.png"
     },
     {
       "codigo": "ING-N06-P002",
-      "enunciado": "¿Cómo se dice «libro» en inglés? 📖",
+      "enunciado": "¿Cómo se dice «libro» en inglés?",
       "tipo": "multiple",
       "respuesta_esperada": "Book",
       "pista": "Tiene muchas hojas y cuentos.",
@@ -42,11 +43,12 @@
           "texto": "Pen",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/comunes/libro.png"
     },
     {
       "codigo": "ING-N06-P003",
-      "enunciado": "¿Qué significa «backpack»? 🎒",
+      "enunciado": "¿Qué significa «backpack»?",
       "tipo": "multiple",
       "respuesta_esperada": "Mochila",
       "pista": "Ahí guardas tus cosas para ir a la escuela.",
@@ -64,11 +66,12 @@
           "texto": "Mochila",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/mochila.png"
     },
     {
       "codigo": "ING-N06-P004",
-      "enunciado": "¿Qué significa «scissors»? ✂️",
+      "enunciado": "¿Qué significa «scissors»?",
       "tipo": "multiple",
       "respuesta_esperada": "Tijeras",
       "pista": "Sirven para cortar papel.",
@@ -86,7 +89,8 @@
           "texto": "Goma",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/tijeras.png"
     },
     {
       "codigo": "ING-N06-P005",
@@ -112,7 +116,7 @@
     },
     {
       "codigo": "ING-N06-P006",
-      "enunciado": "¿Qué significa «ruler»? 📏",
+      "enunciado": "¿Qué significa «ruler»?",
       "tipo": "multiple",
       "respuesta_esperada": "Regla",
       "pista": "Sirve para medir y hacer líneas derechas.",
@@ -130,11 +134,12 @@
           "texto": "Regla",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/regla.png"
     },
     {
       "codigo": "ING-N06-P007",
-      "enunciado": "¿Qué significa «chair»? 🪑",
+      "enunciado": "¿Qué significa «chair»?",
       "tipo": "multiple",
       "respuesta_esperada": "Silla",
       "pista": "Te sientas en ella.",
@@ -152,7 +157,8 @@
           "texto": "Puerta",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/silla.png"
     },
     {
       "codigo": "ING-N06-P008",
@@ -178,7 +184,7 @@
     },
     {
       "codigo": "ING-N06-P009",
-      "enunciado": "¿Qué significa «crayons»? 🖍️",
+      "enunciado": "¿Qué significa «crayons»?",
       "tipo": "multiple",
       "respuesta_esperada": "Crayones",
       "pista": "Se parece mucho a una palabra en español.",
@@ -196,7 +202,8 @@
           "texto": "Crayones",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/crayolas.png"
     },
     {
       "codigo": "ING-N06-P010",
@@ -222,7 +229,7 @@
     },
     {
       "codigo": "ING-N06-P011",
-      "enunciado": "¿Qué significa «notebook»? 📓",
+      "enunciado": "¿Qué significa «notebook»?",
       "tipo": "multiple",
       "respuesta_esperada": "Cuaderno",
       "pista": "Tiene hojas con líneas donde escribes tus tareas.",
@@ -240,11 +247,12 @@
           "texto": "Silla",
           "es_correcta": false
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/cuaderno.png"
     },
     {
       "codigo": "ING-N06-P012",
-      "enunciado": "¿Qué significa «school»? 🏫",
+      "enunciado": "¿Qué significa «school»?",
       "tipo": "multiple",
       "respuesta_esperada": "Escuela",
       "pista": "Es el lugar donde aprendes con tu maestra.",
@@ -262,7 +270,8 @@
           "texto": "Escuela",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/escuela.png"
     },
     {
       "codigo": "ING-N06-P013",
@@ -310,7 +319,7 @@
     },
     {
       "codigo": "ING-N06-P015",
-      "enunciado": "¿Qué significa «pen»? 🖊️",
+      "enunciado": "¿Qué significa «pen»?",
       "tipo": "multiple",
       "respuesta_esperada": "Pluma",
       "pista": "Escribe con tinta y no se borra.",
@@ -328,7 +337,8 @@
           "texto": "Pluma",
           "es_correcta": true
         }
-      ]
+      ],
+      "imagen": "preguntas/ingles/pluma.png"
     }
   ]
 }
