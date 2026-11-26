@@ -9,6 +9,30 @@ urlpatterns = [
         views.listar_niveles,
         name='listar_niveles'
     ),
+    
+    path(
+        'historial/',
+        views.historial_tareas,
+        name='historial_tareas'
+    ),
+    
+    path(
+        'juegos/',
+        views.juegos,
+        name='juegos'
+    ),
+    
+    path(
+        'juegos/ping-pong/',
+        views.jugar_ping_pong,
+        name='jugar_ping_pong'
+    ),
+
+    path(
+        'juegos/ping-pong/finalizar/',
+        views.finalizar_ping_pong,
+        name='finalizar_ping_pong'
+    ),
 
     # -- Niveles ------------------------------------------------------------
     path(
@@ -94,5 +118,29 @@ urlpatterns = [
         'tutor/tarea/<int:actividad_id>/accion/',
         views.accion_actividad,
         name='accion_actividad'
+    ),
+    
+    path(
+    'tarea/<int:actividad_id>/quitar/',
+    views.quitar_tarea,
+    name='quitar_tarea'
+    ),
+    
+    path(
+    'juegos/viborita/',
+    views.jugar_viborita,
+    name='jugar_viborita'
+    ),
+
+    path(
+        'juegos/viborita/finalizar/',
+        views.finalizar_viborita,
+        name='finalizar_viborita'
+    ),
+
+    path(
+        'juegos/viborita/cancelar/',
+        views.cancelar_viborita,
+        name='cancelar_viborita'
     ),
 ]

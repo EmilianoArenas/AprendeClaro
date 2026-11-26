@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N02-P001",
+      "enunciado": "¿Con qué sílaba empieza la palabra mano? ✋",
+      "tipo": "multiple",
+      "respuesta_esperada": "ma",
+      "pista": "Aplaude una vez por cada pedacito de la palabra y escucha el primero.",
+      "explicacion": "Ma-no: la primera sílaba es ma.",
+      "opciones": [
+        {
+          "texto": "ma",
+          "es_correcta": true
+        },
+        {
+          "texto": "pa",
+          "es_correcta": false
+        },
+        {
+          "texto": "me",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P002",
+      "enunciado": "¿Con qué sílaba empieza la palabra pato? 🦆",
+      "tipo": "multiple",
+      "respuesta_esperada": "pa",
+      "pista": "Di la palabra aplaudiendo: el primer aplauso es la sílaba.",
+      "explicacion": "Pa-to: la primera sílaba es pa.",
+      "opciones": [
+        {
+          "texto": "po",
+          "es_correcta": false
+        },
+        {
+          "texto": "pa",
+          "es_correcta": true
+        },
+        {
+          "texto": "ta",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P003",
+      "enunciado": "¿Con qué sílaba empieza la palabra sopa? 🍲",
+      "tipo": "multiple",
+      "respuesta_esperada": "so",
+      "pista": "Separa la palabra en aplausos y escucha el primero.",
+      "explicacion": "So-pa: la primera sílaba es so.",
+      "opciones": [
+        {
+          "texto": "sa",
+          "es_correcta": false
+        },
+        {
+          "texto": "po",
+          "es_correcta": false
+        },
+        {
+          "texto": "so",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P004",
+      "enunciado": "¿Con qué sílaba empieza la palabra luna? 🌙",
+      "tipo": "multiple",
+      "respuesta_esperada": "lu",
+      "pista": "Di la palabra despacio, en dos pedacitos.",
+      "explicacion": "Lu-na: la primera sílaba es lu.",
+      "opciones": [
+        {
+          "texto": "lu",
+          "es_correcta": true
+        },
+        {
+          "texto": "la",
+          "es_correcta": false
+        },
+        {
+          "texto": "na",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P005",
+      "enunciado": "¿Con qué sílaba termina la palabra gato? 🐱",
+      "tipo": "multiple",
+      "respuesta_esperada": "to",
+      "pista": "Aplaude la palabra y escucha el último aplauso.",
+      "explicacion": "Ga-to: la última sílaba es to.",
+      "opciones": [
+        {
+          "texto": "ga",
+          "es_correcta": false
+        },
+        {
+          "texto": "to",
+          "es_correcta": true
+        },
+        {
+          "texto": "ta",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P006",
+      "enunciado": "¿Con qué sílaba termina la palabra casa? 🏠",
+      "tipo": "multiple",
+      "respuesta_esperada": "sa",
+      "pista": "Di la palabra en pedacitos y fíjate en el último.",
+      "explicacion": "Ca-sa: la última sílaba es sa.",
+      "opciones": [
+        {
+          "texto": "ca",
+          "es_correcta": false
+        },
+        {
+          "texto": "so",
+          "es_correcta": false
+        },
+        {
+          "texto": "sa",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P007",
+      "enunciado": "¿Cuántas sílabas tiene la palabra sol? ☀️",
+      "tipo": "multiple",
+      "respuesta_esperada": "1",
+      "pista": "Aplaude cada pedacito de la palabra y cuenta los aplausos.",
+      "explicacion": "Sol se dice de un solo golpe. Tiene 1 sílaba.",
+      "opciones": [
+        {
+          "texto": "1",
+          "es_correcta": true
+        },
+        {
+          "texto": "2",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P008",
+      "enunciado": "¿Cuántas sílabas tiene la palabra mesa?",
+      "tipo": "multiple",
+      "respuesta_esperada": "2",
+      "pista": "Aplaude mientras dices la palabra despacito.",
+      "explicacion": "Me-sa: dos aplausos. Tiene 2 sílabas.",
+      "opciones": [
+        {
+          "texto": "1",
+          "es_correcta": false
+        },
+        {
+          "texto": "2",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P009",
+      "enunciado": "¿Cuántas sílabas tiene la palabra pelota? ⚽",
+      "tipo": "multiple",
+      "respuesta_esperada": "3",
+      "pista": "Di la palabra aplaudiendo en cada pedacito y cuenta.",
+      "explicacion": "Pe-lo-ta: tres aplausos. Tiene 3 sílabas.",
+      "opciones": [
+        {
+          "texto": "2",
+          "es_correcta": false
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P010",
+      "enunciado": "¿Cuántas sílabas tiene la palabra mariposa? 🦋",
+      "tipo": "multiple",
+      "respuesta_esperada": "4",
+      "pista": "Es una palabra larga. Aplaude despacito cada pedacito.",
+      "explicacion": "Ma-ri-po-sa: cuatro aplausos. Tiene 4 sílabas.",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        },
+        {
+          "texto": "5",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P011",
+      "enunciado": "Si juntas las sílabas ma y no, ¿qué palabra se forma?",
+      "tipo": "multiple",
+      "respuesta_esperada": "mano",
+      "pista": "Di primero una sílaba y luego la otra, rapidito.",
+      "explicacion": "Ma y no juntas dicen mano.",
+      "opciones": [
+        {
+          "texto": "mono",
+          "es_correcta": false
+        },
+        {
+          "texto": "mano",
+          "es_correcta": true
+        },
+        {
+          "texto": "nube",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P012",
+      "enunciado": "Si juntas las sílabas pe y rro, ¿qué palabra se forma? 🐶",
+      "tipo": "multiple",
+      "respuesta_esperada": "perro",
+      "pista": "Junta los dos pedacitos rapidito: el primero y luego el segundo.",
+      "explicacion": "Pe y rro juntas dicen perro.",
+      "opciones": [
+        {
+          "texto": "pera",
+          "es_correcta": false
+        },
+        {
+          "texto": "gorro",
+          "es_correcta": false
+        },
+        {
+          "texto": "perro",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P013",
+      "enunciado": "Si juntas las sílabas lu y na, ¿qué palabra se forma? 🌙",
+      "tipo": "multiple",
+      "respuesta_esperada": "luna",
+      "pista": "Di las dos sílabas una detrás de otra, sin parar.",
+      "explicacion": "Lu y na juntas dicen luna.",
+      "opciones": [
+        {
+          "texto": "luna",
+          "es_correcta": true
+        },
+        {
+          "texto": "lana",
+          "es_correcta": false
+        },
+        {
+          "texto": "cuna",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P014",
+      "enunciado": "¿Qué sílaba falta en za__to para decir zapato? 👟",
+      "tipo": "multiple",
+      "respuesta_esperada": "pa",
+      "pista": "Di la palabra completa despacito y escucha el pedacito del medio.",
+      "explicacion": "Za-pa-to: la sílaba del medio es pa.",
+      "opciones": [
+        {
+          "texto": "ma",
+          "es_correcta": false
+        },
+        {
+          "texto": "pa",
+          "es_correcta": true
+        },
+        {
+          "texto": "ta",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N02-P015",
+      "enunciado": "¿Qué sílaba falta en __sa para decir mesa?",
+      "tipo": "multiple",
+      "respuesta_esperada": "me",
+      "pista": "Di la palabra despacio y escucha el primer pedacito.",
+      "explicacion": "Me-sa: la primera sílaba es me.",
+      "opciones": [
+        {
+          "texto": "ma",
+          "es_correcta": false
+        },
+        {
+          "texto": "mi",
+          "es_correcta": false
+        },
+        {
+          "texto": "me",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

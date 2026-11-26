@@ -1,0 +1,7 @@
+{% if messages %}
+    {% for m in messages %}
+        <div class="tutor-mensaje {% if m.tags == 'error' %}tutor-error{% else %}tutor-exito{% endif %}" role="status">
+            {{ m }}
+        </div>
+    {% endfor %}
+{% endif %}

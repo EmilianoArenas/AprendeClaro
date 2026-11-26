@@ -1,0 +1,170 @@
+[
+  {
+    "codigo": "MAT-N04-P001",
+    "enunciado": "¿Cuántas unidades forman una decena?",
+    "tipo": "multiple",
+    "respuesta_esperada": "10",
+    "explicacion": "¡Muy bien! Una decena está formada por diez unidades.",
+    "opciones": [
+      {
+        "texto": "10",
+        "imagen": "preguntas/matematicas/31.png",
+        "es_correcta": true
+      },
+      {
+        "texto": "15",
+        "imagen": "preguntas/matematicas/32.png",
+        "es_correcta": false
+      },
+      {
+        "texto": "5",
+        "imagen": "preguntas/matematicas/33.png",
+        "es_correcta": false
+      }
+    ]
+  },
+  {
+    "codigo": "MAT-N04-P002",
+    "enunciado": "¿Cuántas decenas tiene el número 20?",
+    "tipo": "multiple",
+    "respuesta_esperada": "2",
+    "explicacion": "¡Excelente! El número veinte tiene dos decenas.",
+    "opciones": [
+      {
+        "texto": "1",
+        "imagen": "preguntas/matematicas/35.png",
+        "es_correcta": false
+      },
+      {
+        "texto": "2",
+        "imagen": "preguntas/matematicas/36.png",
+        "es_correcta": true
+      },
+      {
+        "texto": "5",
+        "imagen": "preguntas/matematicas/37.png",
+        "es_correcta": false
+      }
+    ]
+  },
+  {
+    "codigo": "MAT-N04-P003",
+    "enunciado": "¿Qué número está formado por 3 decenas y 4 unidades?",
+    "tipo": "multiple",
+    "respuesta_esperada": "34",
+    "explicacion": "¡Correcto! Tres decenas son treinta y cuatro unidades forman treinta y cuatro.",
+    "opciones": [
+      {
+        "texto": "43",
+        "es_correcta": false
+      },
+      {
+        "texto": "34",
+        "es_correcta": true
+      },
+      {
+        "texto": "30",
+        "es_correcta": false
+      }
+    ]
+  },
+  {
+    "codigo": "MAT-N04-P004",
+    "enunciado": "Observa las unidades y decenas. ¿Qué número representan 1 decena y 6 unidades?",
+    "tipo": "multiple",
+    "respuesta_esperada": "16",
+    "explicacion": "¡Muy bien! Una decena y seis unidades forman el número dieciséis.",
+    "opciones": [
+      {
+        "texto": "16",
+        "es_correcta": true
+      },
+      {
+        "texto": "61",
+        "es_correcta": false
+      },
+      {
+        "texto": "10",
+        "es_correcta": false
+      }
+    ]
+  },
+  {
+    "codigo": "MAT-N04-P005",
+    "enunciado": "Una decena tiene diez unidades. Si tienes una decena y 3 unidades, ¿cuántas unidades tienes en total?",
+    "tipo": "texto",
+    "respuesta_esperada": "13",
+    "explicacion": "¡Excelente! Diez unidades más tres unidades son trece."
+  },
+  {
+    "codigo": "MAT-N04-P006",
+    "enunciado": "¿Cuántas decenas tiene el número 30?",
+    "tipo": "texto",
+    "respuesta_esperada": "3",
+    "explicacion": "¡Correcto! Treinta está formado por tres decenas."
+  },
+  {
+    "codigo": "MAT-N04-P007",
+    "enunciado": "Escribe el número que tiene 2 decenas y 5 unidades.",
+    "tipo": "texto",
+    "respuesta_esperada": "25",
+    "explicacion": "¡Muy bien! Dos decenas y cinco unidades forman veinticinco."
+  },
+  {
+    "codigo": "MAT-N04-P008",
+    "enunciado": "¿Cuántas unidades tiene el número 18?",
+    "tipo": "texto",
+
+    "respuesta_esperada": "8",
+    "explicacion": "¡Correcto! El número dieciocho tiene una decena y ocho unidades."
+  },
+  {
+    "codigo": "MAT-N04-P009",
+    "enunciado": "Completa: 4 decenas equivalen a cuántas unidades?",
+    "tipo": "texto",
+    "respuesta_esperada": "40",
+    "explicacion": "¡Excelente! Cuatro decenas equivalen a cuarenta unidades."
+  },
+  {
+    "codigo": "MAT-N04-P010",
+    "enunciado": "Tengo 2 decenas y 2 unidades. ¿Qué número tengo?",
+    "tipo": "texto",
+    "respuesta_esperada": "22",
+    "explicacion": "¡Lo lograste! Dos decenas y dos unidades forman veintidós."
+  },
+  {
+  "codigo": "MAT-N04-P011",
+  "enunciado": "Tengo 3 decenas y 5 unidades. ¿Qué número tengo?",
+  "tipo": "texto",
+  "respuesta_esperada": "35",
+  "explicacion": "¡Excelente! Tres decenas son treinta y cinco unidades forman treinta y cinco."
+  },
+  {
+    "codigo": "MAT-N04-P012",
+    "enunciado": "¿Cuántas unidades faltan para completar una decena si tienes 6?",
+    "tipo": "texto",
+    "respuesta_esperada": "4",
+    "explicacion": "¡Muy bien! Seis unidades más cuatro unidades forman una decena."
+  },
+  {
+    "codigo": "MAT-N04-P013",
+    "enunciado": "Tengo 4 decenas y 2 unidades. ¿Qué número tengo?",
+    "tipo": "texto",
+    "respuesta_esperada": "42",
+    "explicacion": "¡Fantástico! Cuatro decenas y dos unidades forman cuarenta y dos."
+  },
+  {
+    "codigo": "MAT-N04-P014",
+    "enunciado": "¿Cuántas decenas hay en el número 50?",
+    "tipo": "texto",
+    "respuesta_esperada": "5",
+    "explicacion": "¡Muy bien! Cincuenta está formado por cinco decenas."
+  },
+  {
+    "codigo": "MAT-N04-P015",
+    "enunciado": "Tengo 2 decenas y 8 unidades. ¿Cuántas unidades tengo en total?",
+    "tipo": "texto",
+    "respuesta_esperada": "28",
+    "explicacion": "¡Excelente! Veinte más ocho son veintiocho."
+  }
+]

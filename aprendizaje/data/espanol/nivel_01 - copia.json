@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N01-P001",
+      "enunciado": "¿Con qué letra empieza la palabra oso? 🐻",
+      "tipo": "multiple",
+      "respuesta_esperada": "O",
+      "pista": "Di la palabra despacito y escucha el primer sonido.",
+      "explicacion": "Oso empieza con la letra O: o-so.",
+      "opciones": [
+        {
+          "texto": "O",
+          "es_correcta": true
+        },
+        {
+          "texto": "A",
+          "es_correcta": false
+        },
+        {
+          "texto": "U",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P002",
+      "enunciado": "¿Con qué letra empieza la palabra abeja? 🐝",
+      "tipo": "multiple",
+      "respuesta_esperada": "A",
+      "pista": "Di la palabra despacito y escucha cómo suena al principio.",
+      "explicacion": "Abeja empieza con la letra A: a-be-ja.",
+      "opciones": [
+        {
+          "texto": "E",
+          "es_correcta": false
+        },
+        {
+          "texto": "A",
+          "es_correcta": true
+        },
+        {
+          "texto": "I",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P003",
+      "enunciado": "¿Con qué letra empieza la palabra elefante? 🐘",
+      "tipo": "multiple",
+      "respuesta_esperada": "E",
+      "pista": "Abre la boca y di la palabra despacito. ¿Qué sonido sale primero?",
+      "explicacion": "Elefante empieza con la letra E: e-le-fan-te.",
+      "opciones": [
+        {
+          "texto": "A",
+          "es_correcta": false
+        },
+        {
+          "texto": "O",
+          "es_correcta": false
+        },
+        {
+          "texto": "E",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P004",
+      "enunciado": "¿Con qué letra empieza la palabra iglesia? ⛪",
+      "tipo": "multiple",
+      "respuesta_esperada": "I",
+      "pista": "Di la palabra en voz alta y fíjate en el primer sonido.",
+      "explicacion": "Iglesia empieza con la letra I: i-gle-sia.",
+      "opciones": [
+        {
+          "texto": "I",
+          "es_correcta": true
+        },
+        {
+          "texto": "E",
+          "es_correcta": false
+        },
+        {
+          "texto": "U",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P005",
+      "enunciado": "¿Con qué letra empieza la palabra uva? 🍇",
+      "tipo": "multiple",
+      "respuesta_esperada": "U",
+      "pista": "Pon tus labios redonditos y di la palabra despacio.",
+      "explicacion": "Uva empieza con la letra U: u-va.",
+      "opciones": [
+        {
+          "texto": "O",
+          "es_correcta": false
+        },
+        {
+          "texto": "U",
+          "es_correcta": true
+        },
+        {
+          "texto": "A",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P006",
+      "enunciado": "¿Con qué letra empieza la palabra mamá? 👩",
+      "tipo": "multiple",
+      "respuesta_esperada": "M",
+      "pista": "Cierra los labios y di la palabra. ¿Qué sonido haces al principio?",
+      "explicacion": "Mamá empieza con la letra M: ma-má.",
+      "opciones": [
+        {
+          "texto": "P",
+          "es_correcta": false
+        },
+        {
+          "texto": "S",
+          "es_correcta": false
+        },
+        {
+          "texto": "M",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P007",
+      "enunciado": "¿Con qué letra empieza la palabra sol? ☀️",
+      "tipo": "multiple",
+      "respuesta_esperada": "S",
+      "pista": "Di la palabra y escucha el sonido que suena como una serpiente.",
+      "explicacion": "Sol empieza con la letra S, que suena como una serpiente: sss.",
+      "opciones": [
+        {
+          "texto": "S",
+          "es_correcta": true
+        },
+        {
+          "texto": "L",
+          "es_correcta": false
+        },
+        {
+          "texto": "M",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P008",
+      "enunciado": "¿Con qué letra empieza la palabra pato? 🦆",
+      "tipo": "multiple",
+      "respuesta_esperada": "P",
+      "pista": "Junta tus labios y suelta el aire al decir la palabra.",
+      "explicacion": "Pato empieza con la letra P: pa-to.",
+      "opciones": [
+        {
+          "texto": "B",
+          "es_correcta": false
+        },
+        {
+          "texto": "P",
+          "es_correcta": true
+        },
+        {
+          "texto": "T",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P009",
+      "enunciado": "¿Con qué letra empieza la palabra luna? 🌙",
+      "tipo": "multiple",
+      "respuesta_esperada": "L",
+      "pista": "Pon tu lengua arriba, detrás de los dientes, y di la palabra.",
+      "explicacion": "Luna empieza con la letra L: lu-na.",
+      "opciones": [
+        {
+          "texto": "N",
+          "es_correcta": false
+        },
+        {
+          "texto": "M",
+          "es_correcta": false
+        },
+        {
+          "texto": "L",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P010",
+      "enunciado": "¿Con qué letra empieza la palabra nube? ☁️",
+      "tipo": "multiple",
+      "respuesta_esperada": "N",
+      "pista": "Di la palabra despacio. El sonido sale por la nariz.",
+      "explicacion": "Nube empieza con la letra N: nu-be.",
+      "opciones": [
+        {
+          "texto": "N",
+          "es_correcta": true
+        },
+        {
+          "texto": "M",
+          "es_correcta": false
+        },
+        {
+          "texto": "L",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P011",
+      "enunciado": "¿Con qué vocal termina la palabra casa? 🏠",
+      "tipo": "multiple",
+      "respuesta_esperada": "A",
+      "pista": "Di la palabra despacito y escucha el último sonido.",
+      "explicacion": "Casa termina con la vocal A: ca-sa.",
+      "opciones": [
+        {
+          "texto": "O",
+          "es_correcta": false
+        },
+        {
+          "texto": "A",
+          "es_correcta": true
+        },
+        {
+          "texto": "E",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P012",
+      "enunciado": "¿Con qué vocal termina la palabra perro? 🐶",
+      "tipo": "multiple",
+      "respuesta_esperada": "O",
+      "pista": "Di la palabra despacito y escucha cómo termina.",
+      "explicacion": "Perro termina con la vocal O: pe-rro.",
+      "opciones": [
+        {
+          "texto": "A",
+          "es_correcta": false
+        },
+        {
+          "texto": "E",
+          "es_correcta": false
+        },
+        {
+          "texto": "O",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P013",
+      "enunciado": "¿Cuál de estas letras es una vocal?",
+      "tipo": "multiple",
+      "respuesta_esperada": "E",
+      "pista": "Las vocales son cinco y se pueden cantar largo, como en una canción.",
+      "explicacion": "Las vocales son a, e, i, o, u. La E es una vocal.",
+      "opciones": [
+        {
+          "texto": "E",
+          "es_correcta": true
+        },
+        {
+          "texto": "M",
+          "es_correcta": false
+        },
+        {
+          "texto": "T",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P014",
+      "enunciado": "¿Cuál de estas letras es una consonante?",
+      "tipo": "multiple",
+      "respuesta_esperada": "S",
+      "pista": "Busca la letra que no es vocal.",
+      "explicacion": "Las vocales son a, e, i, o, u. La S no es vocal: es una consonante.",
+      "opciones": [
+        {
+          "texto": "A",
+          "es_correcta": false
+        },
+        {
+          "texto": "S",
+          "es_correcta": true
+        },
+        {
+          "texto": "I",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N01-P015",
+      "enunciado": "¿Qué letra suena como una abeja zumbando: zzz? 🐝",
+      "tipo": "multiple",
+      "respuesta_esperada": "Z",
+      "pista": "Junta tus dientes y haz el sonido de la abeja.",
+      "explicacion": "La Z suena como una abeja que zumba: zzz.",
+      "opciones": [
+        {
+          "texto": "S",
+          "es_correcta": false
+        },
+        {
+          "texto": "R",
+          "es_correcta": false
+        },
+        {
+          "texto": "Z",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

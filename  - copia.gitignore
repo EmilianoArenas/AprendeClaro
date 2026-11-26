@@ -1,0 +1,24 @@
+# Claves privadas (usa .env.example como plantilla)
+.env
+
+# Entorno virtual y archivos de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Base de datos local (se crea con migrate, crear_niveles y cargar_preguntas)
+db.sqlite3
+db.sqlite3-journal
+
+# Caché de audio del pollito (se regenera con: python manage.py pregenerar_voces)
+media/voces/
+
+# Archivo obsoleto de la versión anterior del formulario del tutor
+aprendizaje/data/tutor/actividades.json
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

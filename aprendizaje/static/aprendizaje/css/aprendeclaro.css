@@ -1,0 +1,118 @@
+
+/* ==============================
+   JUEGO PING PONG
+============================== */
+
+.ping-pong {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    text-align: center;
+}
+
+.ping-pong__encabezado h1 {
+    margin-bottom: 8px;
+    color: var(--color-texto, #263238);
+}
+
+.ping-pong__encabezado p {
+    margin-bottom: 24px;
+    color: var(--color-texto-secundario, #64748b);
+}
+
+.ping-pong__marcador {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-bottom: 20px;
+}
+
+.ping-pong__marcador div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ping-pong__marcador span {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ping-pong__marcador strong {
+    font-size: 32px;
+    color: #2563eb;
+}
+
+.ping-pong__tablero {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #172554;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.ping-pong__tablero canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ping-pong__instrucciones {
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+.ping-pong__final {
+    margin: 24px auto;
+    padding: 24px;
+    max-width: 500px;
+    border-radius: 16px;
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.ping-pong__final h2 {
+    margin-bottom: 12px;
+}
+
+.ping-pong__final a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.ping-pong__volver {
+    display: inline-block;
+    margin-top: 18px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.ping-pong__volver:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .ping-pong {
+        padding: 12px;
+    }
+
+    .ping-pong__marcador {
+        gap: 40px;
+    }
+
+    .ping-pong__marcador strong {
+        font-size: 26px;
+    }
+
+    .ping-pong__tablero {
+        border-radius: 10px;
+    }
+}
