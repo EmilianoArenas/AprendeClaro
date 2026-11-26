@@ -44,7 +44,7 @@
         </div>
 
         <div class="tutor-campo">
-            <label for="nivel">Nivel en el que va la niña</label>
+            <label for="nivel">Nivel en el que va Samary</label>
 
             <select name="nivel" id="nivel" required disabled>
                 <option value="">Primero selecciona una materia</option>
@@ -130,6 +130,22 @@
                     </option>
                 {% endfor %}
             </select>
+        </div>
+
+        <div class="tutor-campo">
+            <label for="fecha_publicacion">Fecha de publicación</label>
+            <input 
+                type="date"
+                name="fecha_publicacion"
+                id="fecha_publicacion"
+                 value="{{ datos.fecha_publicacion|default:fecha_minima }}"
+                min="{{fecha_minima}}"
+                required
+            >
+            <small>
+                 Samari podrá ver esta tarea a partir del día seleccionado
+            </small>
+
         </div>
 
         <button type="submit" class="tutor-boton" id="boton-generar">

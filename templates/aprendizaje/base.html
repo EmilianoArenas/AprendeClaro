@@ -2,81 +2,233 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-    <meta name="theme-color" content="#FFF9EC">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AprendeClaro | {% block titulo %}{% endblock %}</title>
 
-    <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{% static 'aprendizaje/aprendeclaro.css' %}?v=24">
+    <link rel="stylesheet" href="{% static 'aprendizaje/pollito.css' %}?v=13">
 
-    <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap"
-    >
-
-    <!-- Estilos -->
-    <link
-        rel="stylesheet"
-        href="{% static 'aprendizaje/aprendeclaro.css' %}?v=13"
-    >
-
-    <link
-        rel="stylesheet"
-        href="{% static 'aprendizaje/pollito.css' %}?v=13"
-    >
-
-    <!-- JavaScript -->
-    <script
-        src="{% static 'aprendizaje/pollito.js' %}?v=13"
-        defer
-    ></script>
+    <script src="{% static 'aprendizaje/pollito.js' %}?v=13" defer></script>
 
     {% block estilos %}{% endblock %}
+
+    <style>
+        /* ESTRUCTURA PRINCIPAL */
+        .estructura-app {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            min-height: calc(100vh - 72px);
+            transition: grid-template-columns .25s ease;
+        }
+
+        /* MARCA Y BOTÓN DEL MENÚ */
+        .barra__marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .boton-menu {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 42px;
+            width: 42px;
+            min-width: 42px;
+            height: 42px;
+            padding: 0;
+            margin: 0;
+            border: 2px solid var(--borde);
+            border-radius: 12px;
+            background: white;
+            color: var(--texto);
+            font-family: inherit;
+            font-size: 23px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        .boton-menu:hover {
+            background: #FFF1D1;
+        }
+
+        /* ENCABEZADO DEL MENÚ LATERAL */
+        .menu-lateral__encabezado {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .menu-lateral__titulo {
+            margin: 0;
+        }
+
+        #cerrar-menu {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 42px;
+            width: 42px;
+            min-width: 42px;
+            height: 42px;
+            padding: 0;
+            margin: 0;
+            border: 2px solid var(--borde);
+            border-radius: 12px;
+            background: white;
+            color: var(--texto);
+            font-family: inherit;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        #cerrar-menu:hover {
+            background: #FFF1D1;
+        }
+
+        /* PANEL LATERAL */
+        .menu-lateral {
+            min-width: 0;
+            overflow: hidden;
+            padding: 1.5rem 1rem;
+            background: var(--superficie);
+            border-right: 2px solid var(--borde);
+        }
+
+        .menu-lateral__nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-lateral__enlace {
+            display: block;
+            padding: 14px 16px;
+            border-radius: 14px;
+            color: var(--texto);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .menu-lateral__enlace:hover,
+        .menu-lateral__enlace.activo {
+            background: #FFF1D1;
+            color: #805A13;
+        }
+
+        /* CONTENIDO CENTRADO */
+        .estructura-app > .contenido {
+            width: 100%;
+            max-width: 900px;
+            min-width: 0;
+            margin: 0 auto;
+            padding: 1.5rem;
+            box-sizing: border-box;
+        }
+
+        /* MENÚ CERRADO */
+        .estructura-app.menu-cerrado {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .estructura-app.menu-cerrado .menu-lateral {
+            display: none;
+        }
+
+        .estructura-app.menu-cerrado > .contenido {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+        @media (max-width: 700px) {
+            .barra__marca {
+                gap: 8px;
+            }
+
+            .boton-menu {
+                width: 38px;
+                min-width: 38px;
+                height: 38px;
+                flex-basis: 38px;
+                font-size: 21px;
+            }
+
+            .estructura-app {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .menu-lateral {
+                border-right: none;
+                border-bottom: 2px solid var(--borde);
+            }
+
+            .estructura-app > .contenido {
+                padding: 1rem;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <!-- Barra superior -->
+    <!-- BARRA SUPERIOR -->
     <header class="barra">
 
-        <!-- Marca y navegación -->
-        {% block barra %}
-            <a
-                class="marca"
-                href="{% url 'listar_materias' %}"
+        <div class="barra__marca">
+
+            <!-- BOTÓN PARA ABRIR Y CERRAR EL MENÚ -->
+            <button
+                type="button"
+                id="abrir-menu"
+                class="boton-menu"
+                aria-label="Cerrar menú"
+                aria-expanded="true"
+                title="Abrir o cerrar menú"
             >
+                ☰
+            </button>
+
+            {% block barra %}
+            <a class="marca" href="{% url 'listar_materias' %}">
                 🐣 AprendeClaro
             </a>
-        {% endblock %}
+            {% endblock %}
 
-        <!-- Acciones de la barra -->
+        </div>
+
+        <!-- ACCIONES DE LA BARRA -->
         <div class="barra__acciones">
 
-            <!-- Acceso al tutor -->
-            <a
-                href="{% url 'tutor' %}"
-                class="boton-tutor"
-                aria-label="Entrar a la zona del tutor"
-                title="Zona del tutor"
-            >
+            <a href="{% url 'tutor' %}" class="boton-tutor">
                 ⚙ Tutor
             </a>
 
-            <!-- Control de sonido -->
+            {% if total_puntos != None %}
+                <div class="puntos-globales" aria-label="Puntos acumulados">
+                    ⭐ <span>{{ total_puntos }}</span>
+                </div>
+            {% endif %}
+
             <button
                 type="button"
                 id="boton-sonido"
                 class="boton-sonido"
-                aria-label="Activar o silenciar sonido"
-                aria-pressed="false"
-                title="Sonido activado"
+                aria-label="Activar o desactivar sonido"
             >
                 🔊
             </button>
@@ -85,12 +237,119 @@
 
     </header>
 
-    <!-- Contenido principal -->
-    <main class="contenido">
 
-        {% block contenido %}{% endblock %}
+    <!-- ESTRUCTURA PRINCIPAL -->
+    <div class="estructura-app" id="estructura-app">
 
-    </main>
+        <!-- MENÚ LATERAL -->
+        <aside class="menu-lateral" id="menu-lateral">
+
+            <div class="menu-lateral__encabezado">
+
+                <h2 class="menu-lateral__titulo">
+                    Menú
+                </h2>
+
+                <button
+                    type="button"
+                    id="cerrar-menu"
+                    aria-label="Cerrar menú"
+                    title="Cerrar menú"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <nav
+                class="menu-lateral__nav"
+                aria-label="Navegación principal"
+            >
+
+                <a
+                    href="{% url 'listar_materias' %}"
+                    class="menu-lateral__enlace {% if request.resolver_match.url_name == 'listar_materias' or request.resolver_match.url_name == 'listar_niveles' %}activo{% endif %}"
+                >
+                    Mis materias
+                </a>
+
+                <a
+                    href="{% url 'historial_tareas' %}"
+                    class="menu-lateral__enlace {% if request.resolver_match.url_name == 'historial_tareas' %}activo{% endif %}"
+                >
+                    Historial de tareas
+                </a>
+
+                <a
+                    href="{% url 'juegos' %}"
+                    class="menu-lateral__enlace {% if request.resolver_match.url_name == 'juegos' %}activo{% endif %}"
+                >
+                    Juegos
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTENIDO DE LAS PÁGINAS -->
+        <main class="contenido">
+
+            {% block contenido %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+
+    <!-- FUNCIONALIDAD DEL MENÚ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const estructura = document.getElementById('estructura-app');
+            const abrir = document.getElementById('abrir-menu');
+            const cerrar = document.getElementById('cerrar-menu');
+
+            if (!estructura || !abrir || !cerrar) {
+                return;
+            }
+
+            function actualizarMenu(cerrado) {
+
+                estructura.classList.toggle('menu-cerrado', cerrado);
+
+                abrir.setAttribute(
+                    'aria-expanded',
+                    String(!cerrado)
+                );
+
+                abrir.setAttribute(
+                    'aria-label',
+                    cerrado ? 'Abrir menú' : 'Cerrar menú'
+                );
+
+            }
+
+            // Botón de la barra superior
+            abrir.addEventListener('click', function () {
+
+                const menuEstaCerrado =
+                    estructura.classList.contains('menu-cerrado');
+
+                actualizarMenu(!menuEstaCerrado);
+
+            });
+
+            // Botón dentro del panel lateral
+            cerrar.addEventListener('click', function () {
+
+                actualizarMenu(true);
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>

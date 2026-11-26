@@ -1,0 +1,166 @@
+
+{
+  "preguntas": [
+    {
+      "codigo": "MAT-N02-P001",
+      "enunciado": "¿Qué número es este?",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/16.png",
+      "respuesta_esperada": "1",
+      "explicacion": "¡Muy bien! Este es el número uno.",
+      "opciones": [
+        {"texto": "1", "es_correcta": true},
+        {"texto": "2", "es_correcta": false},
+        {"texto": "3", "es_correcta": false}
+      ]
+    },
+    {
+      "codigo": "MAT-N02-P002",
+      "enunciado": "¿Qué número es este? ",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/17.png",
+      "respuesta_esperada": "5",
+      "explicacion": "¡Excelente! Es el número cinco.",
+      "opciones": [
+        {"texto": "3", "es_correcta": false},
+        {"texto": "5", "es_correcta": true},
+        {"texto": "8", "es_correcta": false}
+      ]
+    },
+    {
+    "codigo": "MAT-N02-P003",
+    "enunciado": "¿Cuál de estos números es el ocho?",
+    "tipo": "multiple",
+    "respuesta_esperada": "8",
+    "explicacion": "¡Correcto! Reconociste el número ocho.",
+    "opciones": [
+        {
+        "texto": "6",
+        "imagen": "preguntas/matematicas/18.png",
+        "es_correcta": false
+        },
+        {
+        "texto": "9",
+        "imagen": "preguntas/matematicas/19.png",
+        "es_correcta": false
+        },
+        {
+        "texto": "8",
+        "imagen": "preguntas/matematicas/20.png",
+        "es_correcta": true
+            }
+        ]
+    },
+    {
+        "codigo": "MAT-N02-P004",
+        "enunciado": "¿Cuál de estos números es el diez?",
+        "tipo": "multiple",
+        "respuesta_esperada": "10",
+        "explicacion": "¡Correcto! Reconociste el número diez.",
+        "opciones": [
+            {
+            "texto": "10",
+            "imagen": "preguntas/matematicas/21.png",
+            "es_correcta": true
+            },
+            {
+            "texto": "15",
+            "imagen": "preguntas/matematicas/22.png",
+            "es_correcta": false
+            },
+            {
+            "texto": "5",
+            "imagen": "preguntas/matematicas/23.png",
+            "es_correcta": false
+                }
+        ]
+    },
+    {
+      "codigo": "MAT-N02-P005",
+      "enunciado": "Escribe el número cinco.",
+      "tipo": "texto",
+      "respuesta_esperada": "5",
+      "explicacion": "¡Muy bien! Escribiste el número cinco."
+    },
+    {
+      "codigo": "MAT-N02-P006",
+      "enunciado": "Escribe el número siete.",
+      "tipo": "texto",
+      "respuesta_esperada": "7",
+      "explicacion": "¡Excelente! Reconociste y escribiste el siete."
+    },
+    {
+      "codigo": "MAT-N02-P007",
+      "enunciado": "Escribe el número nueve.",
+      "tipo": "texto",
+      "respuesta_esperada": "9",
+      "explicacion": "¡Muy bien! Este es el número nueve."
+    },
+    {
+      "codigo": "MAT-N02-P008",
+      "enunciado": "Escribe el número doce.",
+      "tipo": "texto",
+      "respuesta_esperada": "12",
+      "explicacion": "¡Lo lograste! Escribiste el doce."
+    },
+    {
+      "codigo": "MAT-N02-P009",
+      "enunciado": "Presiona el botón para escuchar y reconocer el número.",
+      "tipo": "texto",
+      "respuesta_esperada": "3",
+      "explicacion": "¡Muy bien! Reconociste el número tres.",
+      "hablar": true
+    },
+    {
+      "codigo": "MAT-N02-P010",
+      "enunciado": "Presiona el botón para escuchar y reconocer el número.",
+      "tipo": "texto",
+      "respuesta_esperada": "6",
+      "explicacion": "¡Excelente! Reconociste el número seis.",
+      "hablar": true
+    },
+    {
+      "codigo": "MAT-N02-P011",
+      "enunciado": "Presiona el botón para escuchar y reconocer el número.",
+      "tipo": "texto",
+      "respuesta_esperada": "11",
+      "explicacion": "¡Fantástico! Reconociste el número once.",
+      "hablar": true
+    },
+    {
+      "codigo": "MAT-N02-P012",
+      "enunciado": "Presiona el botón para escuchar y reconocer el número.",
+      "tipo": "texto",
+      "respuesta_esperada": "15",
+      "explicacion": "¡Muy bien! Reconociste el número quince.",
+      "hablar": true
+    },
+    {
+      "codigo": "MAT-N02-P013",
+      "enunciado": "Escribe el número catorce.",
+      "tipo": "texto",
+      "respuesta_esperada": "14",
+      "explicacion": "¡Excelente! El catorce se escribe 14."
+    },
+    {
+      "codigo": "MAT-N02-P014",
+      "enunciado": "¿Qué número es este?",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/24.png",
+      "respuesta_esperada": "2",
+      "explicacion": "¡Excelente! Es el número dos",
+      "opciones": [
+        {"texto": "3", "es_correcta": false},
+        {"texto": "2", "es_correcta": true},
+        {"texto": "4", "es_correcta": false}
+      ]
+    },
+    {
+      "codigo": "MAT-N02-P015",
+      "enunciado": "Escribe el número veinte.",
+      "tipo": "texto",
+      "respuesta_esperada": "20",
+      "explicacion": "¡Lo hiciste muy bien! Escribiste el veinte."
+    }
+  ]
+}

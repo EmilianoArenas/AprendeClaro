@@ -1,0 +1,157 @@
+<div class="pollito-panel pollito-panel--{{ estado }}" role="status" aria-live="polite" data-leer="{{ texto_leer|default:mensaje }}">
+
+    <svg class="pollito pollito--{{ pose }}" viewBox="0 0 140 140" role="img" aria-label="Pollito">
+        <!-- Sombra de piso estilo Duolingo (plana y limpia) -->
+        <ellipse class="pollito-sombra" cx="70" cy="131" rx="38" ry="6" fill="rgba(0, 0, 0, .1)"/>
+
+        <g class="personaje">
+            <!-- Patitas anchas pegadas al cuerpo estilo Duo -->
+            <g class="patas">
+                <g class="pata-izq">
+                    <rect x="42" y="120" width="21" height="9" rx="4.5" fill="#D96B00"/>
+                    <rect x="42" y="117" width="21" height="9" rx="4.5" fill="#FF9600"/>
+                    <line x1="49" y1="120" x2="49" y2="125" stroke="#D96B00" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="56" y1="120" x2="56" y2="125" stroke="#D96B00" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g class="pata-der">
+                    <rect x="77" y="120" width="21" height="9" rx="4.5" fill="#D96B00"/>
+                    <rect x="77" y="117" width="21" height="9" rx="4.5" fill="#FF9600"/>
+                    <line x1="84" y1="120" x2="84" y2="125" stroke="#D96B00" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="91" y1="120" x2="91" y2="125" stroke="#D96B00" stroke-width="2" stroke-linecap="round"/>
+                </g>
+            </g>
+
+            <g class="cuerpo">
+                <!-- Ala izquierda estilo Duolingo -->
+                <g class="ala ala-izq">
+                    <path d="M27 62 C13 65 9 85 15 100 C18 106 26 104 29 95 Z" fill="#E09E00"/>
+                    <path d="M27 59 C13 62 9 82 15 97 C18 103 26 101 29 92 Z" fill="#F5B400"/>
+                </g>
+
+                <!-- Ala derecha estilo Duolingo -->
+                <g class="ala ala-der">
+                    <path d="M113 62 C127 65 131 85 125 100 C122 106 114 104 111 95 Z" fill="#E09E00"/>
+                    <path d="M113 59 C127 62 131 82 125 97 C122 103 114 101 111 92 Z" fill="#F5B400"/>
+                </g>
+
+                <!-- Cuerpo unificado (cabeza + torso en una sola cápsula redondeada como Duo) -->
+                <rect x="24" y="25" width="92" height="98" rx="44" fill="#E5A400"/>
+                <rect x="24" y="20" width="92" height="97" rx="44" fill="#FFD43B"/>
+
+                <!-- Brillo superior limpio -->
+                <path d="M43 28 C55 23 85 23 97 28" stroke="#FFF078" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+                <!-- Pancita con las 3 plumas en U clásicas de Duolingo -->
+                <path d="M39 95 C39 80 101 80 101 95 C101 110 88 117 70 117 C52 117 39 110 39 95 Z" fill="#FFF0A6"/>
+                <path d="M49 91 A6 5.5 0 0 0 61 91 M64 95 A6 5.5 0 0 0 76 95 M79 91 A6 5.5 0 0 0 91 91"
+                      fill="none" stroke="#E5A400" stroke-width="3" stroke-linecap="round"/>
+
+                <g class="cabeza">
+                    <!-- Copete superior -->
+                    <g class="copete">
+                        <path d="M62 22 C57 12 63 7 69 14 C70 5 78 5 77 14 C82 9 86 14 80 22 Z" fill="#FFD43B"/>
+                    </g>
+
+                    <!-- Antifaz / máscara de plumas alrededor de los ojos estilo Duo -->
+                    <circle cx="51" cy="56" r="20.5" fill="#F5B400"/>
+                    <circle cx="89" cy="56" r="20.5" fill="#F5B400"/>
+
+                    <!-- Cejas de plumitas en V características de Duo -->
+                    <g class="cejas">
+                        <path class="ceja-izq" d="M32 41 C41 34 55 39 68 46" stroke="#E09A00" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        <path class="ceja-der" d="M108 41 C99 34 85 39 72 46" stroke="#E09A00" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    </g>
+
+                    <!-- Ojos gigantes blancos estilo Duolingo -->
+                    <g class="ojos-abiertos">
+                        <ellipse cx="51" cy="57" rx="15" ry="16.5" fill="#FFFFFF"/>
+                        <ellipse cx="89" cy="57" rx="15" ry="16.5" fill="#FFFFFF"/>
+
+                        <g class="pupila">
+                            <ellipse cx="53.5" cy="57" rx="8.2" ry="9.8" fill="#2E2A26"/>
+                            <circle class="brillo-ojo" cx="50.5" cy="53" r="3.2" fill="#FFFFFF"/>
+                            <circle cx="56" cy="61" r="1.4" fill="#FFFFFF"/>
+
+                            <ellipse cx="86.5" cy="57" rx="8.2" ry="9.8" fill="#2E2A26"/>
+                            <circle class="brillo-ojo" cx="83.5" cy="53" r="3.2" fill="#FFFFFF"/>
+                            <circle cx="89" cy="61" r="1.4" fill="#FFFFFF"/>
+                        </g>
+
+                        <!-- Párpados expresivos para el modo pensativo -->
+                        <path class="parpado-pensativo" d="M35 48 L67 52 L67 39 L35 39 Z" fill="#F5B400"/>
+                    </g>
+
+                    <!-- Ojos felices en arco grueso -->
+                    <g class="ojos-felices" stroke="#2E2A26" stroke-width="4.5" stroke-linecap="round" fill="none">
+                        <path d="M40 59 C44 48 58 48 62 59"/>
+                        <path d="M78 59 C82 48 96 48 100 59"/>
+                    </g>
+
+                    <!-- Mejillas rosadas limpias -->
+                    <ellipse class="mejilla" cx="33" cy="69" rx="6" ry="3.6" fill="#FF9AA2" opacity=".85"/>
+                    <ellipse class="mejilla" cx="107" cy="69" rx="6" ry="3.6" fill="#FF9AA2" opacity=".85"/>
+
+                    <!-- Pico justo en medio de los ojos como Duo (más picudo) -->
+                    <g class="pico">
+                        <g class="pico-inferior">
+                            <path d="M61.5 65.5 Q62.5 76.5 70 81 Q77.5 76.5 78.5 65.5 Z" fill="#D96B00"/>
+                            <path class="pico-interior" d="M63.5 66 Q64.5 74.5 70 78.5 Q75.5 74.5 76.5 66 Z" fill="#6B2000"/>
+                            <path class="pico-lengua" d="M66 72.5 Q70 70 74 72.5 Q72.5 76.5 70 77.5 Q67.5 76.5 66 72.5 Z" fill="#FF7086"/>
+                        </g>
+                        <g class="pico-superior">
+                            <path d="M59 63.5 C60.5 58.5 65 56.5 70 56.5 C75 56.5 79.5 58.5 81 63.5 C81.5 65.5 72.5 73.5 70 74.5 C67.5 73.5 58.5 65.5 59 63.5 Z" fill="#FF9600"/>
+                            <path d="M63.5 61.5 Q70 58.5 76.5 61.5" stroke="#FFC845" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+
+        <!-- Extras limpios estilo Duolingo -->
+        <g class="extra extra-estrellas">
+            <g class="estrella-1">
+                <path d="M15 14 L17.5 21 L24.5 23.5 L17.5 26 L15 33 L12.5 26 L5.5 23.5 L12.5 21 Z" fill="#FFB400"/>
+                <path d="M15 12 L17.5 19 L24.5 21.5 L17.5 24 L15 31 L12.5 24 L5.5 21.5 L12.5 19 Z" fill="#FFD43B"/>
+            </g>
+            <g class="estrella-2">
+                <path d="M126 10 L128 15.5 L133.5 17.5 L128 19.5 L126 25 L124 19.5 L118.5 17.5 L124 15.5 Z" fill="#FFB400"/>
+                <path d="M126 8.5 L128 14 L133.5 16 L128 18 L126 23.5 L124 18 L118.5 16 L124 14 Z" fill="#FFD43B"/>
+            </g>
+            <circle class="confeti confeti-1" cx="26" cy="40" r="3" fill="#FF758F"/>
+            <circle class="confeti confeti-2" cx="118" cy="36" r="2.8" fill="#4EA8DE"/>
+            <circle class="confeti confeti-3" cx="14" cy="54" r="2.5" fill="#52B788"/>
+        </g>
+
+        <g class="extra extra-pregunta">
+            <circle class="burbuja-1" cx="105" cy="42" r="2.8" fill="#FFD43B"/>
+            <circle class="burbuja-2" cx="112" cy="34" r="4.2" fill="#FFD43B"/>
+            <g class="burbuja-3">
+                <circle cx="121" cy="24" r="13" fill="#E5A400"/>
+                <circle cx="121" cy="22" r="13" fill="#FFD43B"/>
+                <text x="121" y="29" text-anchor="middle" font-size="21" font-weight="700"
+                      font-family="sans-serif" fill="#5A4300">?</text>
+            </g>
+        </g>
+
+        <g class="extra extra-foco">
+            <g class="foco-rayos" stroke="#FFB400" stroke-width="2.5" stroke-linecap="round">
+                <line x1="122" y1="3" x2="122" y2="6.5"/>
+                <line x1="134" y1="9" x2="131.5" y2="11.5"/>
+                <line x1="110" y1="9" x2="112.5" y2="11.5"/>
+                <line x1="137" y1="19" x2="133.5" y2="19"/>
+                <line x1="107" y1="19" x2="110.5" y2="19"/>
+            </g>
+            <circle class="foco-luz" cx="122" cy="18" r="9.5" fill="#FFE66D" stroke="#F09800" stroke-width="2.2"/>
+            <path d="M118 15 A4.5 4.5 0 0 1 123 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <rect x="118" y="26.5" width="8" height="5" rx="1.8" fill="#8D99AE"/>
+        </g>
+    </svg>
+
+    <div class="globo">
+        <p>{{ mensaje }}</p>
+
+        <button type="button" class="boton-leer" data-leer="{{ texto_leer|default:mensaje }}" data-auto
+                aria-label="Escuchar al pollito">🔊</button>
+    </div>
+
+</div>
