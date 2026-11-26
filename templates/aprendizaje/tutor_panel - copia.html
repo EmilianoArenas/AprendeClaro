@@ -1,0 +1,144 @@
+
+{% extends 'aprendizaje/base.html' %}
+{% load static %}
+
+{% block titulo %}Zona del tutor{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=13">
+{% endblock %}
+
+{% block barra %}
+    <a class="boton-volver" href="{% url 'listar_materias' %}" aria-label="Volver al inicio">⬅</a>
+    <span class="marca">Zona del tutor</span>
+{% endblock %}
+
+{% block contenido %}
+
+<section class="tutor-contenedor">
+
+    <header class="tutor-encabezado">
+        <div class="tutor-icono" aria-hidden="true">🐥</div>
+        <div>
+            <h1>Tareas</h1>
+            <p>Crea tareas cortas con IA.</p>
+        </div>
+    </header>
+
+    {% include 'aprendizaje/_tutor_mensajes.html' %}
+
+    <a class="tutor-boton" href="{% url 'nueva_actividad' %}">
+        ＋ Nueva tarea
+    </a>
+
+    <div class="tutor-historial">
+
+        <h2>Historial de tareas</h2>
+
+    
+
+        <ul class="tutor-lista">
+
+            {% for actividad in actividades %}
+
+                <li>
+                    <a class="tutor-item"
+                       href="{% url 'ver_actividad' actividad.id %}">
+
+                        <span class="tutor-item__principal">
+
+                            <span class="tutor-item__tema">
+                                {{ actividad.tema }}
+                            </span>
+
+                            <span class="tutor-item__detalle">
+                                {{ actividad.materia.nombre }} ·
+                                Nivel {{ actividad.nivel.numero }} ·
+                                {% if actividad.total %}
+                                    {{ actividad.total }}
+                                {% else %}
+                                    {{ actividad.cantidad }}
+                                {% endif %}
+                                pregunta{% if actividad.total %}
+                                    {{ actividad.total|pluralize }}
+                                {% else %}
+                                    {{ actividad.cantidad|pluralize }}
+                                {% endif %}
+                            </span>
+
+                            <span class="tutor-item__fecha">
+
+                                {% if actividad.estado == 'programada' %}
+
+                                     Se publicará:
+                                    {{ actividad.fecha_publicacion|date:"j M Y" }}
+
+                                {% elif actividad.publicada %}
+
+                                     Publicada:
+                                    {{ actividad.publicada|date:"j M Y, H:i" }}
+
+                                {% else %}
+
+                                    Creada:
+                                    {{ actividad.creada|date:"j M Y, H:i" }}
+
+                                {% endif %}
+
+                            </span>
+
+                        </span>
+
+                        <span class="tutor-chip tutor-chip--{{ actividad.estado }}">
+
+                            {% if actividad.estado == 'generando' %}
+
+                                ⏳ Generando
+
+                            {% elif actividad.estado == 'revision' %}
+
+                                👀 Lista para revisar
+
+                            {% elif actividad.estado == 'programada' %}
+
+                                📅 Programada
+
+                            {% elif actividad.estado == 'aprobada' %}
+
+                                {% if actividad.completada %}
+                                    ⭐ Completada
+                                {% else %}
+                                    ✅ Publicada
+                                {% endif %}
+
+                            {% elif actividad.estado == 'error' %}
+
+                                ⚠️ Con error
+
+                            {% elif actividad.estado == 'archivada' %}
+
+                                📦 Archivada
+
+                            {% endif %}
+
+                        </span>
+
+                    </a>
+                </li>
+
+            {% empty %}
+
+                <li class="tutor-vacio">
+                    Todavía no hay tareas.
+                    Crea la primera con «Nueva tarea».
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</section>
+
+{% endblock %}

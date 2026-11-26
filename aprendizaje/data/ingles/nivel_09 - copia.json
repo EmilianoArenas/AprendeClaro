@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N09-P001",
+      "enunciado": "¿Cómo se dice «manzana» en inglés? 🍎",
+      "tipo": "multiple",
+      "respuesta_esperada": "Apple",
+      "pista": "Es roja o verde, y crujiente.",
+      "explicacion": "Manzana se dice apple (se pronuncia «ápol»).",
+      "opciones": [
+        {
+          "texto": "Apple",
+          "es_correcta": true
+        },
+        {
+          "texto": "Banana",
+          "es_correcta": false
+        },
+        {
+          "texto": "Orange",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P002",
+      "enunciado": "¿Qué significa «banana»? 🍌",
+      "tipo": "multiple",
+      "respuesta_esperada": "Plátano",
+      "pista": "Es amarilla y larga.",
+      "explicacion": "Banana quiere decir plátano (se pronuncia «banána»).",
+      "opciones": [
+        {
+          "texto": "Fresa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Plátano",
+          "es_correcta": true
+        },
+        {
+          "texto": "Uva",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P003",
+      "enunciado": "¿Cómo se dice «fresa» en inglés? 🍓",
+      "tipo": "multiple",
+      "respuesta_esperada": "Strawberry",
+      "pista": "Es roja con semillitas por fuera.",
+      "explicacion": "Fresa se dice strawberry (se pronuncia «stróberri»).",
+      "opciones": [
+        {
+          "texto": "Cherry",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lemon",
+          "es_correcta": false
+        },
+        {
+          "texto": "Strawberry",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P004",
+      "enunciado": "¿Qué significa «grapes»? 🍇",
+      "tipo": "multiple",
+      "respuesta_esperada": "Uvas",
+      "pista": "Son bolitas moradas o verdes que vienen en racimo.",
+      "explicacion": "Grapes quiere decir uvas (se pronuncia «gréips»).",
+      "opciones": [
+        {
+          "texto": "Uvas",
+          "es_correcta": true
+        },
+        {
+          "texto": "Peras",
+          "es_correcta": false
+        },
+        {
+          "texto": "Fresas",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P005",
+      "enunciado": "¿Qué fruta es «orange»? 🍊",
+      "tipo": "multiple",
+      "respuesta_esperada": "Naranja",
+      "pista": "Es redonda, jugosa y se exprime para hacer jugo.",
+      "explicacion": "Orange quiere decir naranja (se pronuncia «óranch»).",
+      "opciones": [
+        {
+          "texto": "Limón",
+          "es_correcta": false
+        },
+        {
+          "texto": "Naranja",
+          "es_correcta": true
+        },
+        {
+          "texto": "Mango",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P006",
+      "enunciado": "¿Cómo se dice «zanahoria» en inglés? 🥕",
+      "tipo": "multiple",
+      "respuesta_esperada": "Carrot",
+      "pista": "Es anaranjada, larga y les encanta a los conejos.",
+      "explicacion": "Zanahoria se dice carrot (se pronuncia «kárrot»).",
+      "opciones": [
+        {
+          "texto": "Corn",
+          "es_correcta": false
+        },
+        {
+          "texto": "Potato",
+          "es_correcta": false
+        },
+        {
+          "texto": "Carrot",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P007",
+      "enunciado": "¿Qué significa «tomato»? 🍅",
+      "tipo": "multiple",
+      "respuesta_esperada": "Jitomate",
+      "pista": "Es rojo y se usa para hacer salsa.",
+      "explicacion": "Tomato quiere decir jitomate (se pronuncia «toméito»).",
+      "opciones": [
+        {
+          "texto": "Jitomate",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pepino",
+          "es_correcta": false
+        },
+        {
+          "texto": "Papa",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P008",
+      "enunciado": "¿Qué significa «potato»? 🥔",
+      "tipo": "multiple",
+      "respuesta_esperada": "Papa",
+      "pista": "Es café por fuera, crece bajo la tierra y se hace puré.",
+      "explicacion": "Potato quiere decir papa (se pronuncia «potéito»).",
+      "opciones": [
+        {
+          "texto": "Pera",
+          "es_correcta": false
+        },
+        {
+          "texto": "Papa",
+          "es_correcta": true
+        },
+        {
+          "texto": "Elote",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P009",
+      "enunciado": "¿Cómo se dice «limón» en inglés? 🍋",
+      "tipo": "multiple",
+      "respuesta_esperada": "Lemon",
+      "pista": "Es verde o amarillo y muy ácido.",
+      "explicacion": "Limón se dice lemon (se pronuncia «lémon»).",
+      "opciones": [
+        {
+          "texto": "Melon",
+          "es_correcta": false
+        },
+        {
+          "texto": "Apple",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lemon",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P010",
+      "enunciado": "¿Qué significa «watermelon»? 🍉",
+      "tipo": "multiple",
+      "respuesta_esperada": "Sandía",
+      "pista": "Es verde por fuera, roja por dentro y tiene semillas negras.",
+      "explicacion": "Watermelon quiere decir sandía (se pronuncia «uátermelon»).",
+      "opciones": [
+        {
+          "texto": "Sandía",
+          "es_correcta": true
+        },
+        {
+          "texto": "Melón",
+          "es_correcta": false
+        },
+        {
+          "texto": "Piña",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P011",
+      "enunciado": "¿Qué significa «corn»? 🌽",
+      "tipo": "multiple",
+      "respuesta_esperada": "Elote",
+      "pista": "Tiene granitos amarillos y se come con limón y chile.",
+      "explicacion": "Corn quiere decir elote o maíz (se pronuncia «korn»).",
+      "opciones": [
+        {
+          "texto": "Zanahoria",
+          "es_correcta": false
+        },
+        {
+          "texto": "Elote",
+          "es_correcta": true
+        },
+        {
+          "texto": "Lechuga",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P012",
+      "enunciado": "¿Qué significa «pineapple»? 🍍",
+      "tipo": "multiple",
+      "respuesta_esperada": "Piña",
+      "pista": "Tiene corona de hojas y es muy dulce.",
+      "explicacion": "Pineapple quiere decir piña (se pronuncia «páinapol»).",
+      "opciones": [
+        {
+          "texto": "Pera",
+          "es_correcta": false
+        },
+        {
+          "texto": "Coco",
+          "es_correcta": false
+        },
+        {
+          "texto": "Piña",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P013",
+      "enunciado": "¿Qué fruta es «pear»? 🍐",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pera",
+      "pista": "Se parece mucho a la palabra en español.",
+      "explicacion": "Pear quiere decir pera (se pronuncia «per»).",
+      "opciones": [
+        {
+          "texto": "Pera",
+          "es_correcta": true
+        },
+        {
+          "texto": "Papa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Uva",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P014",
+      "enunciado": "¿Cuál es una verdura? Elige en inglés.",
+      "tipo": "multiple",
+      "respuesta_esperada": "Carrot",
+      "pista": "Las frutas son dulces; busca la que se usa en ensaladas y sopas.",
+      "explicacion": "La zanahoria es una verdura, y se dice carrot.",
+      "opciones": [
+        {
+          "texto": "Apple",
+          "es_correcta": false
+        },
+        {
+          "texto": "Carrot",
+          "es_correcta": true
+        },
+        {
+          "texto": "Banana",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N09-P015",
+      "enunciado": "¿Qué significa «lettuce»? 🥬",
+      "tipo": "multiple",
+      "respuesta_esperada": "Lechuga",
+      "pista": "Es verde, tiene hojas y va en las ensaladas.",
+      "explicacion": "Lettuce quiere decir lechuga (se pronuncia «létus»).",
+      "opciones": [
+        {
+          "texto": "Limón",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lenteja",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lechuga",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N08-P001",
+      "enunciado": "¿Cómo se dice «agua» en inglés? 💧",
+      "tipo": "multiple",
+      "respuesta_esperada": "Water",
+      "pista": "La tomas cuando tienes sed y es transparente.",
+      "explicacion": "Agua se dice water (se pronuncia «uáter»).",
+      "opciones": [
+        {
+          "texto": "Water",
+          "es_correcta": true
+        },
+        {
+          "texto": "Milk",
+          "es_correcta": false
+        },
+        {
+          "texto": "Juice",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P002",
+      "enunciado": "¿Cómo se dice «leche» en inglés? 🥛",
+      "tipo": "multiple",
+      "respuesta_esperada": "Milk",
+      "pista": "Es blanca y nos la da la vaca.",
+      "explicacion": "Leche se dice milk (se pronuncia «milk»).",
+      "opciones": [
+        {
+          "texto": "Water",
+          "es_correcta": false
+        },
+        {
+          "texto": "Milk",
+          "es_correcta": true
+        },
+        {
+          "texto": "Bread",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P003",
+      "enunciado": "¿Qué significa «bread»? 🍞",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pan",
+      "pista": "Se usa para hacer sándwiches.",
+      "explicacion": "Bread quiere decir pan (se pronuncia «bred»).",
+      "opciones": [
+        {
+          "texto": "Queso",
+          "es_correcta": false
+        },
+        {
+          "texto": "Huevo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pan",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P004",
+      "enunciado": "¿Qué significa «egg»? 🥚",
+      "tipo": "multiple",
+      "respuesta_esperada": "Huevo",
+      "pista": "Lo ponen las gallinas.",
+      "explicacion": "Egg quiere decir huevo (se pronuncia «eg»).",
+      "opciones": [
+        {
+          "texto": "Huevo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pan",
+          "es_correcta": false
+        },
+        {
+          "texto": "Arroz",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P005",
+      "enunciado": "¿Qué significa «cheese»? 🧀",
+      "tipo": "multiple",
+      "respuesta_esperada": "Queso",
+      "pista": "Es amarillo y les gusta mucho a los ratones.",
+      "explicacion": "Cheese quiere decir queso (se pronuncia «chis»).",
+      "opciones": [
+        {
+          "texto": "Leche",
+          "es_correcta": false
+        },
+        {
+          "texto": "Queso",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pastel",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P006",
+      "enunciado": "¿Cómo se dice «pastel» en inglés? 🎂",
+      "tipo": "multiple",
+      "respuesta_esperada": "Cake",
+      "pista": "Lo comes en tu cumpleaños.",
+      "explicacion": "Pastel se dice cake (se pronuncia «kéik»).",
+      "opciones": [
+        {
+          "texto": "Rice",
+          "es_correcta": false
+        },
+        {
+          "texto": "Soup",
+          "es_correcta": false
+        },
+        {
+          "texto": "Cake",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P007",
+      "enunciado": "¿Qué significa «rice»? 🍚",
+      "tipo": "multiple",
+      "respuesta_esperada": "Arroz",
+      "pista": "Son granitos blancos que se cocinan.",
+      "explicacion": "Rice quiere decir arroz (se pronuncia «ráis»).",
+      "opciones": [
+        {
+          "texto": "Arroz",
+          "es_correcta": true
+        },
+        {
+          "texto": "Sopa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pollo",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P008",
+      "enunciado": "¿Qué significa «soup»? 🍲",
+      "tipo": "multiple",
+      "respuesta_esperada": "Sopa",
+      "pista": "Se come caliente con cuchara.",
+      "explicacion": "Soup quiere decir sopa (se pronuncia «sup»).",
+      "opciones": [
+        {
+          "texto": "Pan",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sopa",
+          "es_correcta": true
+        },
+        {
+          "texto": "Jugo",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P009",
+      "enunciado": "¿Cómo se dice «pollo» en inglés? 🍗",
+      "tipo": "multiple",
+      "respuesta_esperada": "Chicken",
+      "pista": "Es también el nombre del ave que pone huevos.",
+      "explicacion": "Pollo se dice chicken (se pronuncia «chíken»).",
+      "opciones": [
+        {
+          "texto": "Fish",
+          "es_correcta": false
+        },
+        {
+          "texto": "Cheese",
+          "es_correcta": false
+        },
+        {
+          "texto": "Chicken",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P010",
+      "enunciado": "¿Qué significa «juice»? 🧃",
+      "tipo": "multiple",
+      "respuesta_esperada": "Jugo",
+      "pista": "Se hace exprimiendo frutas.",
+      "explicacion": "Juice quiere decir jugo (se pronuncia «yus»).",
+      "opciones": [
+        {
+          "texto": "Jugo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Leche",
+          "es_correcta": false
+        },
+        {
+          "texto": "Agua",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P011",
+      "enunciado": "¿Qué significa «ice cream»? 🍦",
+      "tipo": "multiple",
+      "respuesta_esperada": "Helado",
+      "pista": "Es frío, dulce y se derrite con el sol.",
+      "explicacion": "Ice cream quiere decir helado (se pronuncia «áis crim»).",
+      "opciones": [
+        {
+          "texto": "Pastel",
+          "es_correcta": false
+        },
+        {
+          "texto": "Helado",
+          "es_correcta": true
+        },
+        {
+          "texto": "Dulce",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P012",
+      "enunciado": "¿Qué significa «cookie»? 🍪",
+      "tipo": "multiple",
+      "respuesta_esperada": "Galleta",
+      "pista": "Es redonda, crujiente y a veces tiene chispas de chocolate.",
+      "explicacion": "Cookie quiere decir galleta (se pronuncia «cúki»).",
+      "opciones": [
+        {
+          "texto": "Pan",
+          "es_correcta": false
+        },
+        {
+          "texto": "Queso",
+          "es_correcta": false
+        },
+        {
+          "texto": "Galleta",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P013",
+      "enunciado": "Tienes sed. ¿Qué pides en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Water",
+      "pista": "Piensa en algo para tomar, no para comer.",
+      "explicacion": "Cuando tenemos sed tomamos agua: water.",
+      "opciones": [
+        {
+          "texto": "Water",
+          "es_correcta": true
+        },
+        {
+          "texto": "Bread",
+          "es_correcta": false
+        },
+        {
+          "texto": "Cake",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P014",
+      "enunciado": "¿Cómo se dice «comida» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Food",
+      "pista": "Es todo lo que comemos para crecer fuertes.",
+      "explicacion": "Comida se dice food (se pronuncia «fud»).",
+      "opciones": [
+        {
+          "texto": "Foot",
+          "es_correcta": false
+        },
+        {
+          "texto": "Food",
+          "es_correcta": true
+        },
+        {
+          "texto": "Good",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N08-P015",
+      "enunciado": "¿Qué significa «I'm hungry»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tengo hambre",
+      "pista": "Lo dices cuando tu pancita quiere comer.",
+      "explicacion": "I'm hungry quiere decir tengo hambre (se pronuncia «áim jángri»).",
+      "opciones": [
+        {
+          "texto": "Tengo frío",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tengo sueño",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tengo hambre",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

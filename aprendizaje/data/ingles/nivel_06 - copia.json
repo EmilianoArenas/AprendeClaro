@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ING-N06-P001",
+      "enunciado": "¿Cómo se dice «lápiz» en inglés? ✏️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pencil",
+      "pista": "Lo usas para escribir y tiene punta.",
+      "explicacion": "Lápiz se dice pencil (se pronuncia «pénsil»).",
+      "opciones": [
+        {
+          "texto": "Pencil",
+          "es_correcta": true
+        },
+        {
+          "texto": "Book",
+          "es_correcta": false
+        },
+        {
+          "texto": "Chair",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P002",
+      "enunciado": "¿Cómo se dice «libro» en inglés? 📖",
+      "tipo": "multiple",
+      "respuesta_esperada": "Book",
+      "pista": "Tiene muchas hojas y cuentos.",
+      "explicacion": "Libro se dice book (se pronuncia «buk»).",
+      "opciones": [
+        {
+          "texto": "Bag",
+          "es_correcta": false
+        },
+        {
+          "texto": "Book",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pen",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P003",
+      "enunciado": "¿Qué significa «backpack»? 🎒",
+      "tipo": "multiple",
+      "respuesta_esperada": "Mochila",
+      "pista": "Ahí guardas tus cosas para ir a la escuela.",
+      "explicacion": "Backpack quiere decir mochila (se pronuncia «bákpak»).",
+      "opciones": [
+        {
+          "texto": "Lápiz",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mesa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Mochila",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P004",
+      "enunciado": "¿Qué significa «scissors»? ✂️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tijeras",
+      "pista": "Sirven para cortar papel.",
+      "explicacion": "Scissors quiere decir tijeras (se pronuncia «sísors»).",
+      "opciones": [
+        {
+          "texto": "Tijeras",
+          "es_correcta": true
+        },
+        {
+          "texto": "Regla",
+          "es_correcta": false
+        },
+        {
+          "texto": "Goma",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P005",
+      "enunciado": "¿Cómo se dice «goma de borrar» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Eraser",
+      "pista": "Sirve para quitar lo que escribiste con lápiz.",
+      "explicacion": "Goma de borrar se dice eraser (se pronuncia «iréiser»).",
+      "opciones": [
+        {
+          "texto": "Ruler",
+          "es_correcta": false
+        },
+        {
+          "texto": "Eraser",
+          "es_correcta": true
+        },
+        {
+          "texto": "Glue",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P006",
+      "enunciado": "¿Qué significa «ruler»? 📏",
+      "tipo": "multiple",
+      "respuesta_esperada": "Regla",
+      "pista": "Sirve para medir y hacer líneas derechas.",
+      "explicacion": "Ruler quiere decir regla (se pronuncia «rúler»).",
+      "opciones": [
+        {
+          "texto": "Pegamento",
+          "es_correcta": false
+        },
+        {
+          "texto": "Crayón",
+          "es_correcta": false
+        },
+        {
+          "texto": "Regla",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P007",
+      "enunciado": "¿Qué significa «chair»? 🪑",
+      "tipo": "multiple",
+      "respuesta_esperada": "Silla",
+      "pista": "Te sientas en ella.",
+      "explicacion": "Chair quiere decir silla (se pronuncia «cher»).",
+      "opciones": [
+        {
+          "texto": "Silla",
+          "es_correcta": true
+        },
+        {
+          "texto": "Mesa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Puerta",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P008",
+      "enunciado": "¿Cómo se dice «mesa» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Table",
+      "pista": "Ahí pones tu cuaderno para escribir.",
+      "explicacion": "Mesa se dice table (se pronuncia «téibol»).",
+      "opciones": [
+        {
+          "texto": "Chair",
+          "es_correcta": false
+        },
+        {
+          "texto": "Table",
+          "es_correcta": true
+        },
+        {
+          "texto": "Door",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P009",
+      "enunciado": "¿Qué significa «crayons»? 🖍️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Crayones",
+      "pista": "Se parece mucho a una palabra en español.",
+      "explicacion": "Crayons quiere decir crayones (se pronuncia «créions»).",
+      "opciones": [
+        {
+          "texto": "Libros",
+          "es_correcta": false
+        },
+        {
+          "texto": "Sillas",
+          "es_correcta": false
+        },
+        {
+          "texto": "Crayones",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P010",
+      "enunciado": "¿Qué significa «glue»?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pegamento",
+      "pista": "Sirve para pegar papeles.",
+      "explicacion": "Glue quiere decir pegamento (se pronuncia «glu»).",
+      "opciones": [
+        {
+          "texto": "Pegamento",
+          "es_correcta": true
+        },
+        {
+          "texto": "Tijeras",
+          "es_correcta": false
+        },
+        {
+          "texto": "Regla",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P011",
+      "enunciado": "¿Qué significa «notebook»? 📓",
+      "tipo": "multiple",
+      "respuesta_esperada": "Cuaderno",
+      "pista": "Tiene hojas con líneas donde escribes tus tareas.",
+      "explicacion": "Notebook quiere decir cuaderno (se pronuncia «nóutbuk»).",
+      "opciones": [
+        {
+          "texto": "Mochila",
+          "es_correcta": false
+        },
+        {
+          "texto": "Cuaderno",
+          "es_correcta": true
+        },
+        {
+          "texto": "Silla",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P012",
+      "enunciado": "¿Qué significa «school»? 🏫",
+      "tipo": "multiple",
+      "respuesta_esperada": "Escuela",
+      "pista": "Es el lugar donde aprendes con tu maestra.",
+      "explicacion": "School quiere decir escuela (se pronuncia «skul»).",
+      "opciones": [
+        {
+          "texto": "Casa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Parque",
+          "es_correcta": false
+        },
+        {
+          "texto": "Escuela",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P013",
+      "enunciado": "¿Cómo se dice «mochila» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Backpack",
+      "pista": "Back quiere decir espalda, porque la cargas atrás.",
+      "explicacion": "Mochila se dice backpack.",
+      "opciones": [
+        {
+          "texto": "Backpack",
+          "es_correcta": true
+        },
+        {
+          "texto": "Book",
+          "es_correcta": false
+        },
+        {
+          "texto": "Eraser",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P014",
+      "enunciado": "¿Cómo se dice «tijeras» en inglés?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Scissors",
+      "pista": "Piensa en lo que usas para cortar.",
+      "explicacion": "Tijeras se dice scissors.",
+      "opciones": [
+        {
+          "texto": "Glue",
+          "es_correcta": false
+        },
+        {
+          "texto": "Scissors",
+          "es_correcta": true
+        },
+        {
+          "texto": "Pencil",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ING-N06-P015",
+      "enunciado": "¿Qué significa «pen»? 🖊️",
+      "tipo": "multiple",
+      "respuesta_esperada": "Pluma",
+      "pista": "Escribe con tinta y no se borra.",
+      "explicacion": "Pen quiere decir pluma (se pronuncia «pen»).",
+      "opciones": [
+        {
+          "texto": "Lápiz",
+          "es_correcta": false
+        },
+        {
+          "texto": "Libro",
+          "es_correcta": false
+        },
+        {
+          "texto": "Pluma",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}
