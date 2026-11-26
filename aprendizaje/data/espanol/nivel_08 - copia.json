@@ -1,0 +1,334 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N08-P001",
+      "enunciado": "Tu amigo se cayó y está llorando. ¿Qué puedes hacer?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ayudarlo y avisar a un adulto",
+      "pista": "Piensa cómo te gustaría que te trataran a ti.",
+      "explicacion": "Cuando alguien se lastima, lo ayudamos y avisamos a un adulto.",
+      "opciones": [
+        {
+          "texto": "Ayudarlo y avisar a un adulto",
+          "es_correcta": true
+        },
+        {
+          "texto": "Reírme de él",
+          "es_correcta": false
+        },
+        {
+          "texto": "Irme a jugar",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P002",
+      "enunciado": "Está lloviendo y quieres salir. ¿Qué te pones?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Un impermeable",
+      "pista": "Necesitas algo que no deje pasar el agua.",
+      "explicacion": "Con el impermeable no nos mojamos con la lluvia.",
+      "opciones": [
+        {
+          "texto": "Un traje de baño",
+          "es_correcta": false
+        },
+        {
+          "texto": "Un impermeable",
+          "es_correcta": true
+        },
+        {
+          "texto": "Unas sandalias",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P003",
+      "enunciado": "Terminaste de comer. ¿Qué haces después?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Me lavo los dientes",
+      "pista": "Piensa qué cuida tu sonrisa.",
+      "explicacion": "Después de comer, nos lavamos los dientes.",
+      "opciones": [
+        {
+          "texto": "Juego con la comida",
+          "es_correcta": false
+        },
+        {
+          "texto": "Me subo a la mesa",
+          "es_correcta": false
+        },
+        {
+          "texto": "Me lavo los dientes",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P004",
+      "enunciado": "Alguien te regala un dulce. ¿Qué dices?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Gracias",
+      "pista": "Es la palabra mágica para agradecer.",
+      "explicacion": "Cuando nos regalan algo, decimos gracias.",
+      "opciones": [
+        {
+          "texto": "Gracias",
+          "es_correcta": true
+        },
+        {
+          "texto": "Adiós",
+          "es_correcta": false
+        },
+        {
+          "texto": "No sé",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P005",
+      "enunciado": "Quieres un juguete que tiene tu amigo. ¿Qué haces?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Se lo pido prestado por favor",
+      "pista": "Usa palabras amables para pedir las cosas.",
+      "explicacion": "Pedimos las cosas por favor y esperamos nuestro turno.",
+      "opciones": [
+        {
+          "texto": "Se lo quito",
+          "es_correcta": false
+        },
+        {
+          "texto": "Se lo pido prestado por favor",
+          "es_correcta": true
+        },
+        {
+          "texto": "Lloro muy fuerte",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P006",
+      "enunciado": "Hace mucho calor en el parque. ¿Qué necesitas?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tomar agua",
+      "pista": "Tu cuerpo necesita algo fresco para no tener sed.",
+      "explicacion": "Cuando hace calor, tomamos agua para refrescarnos.",
+      "opciones": [
+        {
+          "texto": "Ponerme una chamarra",
+          "es_correcta": false
+        },
+        {
+          "texto": "Comer sopa caliente",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tomar agua",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P007",
+      "enunciado": "El semáforo para peatones está en rojo. ¿Qué haces?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Espero en la banqueta",
+      "pista": "El rojo es para detenerse y esperar.",
+      "explicacion": "Con la luz roja esperamos en la banqueta hasta que sea nuestro turno.",
+      "opciones": [
+        {
+          "texto": "Espero en la banqueta",
+          "es_correcta": true
+        },
+        {
+          "texto": "Cruzo corriendo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Me siento en la calle",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P008",
+      "enunciado": "Tu hermanito está dormido. ¿Cómo debes hablar?",
+      "tipo": "multiple",
+      "respuesta_esperada": "En voz bajita",
+      "pista": "Piensa cómo no despertarlo.",
+      "explicacion": "Hablamos bajito para no despertar a quien duerme.",
+      "opciones": [
+        {
+          "texto": "Gritando",
+          "es_correcta": false
+        },
+        {
+          "texto": "En voz bajita",
+          "es_correcta": true
+        },
+        {
+          "texto": "Cantando muy fuerte",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P009",
+      "enunciado": "Se te cayó un papel en el salón. ¿Qué haces?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Lo levanto y lo tiro a la basura",
+      "pista": "Piensa cómo mantener limpio el salón.",
+      "explicacion": "Recogemos la basura para mantener limpio nuestro salón.",
+      "opciones": [
+        {
+          "texto": "Lo dejo en el piso",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lo pateo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Lo levanto y lo tiro a la basura",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P010",
+      "enunciado": "Llegas a la escuela en la mañana. ¿Qué le dices a tu maestra?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Buenos días",
+      "pista": "Es el saludo que usamos cuando sale el sol.",
+      "explicacion": "En la mañana saludamos diciendo buenos días.",
+      "opciones": [
+        {
+          "texto": "Buenos días",
+          "es_correcta": true
+        },
+        {
+          "texto": "Buenas noches",
+          "es_correcta": false
+        },
+        {
+          "texto": "Hasta mañana",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P011",
+      "enunciado": "Tienes frío en la noche. ¿Qué puedes hacer?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Taparme con una cobija",
+      "pista": "Busca algo que te dé calorcito en la cama.",
+      "explicacion": "Una cobija nos ayuda a sentir calor.",
+      "opciones": [
+        {
+          "texto": "Abrir la ventana",
+          "es_correcta": false
+        },
+        {
+          "texto": "Taparme con una cobija",
+          "es_correcta": true
+        },
+        {
+          "texto": "Quitarme los calcetines",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P012",
+      "enunciado": "Tu amiga hizo un dibujo muy bonito. ¿Qué le dices?",
+      "tipo": "multiple",
+      "respuesta_esperada": "¡Qué bonito dibujo!",
+      "pista": "Piensa en palabras que la hagan sentir bien.",
+      "explicacion": "Decir cosas bonitas hace sentir bien a nuestros amigos.",
+      "opciones": [
+        {
+          "texto": "Dame tu dibujo",
+          "es_correcta": false
+        },
+        {
+          "texto": "No me importa",
+          "es_correcta": false
+        },
+        {
+          "texto": "¡Qué bonito dibujo!",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P013",
+      "enunciado": "Ves a un niño nuevo solo en el recreo. ¿Qué puedes hacer?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Invitarlo a jugar",
+      "pista": "Piensa cómo se sentiría si alguien le hablara.",
+      "explicacion": "Invitar a jugar a alguien nuevo lo hace sentir bienvenido.",
+      "opciones": [
+        {
+          "texto": "Invitarlo a jugar",
+          "es_correcta": true
+        },
+        {
+          "texto": "No hablarle",
+          "es_correcta": false
+        },
+        {
+          "texto": "Esconderme",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P014",
+      "enunciado": "Tu mamá está cargando muchas bolsas. ¿Qué puedes hacer?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Ayudarle con una bolsa",
+      "pista": "Piensa cómo puedes echarle una mano.",
+      "explicacion": "Ayudar en casa es una forma de cuidar a nuestra familia.",
+      "opciones": [
+        {
+          "texto": "Pedirle un dulce",
+          "es_correcta": false
+        },
+        {
+          "texto": "Ayudarle con una bolsa",
+          "es_correcta": true
+        },
+        {
+          "texto": "Correr lejos",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N08-P015",
+      "enunciado": "Es hora de dormir. ¿Qué te pones primero?",
+      "tipo": "multiple",
+      "respuesta_esperada": "La pijama",
+      "pista": "Piensa en la ropa cómoda que usas para dormir.",
+      "explicacion": "Antes de dormir nos ponemos la pijama.",
+      "opciones": [
+        {
+          "texto": "El uniforme",
+          "es_correcta": false
+        },
+        {
+          "texto": "Los tenis",
+          "es_correcta": false
+        },
+        {
+          "texto": "La pijama",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}

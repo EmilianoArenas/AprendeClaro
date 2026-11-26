@@ -14,6 +14,7 @@ import threading
 from datetime import timedelta
 
 from django.db import close_old_connections, transaction
+from datetime import date, timedelta
 from django.utils import timezone
 
 from aprendizaje.models import Actividad, Nivel, OpcionRespuesta, Pregunta
@@ -101,7 +102,7 @@ def _mensaje_de_generacion(error):
 # Crear y generar
 # ---------------------------------------------------------------------------
 
-def crear_actividad(materia, nivel, tema, descripcion, dificultad, cantidad):
+def crear_actividad(materia, nivel, tema, descripcion, dificultad, cantidad,fecha_publicacion):
     tema = (tema or '').strip()
     descripcion = (descripcion or '').strip()
 
@@ -122,6 +123,21 @@ def crear_actividad(materia, nivel, tema, descripcion, dificultad, cantidad):
         raise ErrorActividad(
             f'La descripción debe tener como máximo {MAX_DESCRIPCION} caracteres.'
         )
+        
+    try:
+        if isinstance(fecha_publicacion, str):
+            fecha_publicacion = date.fromisoformat(fecha_publicacion)
+    except (TypeError, ValueError):
+        raise ErrorActividad('Selecciona una fecha de publicación válida.')
+
+    if not isinstance(fecha_publicacion, date):
+        raise ErrorActividad('Selecciona una fecha de publicación.')
+
+    if fecha_publicacion < timezone.localdate():
+        raise ErrorActividad(
+            'La fecha de publicación no puede ser anterior a hoy.'
+        )
+    
     if dificultad not in Nivel.Dificultad.values:
         raise ErrorActividad('Selecciona una dificultad válida.')
     try:
@@ -140,6 +156,7 @@ def crear_actividad(materia, nivel, tema, descripcion, dificultad, cantidad):
         descripcion=descripcion,
         dificultad=dificultad,
         cantidad=cantidad,
+        fecha_publicacion=fecha_publicacion,
     )
     lanzar_generacion(actividad)
     return actividad
@@ -257,9 +274,26 @@ def cambiar_pregunta(actividad, indice):
 # ---------------------------------------------------------------------------
 # Publicar
 # ---------------------------------------------------------------------------
+def activar_programadas():
+    """
+    Publica automáticamente las tareas cuya fecha ya llegó.
+    """
+    ahora = timezone.now()
+
+    Actividad.objects.filter(
+        estado=Actividad.Estado.PROGRAMADA,
+        fecha_publicacion__lte=timezone.localdate()
+    ).update(
+        estado=Actividad.Estado.APROBADA,
+        publicada=ahora,
+        actualizada=ahora
+    )
+
+
 
 def aprobar(actividad):
     _exigir_estado(actividad, Actividad.Estado.REVISION)
+
     if not actividad.borrador:
         raise ErrorActividad('La tarea no tiene preguntas.')
 
@@ -277,6 +311,7 @@ def aprobar(actividad):
                 pista=datos.get('pista', ''),
                 explicacion=datos.get('explicacion', ''),
             )
+
             for opcion in datos.get('opciones', []):
                 OpcionRespuesta.objects.create(
                     pregunta=pregunta,
@@ -284,15 +319,20 @@ def aprobar(actividad):
                     es_correcta=opcion['es_correcta'],
                 )
 
-        actividad.estado = Actividad.Estado.APROBADA
-        actividad.publicada = timezone.now()
+        if actividad.fecha_publicacion <= timezone.localdate():
+            actividad.estado = Actividad.Estado.APROBADA
+            actividad.publicada = timezone.now()
+        else:
+            actividad.estado = Actividad.Estado.PROGRAMADA
+            actividad.publicada = None
+
         actividad.completada = False
         actividad.mejor_puntos = 0
+
         actividad.save()
 
-    if PREGENERAR_VOZ:
+    if PREGENERAR_VOZ and actividad.estado == Actividad.Estado.APROBADA:
         _en_segundo_plano(_pregenerar_voz, actividad.id)
-
 
 def _pregenerar_voz(actividad_id):
     try:
@@ -313,8 +353,11 @@ def archivar(actividad):
 
 def volver_a_publicar(actividad):
     _exigir_estado(actividad, Actividad.Estado.ARCHIVADA)
+    
     actividad.estado = Actividad.Estado.APROBADA
-    actividad.save(update_fields=['estado', 'actualizada'])
+    actividad.fecha_publicacion = timezone.localdate()
+    actividad.publicada = timezone.now()
+    actividad.save(update_fields=['estado', 'fecha_publicacion','publicada','actualizada'])
 
 
 def eliminar(actividad):
@@ -323,6 +366,7 @@ def eliminar(actividad):
         Actividad.Estado.REVISION,
         Actividad.Estado.ERROR,
         Actividad.Estado.ARCHIVADA,
+        Actividad.Estado.PROGRAMADA
     )
     actividad.delete()
 
@@ -332,6 +376,8 @@ def eliminar(actividad):
 # ---------------------------------------------------------------------------
 
 def publicadas():
+    activar_programadas()
+    
     return (
         Actividad.objects
         .filter(estado=Actividad.Estado.APROBADA)

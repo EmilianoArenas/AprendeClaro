@@ -1,0 +1,156 @@
+
+{
+  "preguntas": [
+    {
+      "codigo": "MAT-N03-P001",
+      "enunciado": "¿Qué número viene después del 3?",
+      "tipo": "multiple",
+      "respuesta_esperada": "4",
+      "explicacion": "¡Muy bien! Después del tres viene el cuatro.",
+      "opciones": [
+        {"texto": "2", "es_correcta": false},
+        {"texto": "4", "es_correcta": true},
+        {"texto": "5", "es_correcta": false}
+      ]
+    },
+    {
+      "codigo": "MAT-N03-P002",
+      "enunciado": "¿Qué número va antes del 8?",
+      "tipo": "multiple",
+      "respuesta_esperada": "7",
+      "explicacion": "¡Excelente! Antes del ocho está el siete.",
+      "opciones": [
+        {"texto": "6", "es_correcta": false},
+        {"texto": "9", "es_correcta": false},
+        {"texto": "7", "es_correcta": true}
+      ]
+    },
+    {
+        "codigo": "MAT-N03-P003",
+        "enunciado": "Completa la secuencia: 2, 3, 4, __. ¿Qué número sigue?",
+        "tipo": "multiple",
+        "respuesta_esperada": "5",
+        "explicacion": "¡Correcto! Después del cuatro viene el cinco.",
+        "opciones": [
+            {
+            "texto": "5",
+            "imagen": "preguntas/matematicas/26.png",
+            "es_correcta": true
+            },
+            {
+            "texto": "6",
+            "imagen": "preguntas/matematicas/27.png",
+            "es_correcta": false
+            },
+            {
+            "texto": "3",
+            "imagen": "preguntas/matematicas/25.png",
+            "es_correcta": false
+            }
+        ]
+    },
+    {
+        "codigo": "MAT-N03-P004",
+        "enunciado": "¿Cuál es el número más pequeño?",
+        "tipo": "multiple",
+        "respuesta_esperada": "4",
+        "explicacion": "¡Muy bien! Cuatro es menor que siete y nueve.",
+        "opciones": [
+            {
+            "texto": "9",
+            "imagen": "preguntas/matematicas/28.png",
+            "es_correcta": false
+            },
+            {
+            "texto": "7",
+            "imagen": "preguntas/matematicas29.png",
+            "es_correcta": false
+            },
+            {
+            "texto": "4",
+            "imagen": "preguntas/matematicas/30.png",
+            "es_correcta": true
+            }
+        ]
+    },
+    {
+      "codigo": "MAT-N03-P005",
+      "enunciado": "Escribe el número que viene después del 10.",
+      "tipo": "texto",
+      "respuesta_esperada": "11",
+      "explicacion": "¡Excelente! Después del diez viene el once."
+    },
+    {
+      "codigo": "MAT-N03-P006",
+      "enunciado": "Escribe el número que va antes del 15.",
+      "tipo": "texto",
+      "respuesta_esperada": "14",
+      "explicacion": "¡Muy bien! Antes del quince está el catorce."
+    },
+    {
+      "codigo": "MAT-N03-P007",
+      "enunciado": "Completa la secuencia: 5, 6, 7, __.",
+      "tipo": "texto",
+      "respuesta_esperada": "8",
+      "explicacion": "¡Fantástico! Después del siete viene el ocho."
+    },
+    {
+      "codigo": "MAT-N03-P008",
+      "enunciado": "Completa la secuencia: 12, 13, __, 15.",
+      "tipo": "texto",
+      "respuesta_esperada": "14",
+      "explicacion": "¡Correcto! El catorce va entre el trece y el quince."
+    },
+    {
+      "codigo": "MAT-N03-P009",
+      "enunciado": "¿Qué número es mayor: 6 o 9? Escribe el número.",
+      "tipo": "texto",
+      "respuesta_esperada": "9",
+      "explicacion": "¡Muy bien! Nueve es mayor que seis."
+    },
+    {
+      "codigo": "MAT-N03-P010",
+      "enunciado": "Escribe el número que viene después del 3.",
+      "tipo": "texto",
+      "respuesta_esperada": "4",
+      "explicacion": "¡Excelente! Después del dieciocho viene el diecinueve."
+    },
+    {
+      "codigo": "MAT-N03-P011",
+      "enunciado": "Escribe los números del 5 al 1 en orden descendente, separados por comas.",
+      "tipo": "texto",
+      "respuesta_esperada": "5,4,3,2,1",
+      "explicacion": "¡Lo lograste! Ordenaste los números de mayor a menor."
+    },
+    {
+      "codigo": "MAT-N03-P012",
+      "enunciado": "¿Qué número falta? 8, 9, __, 11.",
+      "tipo": "texto",
+      "respuesta_esperada": "10",
+      "explicacion": "¡Muy bien! El diez va entre el nueve y el once."
+    },
+    {
+      "codigo": "MAT-N03-P013",
+      "enunciado": "Escribe el número que viene después del 18.",
+      "tipo": "texto",
+      "respuesta_esperada": "19",
+      "explicacion": "¡Excelente! Después del dieciocho viene el diecinueve."
+    },
+    {
+      "codigo": "MAT-N03-P014",
+      "enunciado": "Ordena de menor a mayor: 3, 1, 2. Escribe los números separados por comas.",
+      "tipo": "texto",
+      "respuesta_esperada": "1,2,3",
+      "explicacion": "¡Muy bien! Primero va el uno, después el dos y finalmente el tres."
+    },
+    {
+      "codigo": "MAT-N03-P015",
+      "enunciado": "Escribe el número que viene después del 3.",
+      "tipo": "texto",
+      "respuesta_esperada": "4",
+      "explicacion": "¡Excelente! Después del dieciocho viene el diecinueve."
+    }
+
+    
+  ]
+}

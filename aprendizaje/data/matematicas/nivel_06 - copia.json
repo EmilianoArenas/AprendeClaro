@@ -1,0 +1,276 @@
+{
+  "preguntas": [
+    {
+      "codigo": "MAT-N07-P001",
+      "enunciado": "¿Cuánto es 2 menos 1?",
+      "tipo": "multiple",
+      "respuesta_esperada": "1",
+      "pista": "Levanta dos dedos y baja uno. ¿Cuántos quedan arriba?",
+      "explicacion": "Dos y quitamos uno: queda uno. 2 menos 1 es 1.",
+      "opciones": [
+        {
+          "texto": "1",
+          "es_correcta": true
+        },
+        {
+          "texto": "2",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P002",
+      "enunciado": "¿Cuánto es 3 menos 1?",
+      "tipo": "multiple",
+      "respuesta_esperada": "2",
+      "pista": "Levanta tres dedos y baja uno.",
+      "explicacion": "Tres y quitamos uno: quedan dos. 3 menos 1 es 2.",
+      "opciones": [
+        {
+          "texto": "1",
+          "es_correcta": false
+        },
+        {
+          "texto": "2",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P003",
+      "enunciado": "¿Cuánto es 4 menos 2?",
+      "tipo": "multiple",
+      "respuesta_esperada": "2",
+      "pista": "Levanta cuatro dedos y baja dos. Cuenta los que quedan.",
+      "explicacion": "Cuatro y quitamos dos: quedan dos. 4 menos 2 es 2.",
+      "opciones": [
+        {
+          "texto": "3",
+          "es_correcta": false
+        },
+        {
+          "texto": "1",
+          "es_correcta": false
+        },
+        {
+          "texto": "2",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P004",
+      "enunciado": "¿Cuánto es 5 menos 1?",
+      "tipo": "multiple",
+      "respuesta_esperada": "4",
+      "pista": "Una mano completa y baja un dedo.",
+      "explicacion": "Cinco y quitamos uno: quedan cuatro. 5 menos 1 es 4.",
+      "opciones": [
+        {
+          "texto": "4",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        },
+        {
+          "texto": "5",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P005",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/87.png",
+      "respuesta_esperada": "3",
+      "pista": "Levanta seis dedos y baja tres.",
+      "explicacion": "Seis y quitamos tres: quedan tres. 6 menos 3 es 3.",
+      "opciones": [
+        {
+          "texto": "2",
+          "es_correcta": false
+        },
+        {
+          "texto": "3",
+          "es_correcta": true
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P006",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/88.png",
+      "respuesta_esperada": "6",
+      "pista": "Si no quitas nada, ¿cuántos te quedan?",
+      "explicacion": "Si no quitamos nada, se queda igual. 6 menos 0 es 6.",
+      "opciones": [
+        {
+          "texto": "0",
+          "es_correcta": false
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "5",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P007",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/89.png",
+      "respuesta_esperada": "5",
+      "pista": "Empieza en siete y cuenta dos hacia atrás.",
+      "explicacion": "Siete, y contamos hacia atrás: seis, cinco. 7 menos 2 es 5.",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": true
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "6",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P008",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "multiple",
+      "imagen":"preguntas/matematicas/90.png",
+      "respuesta_esperada": "4",
+      "pista": "Levanta ocho dedos y baja cuatro.",
+      "explicacion": "Ocho y quitamos cuatro: quedan cuatro. 8 menos 4 es 4.",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": false
+        },
+        {
+          "texto": "7",
+          "es_correcta": true
+        },
+        {
+          "texto": "3",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P009",
+      "enunciado": "¿Cuánto es 9 menos 1?",
+      "tipo": "multiple",
+      "respuesta_esperada": "8",
+      "pista": "Quitar uno es ir al número de antes.",
+      "explicacion": "Antes del nueve está el ocho. 9 menos 1 es 8.",
+      "opciones": [
+        {
+          "texto": "7",
+          "es_correcta": false
+        },
+        {
+          "texto": "9",
+          "es_correcta": false
+        },
+        {
+          "texto": "8",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P010",
+      "enunciado": "¿Cuánto es 10 menos 5?",
+      "tipo": "multiple",
+      "respuesta_esperada": "5",
+      "pista": "Abre tus dos manos y esconde una.",
+      "explicacion": "Diez dedos y escondemos cinco: quedan cinco. 10 menos 5 es 5.",
+      "opciones": [
+        {
+          "texto": "5",
+          "es_correcta": true
+        },
+        {
+          "texto": "4",
+          "es_correcta": false
+        },
+        {
+          "texto": "6",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "MAT-N07-P011",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "texto",
+      "imagen":"preguntas/matematicas/91.png",
+      "respuesta_esperada": "3",
+      "pista": "Levanta cuatro dedos y baja uno.",
+      "explicacion": "Cuatro y quitamos uno: quedan tres. 4 menos 1 es 3.",
+      "opciones": []
+    },
+    {
+      "codigo": "MAT-N07-P012",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "texto",
+      "imagen":"preguntas/matematicas/92.png",
+      "respuesta_esperada": "6",
+      "pista": "Empieza en ocho y cuenta dos hacia atrás.",
+      "explicacion": "Ocho, y contamos hacia atrás: siete, seis. 8 menos 2 es 6.",
+      "opciones": []
+    },
+    {
+      "codigo": "MAT-N07-P013",
+      "enunciado": "Resuelve la resta de la imagen",
+      "tipo": "texto",
+      "imagen":"preguntas/matematicas/93.png",
+      "respuesta_esperada": "5",
+      "pista": "Levanta nueve dedos y baja cuatro.",
+      "explicacion": "Nueve y quitamos cuatro: quedan cinco. 9 menos 4 es 5.",
+      "opciones": []
+    },
+    {
+      "codigo": "MAT-N07-P014",
+      "enunciado": "Escribe el resultado de 10 menos 3.",
+      "tipo": "texto",
+      "respuesta_esperada": "7",
+      "pista": "Empieza en diez y cuenta tres hacia atrás.",
+      "explicacion": "Diez, y contamos hacia atrás: nueve, ocho, siete. 10 menos 3 es 7.",
+      "opciones": []
+    },
+    {
+      "codigo": "MAT-N07-P015",
+      "enunciado": "Escribe el resultado de 12 menos 2.",
+      "tipo": "texto",
+      "respuesta_esperada": "10",
+      "pista": "Empieza en doce y cuenta dos hacia atrás.",
+      "explicacion": "Doce, y contamos hacia atrás: once, diez. 12 menos 2 es 10.",
+      "opciones": []
+    }
+  ]
+}

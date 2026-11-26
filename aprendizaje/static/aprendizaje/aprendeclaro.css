@@ -694,14 +694,7 @@ a.nodo:active .nodo__circulo {
     animation: latido 1.6s ease-in-out 3;
 }
 
-.visualmente-oculto {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-}
+
 
 @media (prefers-reduced-motion: reduce) {
     .tarea__estado--nueva {
@@ -710,16 +703,368 @@ a.nodo:active .nodo__circulo {
 }
 
 
-/* Acceso oculto a la zona del tutor: mantener presionado el logo 2 s.
-   Una línea dorada se llena mientras se mantiene presionado. */
-.marca[data-tutor] {
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-    background: linear-gradient(var(--dorado), var(--dorado)) no-repeat left bottom / 0 3px;
+
+
+
+/* Barra superior: elementos alineados horizontalmente */
+header.barra {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
 }
 
-.marca--presionando {
-    background-size: 100% 3px;
-    transition: background-size 2s linear;
+.barra > .marca {
+    flex: 0 1 auto;
+    margin-right: auto;
+}
+
+.barra__acciones {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 12px;
+    width: auto !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+}
+
+.barra__acciones > * {
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+
+/* Botón quitar tareas completadas */
+.tarea-contenedor {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.tarea-contenedor > a.tarea {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.tarea-contenedor > form {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.tarea-contenedor .boton-quitar {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 20px !important;
+    border: 2px solid #D97757 !important;
+    border-radius: 12px !important;
+    background: #FFF1EB !important;
+    color: #8F3E2B !important;
+    font-family: inherit !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.tarea-contenedor .boton-quitar:hover {
+    background: #FFE0D5 !important;
+}
+
+
+/* Estructura principal de AprendeClaro */
+.estructura-app {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: calc(100vh - 72px);
+}
+
+/* Menú lateral */
+.menu-lateral {
+    padding: 1.5rem 1rem;
+    background: var(--superficie);
+    border-right: 2px solid var(--borde);
+}
+
+.menu-lateral__titulo {
+    margin: 0 0 1.5rem;
+    font-size: 1.3rem;
+}
+
+.menu-lateral__nav {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.menu-lateral__enlace {
+    display: block;
+    padding: .85rem 1rem;
+    border-radius: 12px;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.menu-lateral__enlace:hover,
+.menu-lateral__enlace.activo {
+    background: #FFF1D1;
+    color: #805A13;
+}
+
+/* Panel principal */
+.estructura-app > .contenido {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+    .estructura-app {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-lateral {
+        border-right: none;
+        border-bottom: 2px solid var(--borde);
+        padding: .75rem 1rem;
+    }
+
+    .menu-lateral__titulo {
+        margin-bottom: .5rem;
+    }
+
+    .menu-lateral__nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-lateral__enlace {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .estructura-app > .contenido {
+        padding: 1rem;
+    }
+}
+
+/* ==================================
+   HISTORIAL DE TAREAS
+================================== */
+
+.historial {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.historial__portada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    margin-bottom: 28px;
+    border: 2px solid #E9D9B9;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #FFF1D1, #FFFFFF);
+}
+
+.historial__etiqueta {
+    color: #96702C;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.historial__portada h1 {
+    margin: 10px 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.historial__portada p {
+    margin: 0;
+    color: #665747;
+}
+
+.historial__decoracion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: #FFE3A0;
+    color: #C58B13;
+    font-size: 3rem;
+}
+
+.historial__filtro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 22px;
+    margin-bottom: 25px;
+    border: 1px solid #E9DFC9;
+    border-radius: 18px;
+    background: white;
+}
+
+.historial__filtro h2 {
+    margin: 0 0 6px;
+}
+
+.historial__filtro p {
+    margin: 0;
+    color: #786D60;
+}
+
+.historial__filtro form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 210px;
+}
+
+.historial__filtro label {
+    font-weight: 700;
+}
+
+.historial__filtro select {
+    padding: 12px 14px;
+    border: 2px solid #DCCBAE;
+    border-radius: 12px;
+    background: #FFFCF5;
+    color: var(--texto);
+    font: inherit;
+}
+
+.historial__materia {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.historial__materia-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: #E5F2E6;
+    color: #328C50;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.historial__materia h2 {
+    margin: 0 0 5px;
+}
+
+.historial__materia p {
+    margin: 0;
+    color: #786D60;
+}
+
+.historial__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.historial__tarjeta {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #E9DFC9;
+    border-radius: 19px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(90, 70, 35, .06);
+}
+
+.historial__tarjeta .tarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.historial__estado {
+    padding: 10px 12px 3px;
+}
+
+.historial__estado-completada,
+.historial__estado-pendiente {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.historial__estado-completada {
+    background: #E4F5E7;
+    color: #287943;
+}
+
+.historial__estado-pendiente {
+    background: #FFF1D1;
+    color: #916414;
+}
+
+.historial__vacio {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    border: 2px dashed #DDCBA8;
+    border-radius: 20px;
+    background: #FFFCF5;
+    text-align: center;
+}
+
+.historial__vacio h3 {
+    margin-top: 0;
+}
+
+.historial__vacio p {
+    color: #786D60;
+}
+
+@media (max-width: 850px) {
+    .historial__lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .historial__portada {
+        padding: 20px;
+    }
+
+    .historial__decoracion {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .historial__filtro {
+        align-items: stretch;
+    }
+
+    .historial__filtro form {
+        width: 100%;
+    }
 }

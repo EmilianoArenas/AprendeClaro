@@ -989,6 +989,7 @@ class TareasDelTutorTests(TestCase):
             'descripcion': 'Sumas sencillas usando frutas para contar.',
             'dificultad': 'basico',
             'cantidad_ejercicios': '3',
+            'fecha_publicacion': timezone.localdate().isoformat(),
         }
         formulario.update(datos)
         generar = generar or mock.Mock(return_value=[
@@ -1032,7 +1033,7 @@ class TareasDelTutorTests(TestCase):
         self.assertEqual((contexto.tema, contexto.cantidad), ('Sumas con frutas', 3))
 
         pagina = self.client.get(reverse('ver_actividad', args=[actividad.id]))
-        self.assertContains(pagina, 'Publicar para la niña')
+        self.assertContains(pagina, 'Publicar para Samari')
         self.assertContains(pagina, 'Otra versión')
 
     def test_formulario_pide_una_descripcion_util(self, _):
