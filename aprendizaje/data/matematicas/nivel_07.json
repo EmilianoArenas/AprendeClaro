@@ -4,7 +4,7 @@
       "codigo": "MAT-N09-P001",
       "enunciado": "¿Qué figura es esta?",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/94.png",
+      "imagen": "preguntas/matematicas/94.png",
       "respuesta_esperada": "Círculo",
       "pista": "Mira su borde: ¿tiene esquinas o es redondita?",
       "explicacion": "Es un círculo: es redondo y no tiene esquinas, como una pelota.",
@@ -27,7 +27,7 @@
       "codigo": "MAT-N09-P002",
       "enunciado": "¿Cómo se llama esta figura?",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/95.png",
+      "imagen": "preguntas/matematicas/95.png",
       "respuesta_esperada": "Cuadrado",
       "pista": "Cuenta sus lados y fíjate si todos son iguales.",
       "explicacion": "Es un cuadrado: tiene cuatro lados iguales y cuatro esquinas.",
@@ -50,7 +50,7 @@
       "codigo": "MAT-N09-P003",
       "enunciado": "¿Qué forma tiene esta señal?",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/96.png",
+      "imagen": "preguntas/matematicas/96.png",
       "respuesta_esperada": "Triángulo",
       "pista": "Cuenta sus esquinas, una por una.",
       "explicacion": "Es un triángulo: tiene tres lados y tres esquinas.",
@@ -95,7 +95,7 @@
       "codigo": "MAT-N09-P005",
       "enunciado": "¿Cuántos lados tiene un triángulo?",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/96.png",
+      "imagen": "preguntas/matematicas/96.png",
       "respuesta_esperada": "3",
       "pista": "Recorre el borde de la figura con tu dedo y cuenta cada lado.",
       "explicacion": "El triángulo tiene 3 lados. «Tri» quiere decir tres.",
@@ -118,7 +118,7 @@
       "codigo": "MAT-N09-P006",
       "enunciado": "¿Cuántas esquinas tiene un cuadrado? ",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/95.png",
+      "imagen": "preguntas/matematicas/95.png",
       "respuesta_esperada": "4",
       "pista": "Toca cada esquina con tu dedo mientras cuentas.",
       "explicacion": "El cuadrado tiene 4 esquinas, una en cada punta.",
@@ -147,17 +147,17 @@
       "opciones": [
         {
           "texto": "Una moneda",
-          "imagen":"preguntas/matematicas/114.png",
+          "imagen": "preguntas/matematicas/114.png",
           "es_correcta": true
         },
         {
           "texto": "Un libro",
-          "imagen":"preguntas/matematicas/113.png",
+          "imagen": "preguntas/matematicas/113.png",
           "es_correcta": false
         },
         {
           "texto": "Una puerta",
-          "imagen":"preguntas/matematicas/112.png",
+          "imagen": "preguntas/matematicas/112.png",
           "es_correcta": false
         }
       ]
@@ -213,7 +213,7 @@
       "codigo": "MAT-N09-P010",
       "enunciado": "Una puerta tiene forma de… ¿qué figura?",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/112.png",
+      "imagen": "preguntas/matematicas/112.png",
       "respuesta_esperada": "Rectángulo",
       "pista": "Tiene cuatro lados: dos largos y dos cortos.",
       "explicacion": "La puerta es un rectángulo: tiene dos lados largos y dos lados cortos.",
@@ -236,7 +236,7 @@
       "codigo": "MAT-N09-P011",
       "enunciado": "¿Cuántos lados tiene un rectángulo?",
       "tipo": "multiple",
-      "imagen":"preguntas/matematicas/101.png",
+      "imagen": "preguntas/matematicas/101.png",
       "respuesta_esperada": "4",
       "pista": "Imagina una puerta y cuenta sus orillas: arriba, abajo y a los lados.",
       "explicacion": "El rectángulo tiene 4 lados: dos largos y dos cortos.",
