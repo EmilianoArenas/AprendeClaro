@@ -3,7 +3,7 @@
     {
       "codigo": "MAT-N03-P001",
       "enunciado": "¿Qué número viene después del 3?",
-      "imagen":"preguntas/matematicas/25.png",
+      "imagen": "preguntas/matematicas/25.png",
       "tipo": "multiple",
       "respuesta_esperada": "4",
       "explicacion": "Contamos: uno, dos, tres, cuatro. Después del 3 viene el 4.",
@@ -84,7 +84,7 @@
         },
         {
           "texto": "7",
-          "imagen": "preguntas/matematicas29.png",
+          "imagen": "preguntas/matematicas/29.png",
           "es_correcta": false
         },
         {
@@ -98,7 +98,7 @@
     {
       "codigo": "MAT-N03-P005",
       "enunciado": "Escribe el número que viene después del 10.",
-      "imagen":"preguntas/matematicas/31.png",
+      "imagen": "preguntas/matematicas/31.png",
       "tipo": "texto",
       "respuesta_esperada": "11",
       "explicacion": "Después del 10 viene el 11: diez, once.",
@@ -107,7 +107,7 @@
     {
       "codigo": "MAT-N03-P006",
       "enunciado": "Escribe el número que va antes del 15.",
-      "imagen":"preguntas/matematicas/32.png",
+      "imagen": "preguntas/matematicas/32.png",
       "tipo": "texto",
       "respuesta_esperada": "14",
       "explicacion": "Contando hacia atrás: quince, catorce. Antes del 15 va el 14.",
@@ -115,8 +115,8 @@
     },
     {
       "codigo": "MAT-N03-P007",
-      "enunciado": "Completa la secuencia:",
-      "imagen":"preguntas/matematicas/50.png",
+      "enunciado": "Completa la secuencia: 5, 6, 7, __.",
+      "imagen": "preguntas/matematicas/50.png",
       "tipo": "texto",
       "respuesta_esperada": "8",
       "explicacion": "Los números suben de uno en uno: 5, 6, 7 y luego 8.",
@@ -124,8 +124,8 @@
     },
     {
       "codigo": "MAT-N03-P008",
-      "enunciado": "Completa la secuencia",
-      "imagen":"preguntas/matematicas/51.png",
+      "enunciado": "Completa la secuencia: 11, 12, 13, __.",
+      "imagen": "preguntas/matematicas/51.png",
       "tipo": "texto",
       "respuesta_esperada": "14",
       "explicacion": "Contamos: 12, 13, 14, 15. El número que falta es el 14.",
@@ -133,8 +133,8 @@
     },
     {
       "codigo": "MAT-N03-P009",
-      "enunciado": "¿Qué número es mayor? Escribe el número.",
-      "imagen":"preguntas/matematicas/52.png",
+      "enunciado": "¿Qué número es mayor: 4 o 9? Escribe el número.",
+      "imagen": "preguntas/matematicas/52.png",
       "tipo": "texto",
       "respuesta_esperada": "9",
       "explicacion": "Al contar, primero decimos seis y después nueve. El 9 es mayor que el 6.",
@@ -143,7 +143,7 @@
     {
       "codigo": "MAT-N03-P010",
       "enunciado": "Escribe el número que viene después del 3.",
-      "imagen":"preguntas/matematicas/53.png",
+      "imagen": "preguntas/matematicas/53.png",
       "tipo": "texto",
       "respuesta_esperada": "4",
       "explicacion": "Contamos: uno, dos, tres, cuatro. Después del 3 viene el 4.",
@@ -151,8 +151,8 @@
     },
     {
       "codigo": "MAT-N03-P011",
-      "enunciado": "Cuenta hacia atrás:¿Qué número sigue?",
-      "imagen":"preguntas/matematicas/54.png",
+      "enunciado": "Cuenta hacia atrás: 5, 4, 3, __. ¿Qué número sigue?",
+      "imagen": "preguntas/matematicas/54.png",
       "tipo": "texto",
       "respuesta_esperada": "2",
       "explicacion": "Al contar hacia atrás vamos bajando: 5, 4, 3 y luego 2.",
@@ -160,8 +160,8 @@
     },
     {
       "codigo": "MAT-N03-P012",
-      "enunciado": "¿Qué número falta?",
-      "imagen":"preguntas/matematicas/55.png",
+      "enunciado": "¿Qué número falta: 8, 9, __, 11?",
+      "imagen": "preguntas/matematicas/55.png",
       "tipo": "texto",
       "respuesta_esperada": "10",
       "explicacion": "Contamos: 8, 9, 10, 11. El número que falta es el 10.",
@@ -177,8 +177,8 @@
     },
     {
       "codigo": "MAT-N03-P014",
-      "enunciado": "¿Cuál es el número más pequeño? Escríbelo.",
-      "imagen":"preguntas/matematicas/56.png",
+      "enunciado": "¿Cuál es el número más pequeño: 7, 1 o 4? Escríbelo.",
+      "imagen": "preguntas/matematicas/56.png",
       "tipo": "texto",
       "respuesta_esperada": "1",
       "explicacion": "Cuando contamos empezamos con el 1, luego el 2 y el 3. El más pequeño es el 1.",
@@ -187,7 +187,7 @@
     {
       "codigo": "MAT-N03-P015",
       "enunciado": "Escribe el número que viene después del 16.",
-      "imagen":"preguntas/matematicas/57.png",
+      "imagen": "preguntas/matematicas/57.png",
       "tipo": "texto",
       "respuesta_esperada": "17",
       "explicacion": "Después del 16 viene el 17: dieciséis, diecisiete.",

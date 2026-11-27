@@ -19,7 +19,7 @@
         },
         {
           "texto": "5",
-          "imagen": "preguntas/matematicas/33.png",
+          "imagen": "preguntas/matematicas/23.png",
           "es_correcta": false
         }
       ],
@@ -74,8 +74,8 @@
     },
     {
       "codigo": "MAT-N04-P004",
-      "enunciado": "Observa las unidades y decenas. ¿Qué número representan la imagen?",
-      "imagen":"preguntas/matematicas/58.png",
+      "enunciado": "Observa las unidades y decenas. ¿Qué número representa la imagen?",
+      "imagen": "preguntas/matematicas/58.png",
       "tipo": "multiple",
       "respuesta_esperada": "16",
       "explicacion": "Una decena es diez, y con seis unidades más llegamos a dieciséis: 16.",
@@ -106,7 +106,7 @@
     {
       "codigo": "MAT-N04-P006",
       "enunciado": "¿Cuántas decenas tiene el número de la imagen?",
-      "imagen":"preguntas/matematicas/59.png",
+      "imagen": "preguntas/matematicas/59.png",
       "tipo": "texto",
       "respuesta_esperada": "3",
       "explicacion": "Contamos de diez en diez: diez, veinte, treinta. Son 3 decenas.",
@@ -139,8 +139,8 @@
     },
     {
       "codigo": "MAT-N04-P008",
-      "enunciado": "¿Cuántas unidades tiene el siguiente número?",
-      "imagen":"preguntas/matematicas/63.png",
+      "enunciado": "¿Cuántas unidades tiene el número 18?",
+      "imagen": "preguntas/matematicas/63.png",
       "tipo": "texto",
       "respuesta_esperada": "8",
       "explicacion": "Dieciocho es una decena y ocho unidades. Tiene 8 unidades.",
@@ -202,17 +202,14 @@
       "opciones": [
         {
           "texto": "35",
-          "imagen": "preguntas/matematicas/70.png",
           "es_correcta": true
         },
         {
           "texto": "33",
-          "imagen": "preguntas/matematicas/71.png",
           "es_correcta": false
         },
         {
           "texto": "45",
-          "imagen": "preguntas/matematicas/72.png",
           "es_correcta": false
         }
       ],
@@ -249,28 +246,28 @@
       "pista": "Las decenas van primero y las unidades después. Cuenta de diez en diez."
     },
     {
-        "codigo": "MAT-N04-P014",
-        "enunciado": "¿Cuántas decenas hay en el número 50?",
-        "tipo": "multiple",
-        "respuesta_esperada": "5",
-        "explicacion": "Contamos de diez en diez: diez, veinte, treinta, cuarenta, cincuenta. Son 5 decenas.",
-        "opciones": [
-          {
-            "texto": "5 decenas",
-            "es_correcta": true
-          },
-          {
-            "texto": "4 decenas",
-            "es_correcta": false
-          },
-          {
-            "texto": "10 decenas",
-            "es_correcta": false
-          }
-        ],
-        "pista": "Cuenta de diez en diez hasta el cincuenta y fíjate cuántas veces contaste."
-      },
-      {
+      "codigo": "MAT-N04-P014",
+      "enunciado": "¿Cuántas decenas hay en el número 50?",
+      "tipo": "multiple",
+      "respuesta_esperada": "5",
+      "explicacion": "Contamos de diez en diez: diez, veinte, treinta, cuarenta, cincuenta. Son 5 decenas.",
+      "opciones": [
+        {
+          "texto": "5 decenas",
+          "es_correcta": true
+        },
+        {
+          "texto": "4 decenas",
+          "es_correcta": false
+        },
+        {
+          "texto": "10 decenas",
+          "es_correcta": false
+        }
+      ],
+      "pista": "Cuenta de diez en diez hasta el cincuenta y fíjate cuántas veces contaste."
+    },
+    {
       "codigo": "MAT-N04-P015",
       "enunciado": "Tengo 2 decenas y 8 unidades. ¿Cuántas unidades tengo en total?",
       "tipo": "texto",
