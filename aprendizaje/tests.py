@@ -444,6 +444,20 @@ class VozTests(SimpleTestCase):
         self.assertEqual(edge.call_count, 1)
         self.assertEqual(gemini.call_count, 2)
 
+    def test_preparar_texto_edge_conserva_ingles_directo(self):
+        self.assertEqual(
+            voz.preparar_texto_edge('Thank you'),
+            'Thank you',
+        )
+        self.assertEqual(
+            voz.preparar_texto_edge('Gracias se dice thank you (se pronuncia «zénkiu»).'),
+            'Gracias se dice thank you.',
+        )
+        self.assertEqual(
+            voz.preparar_texto_edge('¿Qué número es «three»?'),
+            '¿Qué número es three?',
+        )
+
 
 class EstrellasTests(SimpleTestCase):
     def test_siempre_hay_al_menos_una_estrella(self):

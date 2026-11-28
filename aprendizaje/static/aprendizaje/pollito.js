@@ -8,7 +8,7 @@
 
     var EMOJIS = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu;
 
-    var VERSION_VOZ = '9';
+    var VERSION_VOZ = '13';
     var TIEMPO_MAXIMO_VOZ = 9000;
     var audiosPedidos = {};
     var lecturaPendiente = null;
@@ -400,21 +400,22 @@
         rafBoca = requestAnimationFrame(paso);
     }
 
-    function hablarConNavegador(limpio, origen, miEmision, velocidad) {
+    function hablarConNavegador(limpio, origen, miEmision, velocidad, idioma) {
         if (!hayVoz) {
             marcarHablando(true, origen);
             iniciarBucleBoca(limpio, velocidad, false);
             return;
         }
 
+        var codigoIdioma = idioma || 'es-MX';
         var frase = new SpeechSynthesisUtterance(limpio);
         var sincronizarPalabra = null;
 
-        frase.lang = 'es-MX';
+        frase.lang = codigoIdioma;
         frase.rate = velocidad;
         frase.pitch = 1.28;
 
-        var voz = obtenerVoz('es-MX');
+        var voz = obtenerVoz(codigoIdioma);
         if (voz) {
             frase.voice = voz;
         }
@@ -458,9 +459,11 @@
         return !activacion || activacion.hasBeenActive;
     }
 
-    function pedirAudio(texto) {
-        if (audiosPedidos[texto]) {
-            return audiosPedidos[texto];
+    function pedirAudio(texto, idioma) {
+        var codigoIdioma = idioma || 'es-MX';
+        var clavePedido = codigoIdioma + '|' + texto;
+        if (audiosPedidos[clavePedido]) {
+            return audiosPedidos[clavePedido];
         }
 
         var controlador = window.AbortController ? new AbortController() : null;
@@ -470,8 +473,13 @@
             }
         }, TIEMPO_MAXIMO_VOZ);
 
+        var url = '/voz/?v=' + VERSION_VOZ + '&texto=' + encodeURIComponent(texto);
+        if (codigoIdioma && codigoIdioma !== 'es-MX') {
+            url += '&idioma=' + encodeURIComponent(codigoIdioma);
+        }
+
         var promesa = fetch(
-            '/voz/?v=' + VERSION_VOZ + '&texto=' + encodeURIComponent(texto),
+            url,
             controlador ? { signal: controlador.signal } : undefined
         )
             .then(function (resp) {
@@ -490,12 +498,12 @@
             .then(function (resultado) {
                 clearTimeout(temporizador);
                 if (!resultado.buffer) {
-                    delete audiosPedidos[texto];
+                    delete audiosPedidos[clavePedido];
                 }
                 return resultado;
             });
 
-        audiosPedidos[texto] = promesa;
+        audiosPedidos[clavePedido] = promesa;
         return promesa;
     }
 
@@ -598,8 +606,8 @@
 
     // Si el celular no deja sonar el audio sin un toque, el pollito avisa
     // y habla en cuanto el niño toque la pantalla.
-    function marcarPendiente(texto, origen) {
-        lecturaPendiente = { texto: texto, origen: origen };
+    function marcarPendiente(texto, origen, idioma) {
+        lecturaPendiente = { texto: texto, origen: origen, idioma: idioma };
         document.querySelectorAll('.pollito-panel').forEach(function (el) {
             el.classList.add('pollito-panel--toca');
         });
@@ -612,7 +620,7 @@
         });
     }
 
-    function leer(texto, origen) {
+    function leer(texto, origen, idioma) {
         var limpio = limpiarTexto(texto);
         if (!limpio) {
             return;
@@ -632,7 +640,7 @@
             return;
         }
 
-        pedirAudio(texto).then(function (resultado) {
+        pedirAudio(texto, idioma).then(function (resultado) {
             if (miEmision !== idEmisionActual) {
                 return;
             }
@@ -643,17 +651,17 @@
                 return reproducirAudio(resultado.buffer, leido, origen, miEmision)
                     .then(function (sono) {
                         if (!sono && miEmision === idEmisionActual) {
-                            marcarPendiente(texto, origen);
+                            marcarPendiente(texto, origen, idioma);
                         }
                     });
             }
 
             // Sin audio del servidor: voz del navegador como respaldo.
             if (!puedeSonarSinToque()) {
-                marcarPendiente(texto, origen);
+                marcarPendiente(texto, origen, idioma);
                 return;
             }
-            hablarConNavegador(leido, origen, miEmision, velocidad);
+            hablarConNavegador(leido, origen, miEmision, velocidad, idioma);
         });
     }
 
@@ -731,7 +739,7 @@
         // escribe y la opción igual se marca, pero sin leerlas encima.
         var atendioPendiente = false;
         if (lecturaPendiente && !evento.target.closest('a, [type="submit"]')) {
-            leer(lecturaPendiente.texto, lecturaPendiente.origen);
+            leer(lecturaPendiente.texto, lecturaPendiente.origen, lecturaPendiente.idioma);
             silenciarLecturasHasta = Date.now() + 500;
             atendioPendiente = true;
         }

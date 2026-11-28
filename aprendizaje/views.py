@@ -534,7 +534,8 @@ def resultado_actividad(request, actividad_id):
 
 def voz_pollito(request):
     texto = request.GET.get('texto', '').strip()
-    audio, texto_leido = voz.sintetizar_audio(texto)
+    idioma = request.GET.get('idioma', '').strip() or 'es-MX'
+    audio, texto_leido = voz.sintetizar_audio(texto, idioma=idioma)
 
     if not audio:
         # Sin audio: el navegador usará su propia voz con el texto ya
