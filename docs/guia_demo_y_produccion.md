@@ -5,7 +5,7 @@ Este documento reúne todo lo necesario para operar **AprendeClaro** en producci
 ---
 
 ## 1. Datos de producción (Google Cloud Run)
-- **Proyecto GCP:** `aprendeclaro-prod-2026` *(independiente de `traductor-viejas-app`)*
+- **Proyecto GCP:** `aprendeclaro-prod-2026`
 - **Servicio Cloud Run:** `aprende-claro` (`us-central1`)
 - **URL directa (HTTPS):** https://aprende-claro-1032948972887.us-central1.run.app
 - **Dominio configurado en Django (`ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS`):** `amraam.xyz`, `www.amraam.xyz`
