@@ -2,348 +2,153 @@
   "preguntas": [
     {
       "codigo": "ESP-N11-P001",
-      "enunciado": "Lola es una gata blanca. Le gusta dormir junto a la ventana. ¿De qué color es Lola?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Blanca",
-      "palabras_clave": [],
-      "pista": "Vuelve a escuchar la primera oración del cuento.",
-      "explicacion": "El cuento dice que Lola es una gata blanca.",
-      "opciones": [
-        {
-          "texto": "Blanca",
-          "es_correcta": true
-        },
-        {
-          "texto": "Negra",
-          "es_correcta": false
-        },
-        {
-          "texto": "Café",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: sol ☀️",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "sol",
+      "palabras_clave": ["sol", "el sol"],
+      "pista": "Escucha cómo suena y dilo despacito: sss-o-l.",
+      "explicacion": "Se dice «sol». ¡Intenta decirlo fuerte y claro!",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P002",
-      "enunciado": "Beto tiene un perro llamado Max. Max corre por el parque. ¿Cómo se llama el perro?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Max",
-      "palabras_clave": [],
-      "pista": "Fíjate en el nombre del perro, no en el del niño.",
-      "explicacion": "El perro de Beto se llama Max.",
-      "opciones": [
-        {
-          "texto": "Beto",
-          "es_correcta": false
-        },
-        {
-          "texto": "Max",
-          "es_correcta": true
-        },
-        {
-          "texto": "Lola",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: oso 🐻",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "oso",
+      "palabras_clave": ["oso", "el oso", "un oso"],
+      "pista": "Empieza y termina con la letra o: o-so.",
+      "explicacion": "Se dice «oso». ¡Vamos a decirlo juntos: o-so!",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P003",
-      "enunciado": "Un pajarito hizo su nido en un árbol. Puso tres huevos azules. ¿Cuántos huevos puso?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Tres",
-      "palabras_clave": [],
-      "pista": "Escucha la segunda oración con atención.",
-      "explicacion": "El cuento dice que el pajarito puso tres huevos azules.",
-      "opciones": [
-        {
-          "texto": "Dos",
-          "es_correcta": false
-        },
-        {
-          "texto": "Cinco",
-          "es_correcta": false
-        },
-        {
-          "texto": "Tres",
-          "es_correcta": true
-        }
-      ]
+      "enunciado": "Di en voz alta: luna 🌙",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "luna",
+      "palabras_clave": ["luna", "la luna"],
+      "pista": "Sepáralo en dos partes: lu - na.",
+      "explicacion": "Se dice «luna». Pon la lengua arriba para decir lu-na.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P004",
-      "enunciado": "Sara fue a la playa con su abuelo. Juntos hicieron un castillo de arena. ¿Con quién fue Sara?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Con su abuelo",
-      "palabras_clave": [],
-      "pista": "Escucha la primera oración: ahí dice quién la acompañó.",
-      "explicacion": "Sara fue a la playa con su abuelo.",
-      "opciones": [
-        {
-          "texto": "Con su abuelo",
-          "es_correcta": true
-        },
-        {
-          "texto": "Con su maestra",
-          "es_correcta": false
-        },
-        {
-          "texto": "Con su perro",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: casa 🏠",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "casa",
+      "palabras_clave": ["casa", "la casa", "kasa"],
+      "pista": "Son dos sílabas cortitas: ca - sa.",
+      "explicacion": "Se dice «casa». Dilo despacio: ca-sa.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P005",
-      "enunciado": "El conejo Pipo tenía hambre. Buscó en el huerto y encontró una zanahoria. ¿Qué encontró Pipo?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Una zanahoria",
-      "palabras_clave": [],
-      "pista": "Piensa en la comida favorita de los conejos.",
-      "explicacion": "Pipo encontró una zanahoria en el huerto.",
-      "opciones": [
-        {
-          "texto": "Una manzana",
-          "es_correcta": false
-        },
-        {
-          "texto": "Una zanahoria",
-          "es_correcta": true
-        },
-        {
-          "texto": "Una pelota",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: gato 🐱",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "gato",
+      "palabras_clave": ["gato", "el gato", "un gato"],
+      "pista": "Empieza suave con la garganta: ga - to.",
+      "explicacion": "Se dice «gato». Repite conmigo: ga-to.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P006",
-      "enunciado": "Hoy llovió mucho. Mateo se puso sus botas y saltó en los charcos. ¿Qué se puso Mateo?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Sus botas",
-      "palabras_clave": [],
-      "pista": "Para saltar en los charcos, necesita algo en los pies.",
-      "explicacion": "Mateo se puso sus botas para saltar en los charcos.",
-      "opciones": [
-        {
-          "texto": "Sus sandalias",
-          "es_correcta": false
-        },
-        {
-          "texto": "Su gorra",
-          "es_correcta": false
-        },
-        {
-          "texto": "Sus botas",
-          "es_correcta": true
-        }
-      ]
+      "enunciado": "Di en voz alta: pelota ⚽",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "pelota",
+      "palabras_clave": ["pelota", "la pelota"],
+      "pista": "Tiene tres sílabas: pe - lo - ta.",
+      "explicacion": "Se dice «pelota». Dilo por partes: pe-lo-ta.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P007",
-      "enunciado": "La tortuga Tita camina despacio. Un día ganó una carrera porque nunca se detuvo. ¿Cómo camina Tita?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Despacio",
-      "palabras_clave": [],
-      "pista": "Piensa cómo caminan las tortugas.",
-      "explicacion": "El cuento dice que Tita camina despacio.",
-      "opciones": [
-        {
-          "texto": "Despacio",
-          "es_correcta": true
-        },
-        {
-          "texto": "Muy rápido",
-          "es_correcta": false
-        },
-        {
-          "texto": "Saltando",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: manzana 🍎",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "manzana",
+      "palabras_clave": ["manzana", "la manzana", "mansana"],
+      "pista": "Suena así: man - za - na.",
+      "explicacion": "Se dice «manzana». Pronuncia cada parte: man-za-na.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P008",
-      "enunciado": "Valeria plantó una semilla. La regó todos los días y nació una flor roja. ¿De qué color fue la flor?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Roja",
-      "palabras_clave": [],
-      "pista": "Escucha el final del cuento.",
-      "explicacion": "De la semilla nació una flor roja.",
-      "opciones": [
-        {
-          "texto": "Azul",
-          "es_correcta": false
-        },
-        {
-          "texto": "Roja",
-          "es_correcta": true
-        },
-        {
-          "texto": "Amarilla",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: conejo 🐰",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "conejo",
+      "palabras_clave": ["conejo", "el conejo"],
+      "pista": "Sepáralo despacito: co - ne - jo.",
+      "explicacion": "Se dice «conejo». Suena muy claro si dices co-ne-jo.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P009",
-      "enunciado": "El oso Bruno tenía frío. Se metió a su cueva y durmió todo el invierno. ¿Dónde durmió Bruno?",
-      "tipo": "multiple",
-      "respuesta_esperada": "En su cueva",
-      "palabras_clave": [],
-      "pista": "Los osos tienen una casa de piedra en el bosque.",
-      "explicacion": "Bruno durmió en su cueva todo el invierno.",
-      "opciones": [
-        {
-          "texto": "En un barco",
-          "es_correcta": false
-        },
-        {
-          "texto": "En la escuela",
-          "es_correcta": false
-        },
-        {
-          "texto": "En su cueva",
-          "es_correcta": true
-        }
-      ]
+      "enunciado": "Di en voz alta: mariposa 🦋",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "mariposa",
+      "palabras_clave": ["mariposa", "la mariposa"],
+      "pista": "Es una palabra larga: ma - ri - po - sa.",
+      "explicacion": "Se dice «mariposa». Dilo con calma: ma-ri-po-sa.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P010",
-      "enunciado": "Emilio perdió su pelota. Su hermana lo ayudó a buscarla debajo de la cama. ¿Quién ayudó a Emilio?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Su hermana",
-      "palabras_clave": [],
-      "pista": "Escucha la segunda oración con atención.",
-      "explicacion": "La hermana de Emilio lo ayudó a buscar su pelota.",
-      "opciones": [
-        {
-          "texto": "Su hermana",
-          "es_correcta": true
-        },
-        {
-          "texto": "Su abuelo",
-          "es_correcta": false
-        },
-        {
-          "texto": "Su perro",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: elefante 🐘",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "elefante",
+      "palabras_clave": ["elefante", "el elefante"],
+      "pista": "Cuatro pasitos: e - le - fan - te.",
+      "explicacion": "Se dice «elefante». Vamos por partes: e-le-fan-te.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P011",
-      "enunciado": "En la granja vivía un patito que no sabía nadar. Su mamá le enseñó en el estanque. ¿Quién le enseñó a nadar?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Su mamá",
-      "palabras_clave": [],
-      "pista": "Escucha la última oración del cuento.",
-      "explicacion": "La mamá del patito le enseñó a nadar.",
-      "opciones": [
-        {
-          "texto": "Un gato",
-          "es_correcta": false
-        },
-        {
-          "texto": "Su mamá",
-          "es_correcta": true
-        },
-        {
-          "texto": "El granjero",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: estrella ⭐",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "estrella",
+      "palabras_clave": ["estrella", "la estrella", "estreya"],
+      "pista": "Fíjate en la parte del medio: es - tre - lla.",
+      "explicacion": "Se dice «estrella». Dilo despacito: es-tre-lla.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P012",
-      "enunciado": "Camila cumplió seis años. Sus amigos le cantaron las mañanitas. ¿Cuántos años cumplió Camila?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Seis",
-      "palabras_clave": [],
-      "pista": "Escucha la primera oración con atención.",
-      "explicacion": "Camila cumplió seis años.",
-      "opciones": [
-        {
-          "texto": "Cinco",
-          "es_correcta": false
-        },
-        {
-          "texto": "Siete",
-          "es_correcta": false
-        },
-        {
-          "texto": "Seis",
-          "es_correcta": true
-        }
-      ]
+      "enunciado": "Di en voz alta: perro 🐶",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "perro",
+      "palabras_clave": ["perro", "el perro"],
+      "pista": "Haz vibrar fuerte la r: pe - rro.",
+      "explicacion": "Se dice «perro» con la r fuerte: pe-rro.",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P013",
-      "enunciado": "Una ardilla guardó nueces en un árbol. En el invierno tuvo mucha comida. ¿Qué guardó la ardilla?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Nueces",
-      "palabras_clave": [],
-      "pista": "Piensa en la comida que les gusta a las ardillas.",
-      "explicacion": "La ardilla guardó nueces para el invierno.",
-      "opciones": [
-        {
-          "texto": "Nueces",
-          "es_correcta": true
-        },
-        {
-          "texto": "Piedras",
-          "es_correcta": false
-        },
-        {
-          "texto": "Juguetes",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: El sol brilla ☀️",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "El sol brilla",
+      "palabras_clave": ["el sol brilla", "sol brilla"],
+      "pista": "Son tres palabras cortitas: El - sol - brilla.",
+      "explicacion": "La frase completa es «El sol brilla».",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P014",
-      "enunciado": "A Dani no le gustaba la oscuridad. Su papá le regaló una lamparita y durmió tranquilo. ¿Qué le regaló su papá?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Una lamparita",
-      "palabras_clave": [],
-      "pista": "Piensa en algo que da luz en la noche.",
-      "explicacion": "Su papá le regaló una lamparita para dormir tranquilo.",
-      "opciones": [
-        {
-          "texto": "Un perrito",
-          "es_correcta": false
-        },
-        {
-          "texto": "Una lamparita",
-          "es_correcta": true
-        },
-        {
-          "texto": "Una bicicleta",
-          "es_correcta": false
-        }
-      ]
+      "enunciado": "Di en voz alta: La luna es blanca 🌙",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "La luna es blanca",
+      "palabras_clave": ["la luna es blanca", "luna blanca"],
+      "pista": "Léelo con calma palabra por palabra.",
+      "explicacion": "La frase completa es «La luna es blanca».",
+      "opciones": []
     },
     {
       "codigo": "ESP-N11-P015",
-      "enunciado": "El gato Simón subió a un árbol muy alto. Los bomberos lo bajaron con una escalera. ¿Quién bajó a Simón?",
-      "tipo": "multiple",
-      "respuesta_esperada": "Los bomberos",
-      "palabras_clave": [],
-      "pista": "Escucha la segunda oración: ellos traían una escalera.",
-      "explicacion": "Los bomberos bajaron a Simón con una escalera.",
-      "opciones": [
-        {
-          "texto": "Su dueña",
-          "es_correcta": false
-        },
-        {
-          "texto": "Un pájaro",
-          "es_correcta": false
-        },
-        {
-          "texto": "Los bomberos",
-          "es_correcta": true
-        }
-      ]
+      "enunciado": "Di en voz alta: Me gusta leer 📚",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "Me gusta leer",
+      "palabras_clave": ["me gusta leer", "gusta leer"],
+      "pista": "Dilo con alegría: Me - gusta - leer.",
+      "explicacion": "La frase completa es «Me gusta leer».",
+      "opciones": []
     }
   ]
 }

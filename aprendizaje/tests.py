@@ -1176,13 +1176,13 @@ class PronunciacionTests(TestCase):
         self.materia = Materia.objects.create(nombre='Español')
         self.nivel = Nivel.objects.create(
             materia=self.materia,
-            numero=13,
+            numero=11,
             dificultad=Nivel.Dificultad.AVANZADO,
             titulo='Pronunciación',
         )
         for i in range(1, 7):
             Pregunta.objects.create(
-                codigo=f'ESP-N13-P00{i}',
+                codigo=f'ESP-N11-P00{i}',
                 nivel=self.nivel,
                 enunciado='Di en voz alta: manzana 🍎' if i == 1 else f'Di en voz alta: sol {i}',
                 tipo=Pregunta.Tipo.PRONUNCIACION,

@@ -60,8 +60,6 @@ class Command(BaseCommand):
                     'Secuencias de imágenes',
                     'Ordenar historias',
                     'Cuentos cortos',
-                    'Comprensión lectora',
-                    'Comprensión lectora (repaso)',
                     'Pronunciación'
                 ],
 
@@ -74,8 +72,6 @@ class Command(BaseCommand):
                     Nivel.Dificultad.INTERMEDIO,
                     Nivel.Dificultad.INTERMEDIO,
 
-                    Nivel.Dificultad.AVANZADO,
-                    Nivel.Dificultad.AVANZADO,
                     Nivel.Dificultad.AVANZADO,
                     Nivel.Dificultad.AVANZADO,
                     Nivel.Dificultad.AVANZADO,
