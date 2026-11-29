@@ -121,7 +121,7 @@
                                     >
                                 {% endif %}
 
-                                <span class="opcion__texto">{{ opcion.texto }}</span>
+                                {% if not opcion.imagen or "MAT-" not in pregunta.codigo %}<span class="opcion__texto">{{ opcion.texto }}</span>{% endif %}
 
                                 {% if opcion.texto and opcion.estado != 'descartada' and opcion.estado != 'apagada' %}
                                     <button type="button"

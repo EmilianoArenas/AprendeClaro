@@ -154,12 +154,35 @@ _PATRONES_FRASES = [
 _PALABRA = re.compile(r'[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]+')
 
 
-def normalizar_texto(texto):
-    """Prepara el texto tal como lo va a pronunciar el pollito."""
+# Ajustes puntuales solo para palabras en inglés que es-MX-DaliaNeural
+# no pronuncie bien de forma directa (se pueden afinar al probarlas).
+AJUSTES_DALIA = {}
+
+
+def limpiar_texto_base(texto):
+    """Limpia emojis, guiones y notas de pronunciación sin alterar el idioma."""
     resultado = _EMOJIS.sub('', texto or '')
     resultado = re.sub(r'_+', ' … ', resultado)
     resultado = _SE_PRONUNCIA.sub('', resultado)
     resultado = resultado.replace('«', '').replace('»', '')
+    resultado = re.sub(r'\s+', ' ', resultado).strip()
+    return re.sub(r'\s+([.,!?;:])', r'\1', resultado)
+
+
+def preparar_texto_edge(texto):
+    """Prepara el texto para es-MX-DaliaNeural conservando el inglés directo."""
+    resultado = limpiar_texto_base(texto)
+    if AJUSTES_DALIA:
+        resultado = _PALABRA.sub(
+            lambda m: AJUSTES_DALIA.get(m.group(0).lower(), m.group(0)),
+            resultado,
+        )
+    return resultado
+
+
+def normalizar_texto(texto):
+    """Prepara el texto tal como lo va a pronunciar el pollito (respaldo)."""
+    resultado = limpiar_texto_base(texto)
 
     for patron, fonetica in _PATRONES_FRASES:
         resultado = patron.sub(lambda m, f=fonetica: m.group(1) + f, resultado)
@@ -386,36 +409,37 @@ def _sintetizar_edge(texto):
 # API pública
 # ---------------------------------------------------------------------------
 
-def sintetizar_audio(texto):
+def sintetizar_audio(texto, idioma='es-MX'):
     """
     Devuelve ``(audio_bytes | None, texto_normalizado)``.
     """
-    normalizado = normalizar_texto(texto)
-    if not normalizado or len(normalizado) > LONGITUD_MAXIMA:
+    texto_edge = preparar_texto_edge(texto)
+    es_ingles = (idioma or '').lower().startswith('en')
+    normalizado = texto_edge if es_ingles else normalizar_texto(texto)
+    if not texto_edge or len(texto_edge) > LONGITUD_MAXIMA:
         return None, normalizado
 
     proveedor = proveedor_activo()
-    clave = _clave_cache(normalizado, proveedor)
+    texto_clave = texto_edge if proveedor == 'edge' else normalizado
+    clave = _clave_cache(texto_clave, proveedor)
 
     datos = _leer_cache(clave)
     if datos:
         return datos, normalizado
 
     if proveedor == 'elevenlabs':
-        datos = _sintetizar_elevenlabs(normalizado)
+        datos = _sintetizar_elevenlabs(texto_edge)
     elif proveedor == 'gemini':
         datos = _sintetizar_gemini(normalizado)
 
     if not datos and proveedor != 'edge':
-        # Respaldo: se guarda con la clave de Edge para no mezclar voces
-        # bajo la clave del proveedor principal.
-        clave = _clave_cache(normalizado, 'edge')
+        clave = _clave_cache(texto_edge, 'edge')
         datos = _leer_cache(clave)
         if datos:
             return datos, normalizado
 
     if not datos:
-        datos = _sintetizar_edge(normalizado)
+        datos = _sintetizar_edge(texto_edge)
 
     if not datos:
         return None, normalizado
@@ -424,11 +448,13 @@ def sintetizar_audio(texto):
     return datos, normalizado
 
 
-def esta_en_cache(texto):
-    normalizado = normalizar_texto(texto)
-    if not normalizado:
+def esta_en_cache(texto, idioma='es-MX'):
+    texto_edge = preparar_texto_edge(texto)
+    if not texto_edge:
         return True
-    return _leer_cache(_clave_cache(normalizado, proveedor_activo())) is not None
+    proveedor = proveedor_activo()
+    texto_clave = texto_edge if proveedor == 'edge' else normalizar_texto(texto)
+    return _leer_cache(_clave_cache(texto_clave, proveedor)) is not None
 
 
 async def _pregenerar_async(textos, concurrencia, al_avanzar):
@@ -463,16 +489,17 @@ def pregenerar_edge(textos, concurrencia=6, al_avanzar=lambda texto, ok: None):
 
     faltantes = []
     vistos = set()
-    for texto in textos:
-        normalizado = normalizar_texto(texto)
+    for entrada in textos:
+        texto = entrada[0] if isinstance(entrada, tuple) else entrada
+        texto_edge = preparar_texto_edge(texto)
         if (
-            normalizado
-            and len(normalizado) <= LONGITUD_MAXIMA
-            and normalizado not in vistos
-            and _leer_cache(_clave_cache(normalizado, 'edge')) is None
+            texto_edge
+            and len(texto_edge) <= LONGITUD_MAXIMA
+            and texto_edge not in vistos
+            and _leer_cache(_clave_cache(texto_edge, 'edge')) is None
         ):
-            vistos.add(normalizado)
-            faltantes.append(normalizado)
+            vistos.add(texto_edge)
+            faltantes.append(texto_edge)
 
     if not faltantes:
         return 0, 0

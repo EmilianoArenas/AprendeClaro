@@ -1,0 +1,60 @@
+
+{% extends 'aprendizaje/base.html' %}
+{% load static %}
+
+{% block contenido %}
+
+<section class="ping-pong">
+
+    <div class="ping-pong__encabezado">
+        <h1> Ping Pong</h1>
+        <p>Consigue 3 puntos para ganar</p>
+    </div>
+
+    <div class="ping-pong__marcador">
+        <div>
+            <span>Jugador</span>
+            <strong id="puntos-jugador">0</strong>
+        </div>
+
+        <div>
+            <span>Computadora</span>
+            <strong id="puntos-computadora">0</strong>
+        </div>
+    </div>
+
+    <div class="ping-pong__tablero">
+        <canvas
+            id="pong"
+            width="900"
+            height="450"
+            data-finalizar="{% url 'finalizar_ping_pong' %}"
+        ></canvas>
+    </div>
+
+    <p class="ping-pong__instrucciones">
+        Usa las teclas ↑ y ↓ para mover tu paleta.
+    </p>
+
+    <div id="mensaje-final" class="ping-pong__final" hidden>
+        <h2 id="resultado-final"></h2>
+        <p id="mensaje-recompensa"></p>
+        <a href="{% url 'juegos' %}">Volver a Juegos</a>
+    </div>
+
+    <a class="ping-pong__volver" href="{% url 'juegos' %}">
+         Salir del juego
+    </a>
+
+    <form id="csrf-form" hidden>
+        {% csrf_token %}
+    </form>
+
+</section>
+
+<script
+    src="{% static 'aprendizaje/js/ping_pong.js' %}"
+    defer
+></script>
+
+{% endblock %}

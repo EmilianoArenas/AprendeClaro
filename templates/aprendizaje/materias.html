@@ -7,30 +7,52 @@
     {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=saludo %}
 
     {% if tareas %}
-        <h2 class="subtitulo">⭐ Tareas de tu tutor</h2>
+        <h2 class="subtitulo"> Tareas de tu tutor</h2>
 
         <nav class="tareas" aria-label="Tareas de tu tutor">
             {% for item in tareas %}
-                <a class="tarea tarea--{{ item.clase }}{% if not item.actividad.completada %} tarea--nueva{% endif %}"
-                   href="{% url 'iniciar_actividad' item.actividad.id %}">
-                    <span class="tarea__icono" aria-hidden="true">{{ item.icono }}</span>
+                <div class="tarea-contenedor">
+                    <a class="tarea tarea--{{ item.clase }}{% if not item.actividad.completada %} tarea--nueva{% endif %}"
+                    href="{% url 'iniciar_actividad' item.actividad.id %}">
+                        <span class="tarea__icono" aria-hidden="true">{{ item.icono }}</span>
 
-                    <span class="tarea__contenido">
-                        <span class="tarea__tema">{{ item.actividad.tema }}</span>
-                        <span class="tarea__detalle">
-                            {{ item.actividad.materia.nombre }} · {{ item.actividad.total }} pregunta{{ item.actividad.total|pluralize }}
+                        <span class="tarea__contenido">
+                            <span class="tarea__tema">{{ item.actividad.tema }}</span>
+                            <span class="tarea__detalle">
+                                {{ item.actividad.materia.nombre }} ·
+                                {{ item.actividad.total }} 
+                                pregunta{{ item.actividad.total|pluralize }}
+                            </span>
                         </span>
-                    </span>
 
+                        {% if item.actividad.completada %}
+                            <span class="tarea__estado" aria-label="{{ item.estrellas }} de 3 estrellas">
+                                {% for n in '123' %}
+                                    {% if forloop.counter <= item.estrellas %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+                        {% else %}
+                            <span class="tarea__estado tarea__estado--nueva">
+                                ¡Nueva!
+                            </span>
+                        {% endif %}
+                    </a>
                     {% if item.actividad.completada %}
-                        <span class="tarea__estado" aria-label="{{ item.estrellas }} de 3 estrellas">
-                            {% for n in '123' %}{% if forloop.counter <= item.estrellas %}★{% else %}☆{% endif %}{% endfor %}
-                        </span>
-                    {% else %}
-                        <span class="tarea__estado tarea__estado--nueva">¡Nueva!</span>
+                        <form method="post"
+                            action="{% url 'quitar_tarea' item.actividad.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="boton-quitar">
+                                Quitar
+                            </button>
+                        </form>
                     {% endif %}
-                </a>
-            {% endfor %}
+
+                </div>
+                {% endfor %}
         </nav>
     {% endif %}
 

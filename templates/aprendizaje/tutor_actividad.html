@@ -63,7 +63,7 @@
                 Revisa cada pregunta como si fueras Samari. Toca 🔊 para escucharla con la voz del pollito.
                 Si una no te convence, pide <strong>otra versión</strong> o <strong>quítala</strong>.
             </p>
-        {% elif actividad.estado == 'aprobada' %}
+                {% elif actividad.estado == 'aprobada' %}
             <p class="tutor-ayuda">
                 {% if actividad.completada %}
                     ⭐ Samari ya la completó ({% for n in '123' %}{% if forloop.counter <= estrellas %}★{% else %}☆{% endif %}{% endfor %}, mejor puntaje: {{ actividad.mejor_puntos }}).
@@ -71,9 +71,18 @@
                     ✅ Publicada: Samari la ve en su inicio como “Tarea de tu tutor”.
                 {% endif %}
             </p>
+
+        {% elif actividad.estado == 'programada' %}
+            <p class="tutor-ayuda">
+                📅 Esta tarea está programada para el
+                <strong>{{ actividad.fecha_publicacion|date:"j F Y" }}</strong>.
+                Samari podrá verla cuando llegue esa fecha.
+            </p>
+
         {% else %}
             <p class="tutor-ayuda">📦 Archivada: Samari ya no la ve.</p>
-        {% endif %}
+        {% endif %}    
+
 
         <ol class="tutor-preguntas">
             {% for p in preguntas %}
