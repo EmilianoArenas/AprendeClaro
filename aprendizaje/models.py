@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 class Materia(models.Model):
     nombre=models.CharField(max_length=50,unique=True)
@@ -51,9 +52,11 @@ class Actividad(models.Model):
     class Estado(models.TextChoices):
         GENERANDO = 'generando', 'Generando'
         REVISION = 'revision', 'Lista para revisar'
+        PROGRAMADA = 'programada', 'Programada'
         APROBADA = 'aprobada', 'Publicada'
         ARCHIVADA = 'archivada', 'Archivada'
         ERROR = 'error', 'Con error'
+       
 
     materia = models.ForeignKey(
         Materia,
@@ -85,9 +88,11 @@ class Actividad(models.Model):
 
     creada = models.DateTimeField(auto_now_add=True)
     actualizada = models.DateTimeField(auto_now=True)
+    fecha_publicacion=models.DateField(default=timezone.localdate)
     publicada = models.DateTimeField(null=True, blank=True)
 
     completada = models.BooleanField(default=False)
+    quitada = models.BooleanField(default=False)
     mejor_puntos = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -225,3 +230,68 @@ class Historial(models.Model):
 
     def __str__(self):
         return f'{self.fecha} - {self.total_puntos} puntos'
+
+#REGISTRAR PUNTOS    
+class RegistroPuntos(models.Model):
+    nivel=models.ForeignKey(
+        Nivel,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='registros_puntos'
+    )
+    
+    actividad=models.ForeignKey(
+        Actividad,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='registros_puntos'
+    )
+    
+    puntos=models.PositiveSmallIntegerField()
+    fecha=models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        ordering = ['-fecha']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['nivel'],
+                condition=models.Q(nivel__isnull=False),
+                name='unique_registro_puntos_nivel'
+            ),
+            models.UniqueConstraint(
+                fields=['actividad'],
+                condition=models.Q(actividad__isnull=False),
+                name='unique_registro_puntos_actividad'
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(nivel__isnull=False, actividad__isnull=True) |
+                    models.Q(nivel__isnull=True, actividad__isnull=False)
+                ),
+                name='registro_puntos_un_solo_origen'
+            )
+        ]
+
+    def __str__(self):
+        origen = self.nivel if self.nivel else self.actividad
+        return f'{origen}: +{self.puntos} puntos'
+
+class RecompensaJuegos(models.Model):
+    estrellas_procesadas=models.PositiveIntegerField(default=0)
+    paquetes_pendientes=models.PositiveIntegerField(default=0)
+    partidas_viborita=models.PositiveSmallIntegerField(default=0)
+    partidas_ping_pong=models.PositiveSmallIntegerField(default=0)
+    actualizada=models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name='Recompensa de juegos'
+        verbose_name_plural="Recompensas de juegos"
+    
+    def __str__(self):
+        return (
+            f'Viborita: {self.partidas_viborita} | '
+            f'Ping Pong: {self.partidas_ping_pong}'
+        )
+    

@@ -444,6 +444,20 @@ class VozTests(SimpleTestCase):
         self.assertEqual(edge.call_count, 1)
         self.assertEqual(gemini.call_count, 2)
 
+    def test_preparar_texto_edge_conserva_ingles_directo(self):
+        self.assertEqual(
+            voz.preparar_texto_edge('Thank you'),
+            'Thank you',
+        )
+        self.assertEqual(
+            voz.preparar_texto_edge('Gracias se dice thank you (se pronuncia «zénkiu»).'),
+            'Gracias se dice thank you.',
+        )
+        self.assertEqual(
+            voz.preparar_texto_edge('¿Qué número es «three»?'),
+            '¿Qué número es three?',
+        )
+
 
 class EstrellasTests(SimpleTestCase):
     def test_siempre_hay_al_menos_una_estrella(self):
@@ -989,6 +1003,7 @@ class TareasDelTutorTests(TestCase):
             'descripcion': 'Sumas sencillas usando frutas para contar.',
             'dificultad': 'basico',
             'cantidad_ejercicios': '3',
+            'fecha_publicacion': timezone.localdate().isoformat(),
         }
         formulario.update(datos)
         generar = generar or mock.Mock(return_value=[
@@ -1032,7 +1047,7 @@ class TareasDelTutorTests(TestCase):
         self.assertEqual((contexto.tema, contexto.cantidad), ('Sumas con frutas', 3))
 
         pagina = self.client.get(reverse('ver_actividad', args=[actividad.id]))
-        self.assertContains(pagina, 'Publicar para la niña')
+        self.assertContains(pagina, 'Publicar para Samari')
         self.assertContains(pagina, 'Otra versión')
 
     def test_formulario_pide_una_descripcion_util(self, _):

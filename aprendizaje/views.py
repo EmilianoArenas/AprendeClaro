@@ -2,14 +2,18 @@ from dataclasses import dataclass, field
 from urllib.parse import quote
 
 from django.contrib import messages
-from django.db.models import Count, Q
+from django.db.models import Count, Q,Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from aprendizaje.models import Actividad, Materia, Nivel, Puntos
+from aprendizaje.models import Actividad, Materia, Nivel, Puntos,RegistroPuntos
 from aprendizaje.services import actividades, pollito, voz
+from aprendizaje.services.recompensas import actualizar_recompensas,consumir_partida
+from django.http import JsonResponse
+
 from aprendizaje.services.partidas import (
     TOTAL_PREGUNTAS,
     avanzar_pregunta,
@@ -59,7 +63,7 @@ def listar_materias(request):
         })
 
     tareas = []
-    for actividad in actividades.publicadas().annotate(total=Count('preguntas')):
+    for actividad in actividades.publicadas().filter(quitada=False).annotate(total=Count('preguntas')):
         tareas.append({
             'actividad': actividad,
             'icono': _estilo(actividad.materia)[0],
@@ -72,14 +76,91 @@ def listar_materias(request):
 
     pendiente = next((t['actividad'] for t in tareas if not t['actividad'].completada), None)
 
+    total_puntos = RegistroPuntos.objects.aggregate(
+    total=Sum('puntos')
+    )['total'] or 0
+
     return render(request, 'aprendizaje/materias.html', {
         'materias': materias,
         'tareas': tareas,
+        'total_puntos': total_puntos,
         'saludo': (
             pollito.mensaje_actividad(pendiente) if pendiente else pollito.SALUDO
         ),
     })
+    
+#historial tareas samari
 
+def historial_tareas(request):
+    materias = Materia.objects.all().order_by('id')
+
+    materia_id = request.GET.get('materia')
+    materia_seleccionada = None
+    tareas = []
+    niveles = []
+
+    if materia_id:
+        materia_seleccionada = get_object_or_404(
+            Materia,
+            id=materia_id
+        )
+
+        actividades_historial = (
+            Actividad.objects
+            .filter(
+                materia=materia_seleccionada,
+                estado__in=[
+                    Actividad.Estado.APROBADA,
+                    Actividad.Estado.ARCHIVADA
+                ]
+            )
+            .annotate(total=Count('preguntas'))
+            .order_by('-creada')
+        )
+
+        for actividad in actividades_historial:
+            tareas.append({
+                'actividad': actividad,
+                'icono': _estilo(actividad.materia)[0],
+                'clase': _estilo(actividad.materia)[1],
+                'estrellas': (
+                    estrellas_por_puntos(
+                        actividad.mejor_puntos,
+                        actividad.total
+                    )
+                    if actividad.completada else 0
+                ),
+            })
+
+        niveles = (
+            Nivel.objects
+            .filter(materia=materia_seleccionada)
+            .order_by('numero')
+        )
+
+    return render(request, 'aprendizaje/historial.html', {
+        'materias': materias,
+        'materia_seleccionada': materia_seleccionada,
+        'tareas': tareas,
+        'niveles': niveles,
+        'total_puntos': RegistroPuntos.objects.aggregate(
+            total=Sum('puntos')
+        )['total'] or 0,
+    })
+
+
+
+@require_POST
+def quitar_tarea(request,actividad_id):
+    actividad=get_object_or_404(
+        Actividad,
+        id=actividad_id,
+        completada=True
+    )
+    
+    actividad.quitada=True
+    actividad.save(update_fields=['quitada'])
+    return redirect('listar_materias')
 
 def listar_niveles(request, materia_id):
     materia = get_object_or_404(Materia, id=materia_id)
@@ -342,10 +423,46 @@ def _guardar_mejor_puntuacion(nivel, puntos):
         materia=nivel.materia,
         nivel=nivel
     )
-
+    #Conservar la mejor puntuacion del nivel 
     progreso.puntos = max(progreso.puntos, puntos)
     progreso.completado = True
     progreso.save()
+    
+    #Convertir las estrellas en puntos acumulados
+    estrellas=estrellas_por_puntos(puntos,TOTAL_PREGUNTAS)
+    
+    #Crear el registro o actualizarlo si consiguió más estrellas
+    registro,creado=RegistroPuntos.objects.get_or_create(
+        nivel=nivel,
+        defaults={'puntos':estrellas}
+    )
+    
+    if not creado and estrellas> registro.puntos:
+        registro.puntos=estrellas
+        registro.save(update_fields=['puntos'])
+    actualizar_recompensas()
+    
+def _guardar_resultado_actividad(actividad,puntos):
+    #Conservar el comportamiento actual de las actividades
+    actividades.registrar_resultado(actividad,puntos)
+    #calcular las estrellas segun la cantidad de preguntas
+    total_preguntas = actividad.preguntas.filter(activa=True).count()
+    
+    estrellas=estrellas_por_puntos(
+        puntos, 
+        total_preguntas or 1
+    )
+    
+    #Crear el registro o actualizarlo si consiguió más estrellas
+    registro,creado=RegistroPuntos.objects.get_or_create(
+        actividad=actividad,
+        defaults={'puntos':estrellas}
+    )
+    
+    if not creado and estrellas > registro.puntos:
+        registro.puntos = estrellas
+        registro.save(update_fields=['puntos'])
+    actualizar_recompensas()
 
 
 def resultado_partida(request, nivel_id):
@@ -371,6 +488,9 @@ def resultado_partida(request, nivel_id):
 # -- Tareas del tutor (lado de la niña) -------------------------------------
 
 def _actividad_publicada(actividad_id):
+    
+    actividades.activar_programadas()
+    
     return get_object_or_404(
         Actividad.objects.select_related('materia'),
         id=actividad_id,
@@ -392,11 +512,16 @@ def contestar_pregunta_actividad(request, actividad_id):
 
 def continuar_pregunta_actividad(request, actividad_id):
     actividad = _actividad_publicada(actividad_id)
+    
     return _continuar(
         request,
         _juego_actividad(actividad),
-        al_terminar=lambda puntos: actividades.registrar_resultado(actividad, puntos),
+        al_terminar=lambda puntos: _guardar_resultado_actividad(
+            actividad,
+            puntos
+        ),
     )
+        
 
 
 def resultado_actividad(request, actividad_id):
@@ -409,7 +534,8 @@ def resultado_actividad(request, actividad_id):
 
 def voz_pollito(request):
     texto = request.GET.get('texto', '').strip()
-    audio, texto_leido = voz.sintetizar_audio(texto)
+    idioma = request.GET.get('idioma', '').strip() or 'es-MX'
+    audio, texto_leido = voz.sintetizar_audio(texto, idioma=idioma)
 
     if not audio:
         # Sin audio: el navegador usará su propia voz con el texto ya
@@ -433,10 +559,14 @@ def voz_pollito(request):
 # ---------------------------------------------------------------------------
 
 def tutor(request):
+    
+    actividades.activar_programadas()
+    
     lista = (
         Actividad.objects
         .select_related('materia', 'nivel')
         .annotate(total=Count('preguntas'))
+        .order_by('-fecha_publicacion', '-creada')
     )
     for actividad in lista:
         actividades.revisar_si_se_interrumpio(actividad)
@@ -461,6 +591,7 @@ def nueva_actividad(request):
                 descripcion=datos.get('descripcion'),
                 dificultad=datos.get('dificultad', '').strip(),
                 cantidad=datos.get('cantidad_ejercicios'),
+                fecha_publicacion=datos.get('fecha_publicacion'),
             )
         except (Materia.DoesNotExist, ValueError):
             messages.error(request, 'Selecciona una materia.')
@@ -477,6 +608,7 @@ def nueva_actividad(request):
         'dificultades': Nivel.Dificultad.choices,
         'cantidades': range(1, 11),
         'datos': datos,
+        'fecha_minima': timezone.localdate().isoformat(),
     })
 
 
@@ -555,7 +687,120 @@ def accion_actividad(request, actividad_id):
     except actividades.ErrorActividad as error:
         messages.error(request, str(error))
     else:
-        if exito:
+        if accion == 'aprobar':
+            if actividad.estado == Actividad.Estado.PROGRAMADA:
+                messages.success(
+                    request,
+                    f'Tarea programada para el '
+                    f'{actividad.fecha_publicacion:%d/%m/%Y}.'
+                )
+            else:
+                messages.success(
+                    request,
+                    '¡Tarea publicada! Samari ya puede verla.'
+                )
+        elif exito:
             messages.success(request, exito)
-
+            
     return redirect('ver_actividad', actividad_id=actividad_id)
+
+def juegos(request):
+    recompensa = actualizar_recompensas()
+
+    return render(request, 'aprendizaje/juegos.html', {
+        'recompensa': recompensa,
+        'abrir_ping_pong': (
+            request.GET.get('abrir_ping_pong') == '1'
+        ),
+        'abrir_viborita': (
+            request.GET.get('abrir_viborita') == '1'
+        ),
+    })
+
+def jugar_ping_pong(request):
+    recompensa = actualizar_recompensas()
+
+    if recompensa.partidas_ping_pong <= 0:
+        messages.info(
+            request,
+            'Todavía no tienes partidas disponibles'
+            'Completa actividades para conseguir más.'
+        )
+        return redirect('juegos')
+
+    request.session['ping_pong_activo'] = True
+
+    return redirect(
+        f"{reverse('juegos')}?abrir_ping_pong=1"
+    )
+    
+@require_POST
+def finalizar_ping_pong(request):
+
+    if not request.session.get('ping_pong_activo'):
+        return JsonResponse({
+            'error': 'No existe una partida activa.'
+        }, status=400)
+
+    try:
+        recompensa = consumir_partida('ping_pong')
+
+    except ValueError as error:
+        return JsonResponse({
+            'error': str(error)
+        }, status=400)
+
+    request.session['ping_pong_activo'] = False
+
+    return JsonResponse({
+        'correcto': True,
+        'partidas_restantes': recompensa.partidas_ping_pong,
+        'mensaje': 'Terminaste tu partida'
+    })
+    
+#JUEGO VIBORITA
+def jugar_viborita(request):
+    recompensa=actualizar_recompensas()
+    
+    if recompensa.partidas_viborita<=0:
+        messages.info(
+            request,
+            'Todavia no tienes partidas de viborita'
+            'Completa actividades para conseguir más'
+        )
+        return redirect('juegos')
+    request.session['viborita_activo'] = True
+    return redirect(
+        f"{reverse('juegos')}?abrir_viborita=1"
+    )
+    
+@require_POST
+def finalizar_viborita(request):
+    if not request.session.get('viborita_activo'):
+        return JsonResponse({
+            'error': 'No existe una partida activa de Viborita.'
+        }, status=400)
+    try:
+        recompensa=consumir_partida('viborita')
+    except ValueError as error:
+        return JsonResponse({
+            'error':str(error)
+        },status=400)
+    
+    request.session['viborita_activo']=False
+    
+    return JsonResponse({
+        'correcto':True,
+        'partidas_restantes':recompensa.partidas_viborita,
+        'mensaje':'Terminaste tu partida de Viborita'
+    })
+    
+@require_POST
+def cancelar_viborita(request):
+
+    request.session['viborita_activo'] = False
+
+    return JsonResponse({
+        'correcto': True,
+        'mensaje': 'Partida cancelada.'
+    })  
