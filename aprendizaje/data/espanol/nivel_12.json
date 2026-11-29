@@ -1,0 +1,349 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N12-P001",
+      "enunciado": "Marta abrió su paraguas porque caían gotas del cielo. ¿Cómo estaba el clima?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Estaba lloviendo",
+      "palabras_clave": [],
+      "pista": "Piensa para qué se usa un paraguas.",
+      "explicacion": "Marta abrió el paraguas porque llovía.",
+      "opciones": [
+        {
+          "texto": "Estaba lloviendo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Hacía mucho sol",
+          "es_correcta": false
+        },
+        {
+          "texto": "Estaba nevando",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P002",
+      "enunciado": "Diego bostezó y se frotó los ojos. Eran las nueve de la noche. ¿Cómo se sentía Diego?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Tenía sueño",
+      "palabras_clave": [],
+      "pista": "Bostezar y frotarse los ojos pasa cuando estás cansado.",
+      "explicacion": "Diego bostezaba porque tenía sueño.",
+      "opciones": [
+        {
+          "texto": "Tenía hambre",
+          "es_correcta": false
+        },
+        {
+          "texto": "Tenía sueño",
+          "es_correcta": true
+        },
+        {
+          "texto": "Estaba enojado",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P003",
+      "enunciado": "Ana se puso su bata blanca y revisó a un perrito enfermo. ¿Cuál es el trabajo de Ana?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Es veterinaria",
+      "palabras_clave": [],
+      "pista": "Piensa quién cura a los animales.",
+      "explicacion": "Ana cura animales: es veterinaria.",
+      "opciones": [
+        {
+          "texto": "Es cocinera",
+          "es_correcta": false
+        },
+        {
+          "texto": "Es piloto",
+          "es_correcta": false
+        },
+        {
+          "texto": "Es veterinaria",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P004",
+      "enunciado": "Luis estaba feliz porque su equipo ganó el partido de futbol. ¿Por qué estaba feliz Luis?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Porque su equipo ganó",
+      "palabras_clave": [],
+      "pista": "Escucha lo que dice el cuento después de «porque».",
+      "explicacion": "Luis estaba feliz porque su equipo ganó.",
+      "opciones": [
+        {
+          "texto": "Porque su equipo ganó",
+          "es_correcta": true
+        },
+        {
+          "texto": "Porque llovió",
+          "es_correcta": false
+        },
+        {
+          "texto": "Porque perdió su gorra",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P005",
+      "enunciado": "En la mesa había un pastel con velas y muchos regalos. ¿Qué celebraban?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Un cumpleaños",
+      "palabras_clave": [],
+      "pista": "Piensa cuándo se apagan velas en un pastel.",
+      "explicacion": "El pastel con velas y los regalos son de un cumpleaños.",
+      "opciones": [
+        {
+          "texto": "Una boda",
+          "es_correcta": false
+        },
+        {
+          "texto": "Un cumpleaños",
+          "es_correcta": true
+        },
+        {
+          "texto": "Un examen",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P006",
+      "enunciado": "Paco guardó su chamarra, se puso shorts y fue a nadar. ¿Qué tiempo hacía?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Hacía calor",
+      "palabras_clave": [],
+      "pista": "Piensa cuándo nos ponemos shorts y vamos a nadar.",
+      "explicacion": "Paco se puso shorts y fue a nadar porque hacía calor.",
+      "opciones": [
+        {
+          "texto": "Hacía frío",
+          "es_correcta": false
+        },
+        {
+          "texto": "Estaba nevando",
+          "es_correcta": false
+        },
+        {
+          "texto": "Hacía calor",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P007",
+      "enunciado": "Rita olvidó su lonche en casa. Su amiga Julia compartió su sándwich con ella. ¿Cómo es Julia?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Generosa",
+      "palabras_clave": [],
+      "pista": "Piensa cómo llamamos a alguien que comparte lo que tiene.",
+      "explicacion": "Julia compartió su comida: es generosa.",
+      "opciones": [
+        {
+          "texto": "Generosa",
+          "es_correcta": true
+        },
+        {
+          "texto": "Enojona",
+          "es_correcta": false
+        },
+        {
+          "texto": "Dormilona",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P008",
+      "enunciado": "El niño se puso guantes, gorro y bufanda antes de salir. ¿Cómo estaba el día?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Hacía frío",
+      "palabras_clave": [],
+      "pista": "Los guantes y la bufanda nos protegen de algo.",
+      "explicacion": "Se abrigó con guantes, gorro y bufanda porque hacía frío.",
+      "opciones": [
+        {
+          "texto": "Hacía calor",
+          "es_correcta": false
+        },
+        {
+          "texto": "Hacía frío",
+          "es_correcta": true
+        },
+        {
+          "texto": "Había un arcoíris",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P009",
+      "enunciado": "Elena regó sus plantas, pero olvidó cerrar la llave. El jardín se llenó de charcos. ¿Qué pasó en el jardín?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Se llenó de charcos",
+      "palabras_clave": [],
+      "pista": "Escucha la última oración con atención.",
+      "explicacion": "Como la llave quedó abierta, el jardín se llenó de charcos.",
+      "opciones": [
+        {
+          "texto": "Se secó",
+          "es_correcta": false
+        },
+        {
+          "texto": "Salió el sol",
+          "es_correcta": false
+        },
+        {
+          "texto": "Se llenó de charcos",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P010",
+      "enunciado": "Iván practicó mucho la bicicleta. Al final pudo andar sin rueditas. ¿Qué aprendió Iván?",
+      "tipo": "multiple",
+      "respuesta_esperada": "A andar en bicicleta",
+      "palabras_clave": [],
+      "pista": "Piensa en qué practicó Iván todos los días.",
+      "explicacion": "Iván practicó mucho y aprendió a andar en bicicleta.",
+      "opciones": [
+        {
+          "texto": "A andar en bicicleta",
+          "es_correcta": true
+        },
+        {
+          "texto": "A nadar",
+          "es_correcta": false
+        },
+        {
+          "texto": "A cocinar",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P011",
+      "enunciado": "La familia se sentó a la mesa a las dos de la tarde. Mamá sirvió sopa y arroz. ¿Qué estaban haciendo?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Estaban comiendo",
+      "palabras_clave": [],
+      "pista": "Piensa para qué se sirve la sopa.",
+      "explicacion": "La familia se sentó a la mesa a comer sopa y arroz.",
+      "opciones": [
+        {
+          "texto": "Estaban durmiendo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Estaban comiendo",
+          "es_correcta": true
+        },
+        {
+          "texto": "Estaban jugando futbol",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P012",
+      "enunciado": "Nico vio que su planta tenía las hojas secas. Le puso agua y al otro día estaba verde. ¿Qué necesitaba la planta?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Agua",
+      "palabras_clave": [],
+      "pista": "Escucha qué le dio Nico a la planta.",
+      "explicacion": "La planta necesitaba agua; por eso se puso verde otra vez.",
+      "opciones": [
+        {
+          "texto": "Juguetes",
+          "es_correcta": false
+        },
+        {
+          "texto": "Una cobija",
+          "es_correcta": false
+        },
+        {
+          "texto": "Agua",
+          "es_correcta": true
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P013",
+      "enunciado": "El gallo cantó quiquiriquí y el sol empezó a salir. ¿Qué momento del día era?",
+      "tipo": "multiple",
+      "respuesta_esperada": "La mañana",
+      "palabras_clave": [],
+      "pista": "Piensa cuándo sale el sol.",
+      "explicacion": "El sol estaba saliendo: era la mañana.",
+      "opciones": [
+        {
+          "texto": "La mañana",
+          "es_correcta": true
+        },
+        {
+          "texto": "La noche",
+          "es_correcta": false
+        },
+        {
+          "texto": "La tarde",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P014",
+      "enunciado": "Clara se lavó las manos, se puso un mandil y sacó harina. ¿Qué va a hacer Clara?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Va a cocinar",
+      "palabras_clave": [],
+      "pista": "Piensa para qué se usa la harina.",
+      "explicacion": "Con mandil y harina, Clara va a cocinar algo rico.",
+      "opciones": [
+        {
+          "texto": "Va a dormir",
+          "es_correcta": false
+        },
+        {
+          "texto": "Va a cocinar",
+          "es_correcta": true
+        },
+        {
+          "texto": "Va a nadar",
+          "es_correcta": false
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-N12-P015",
+      "enunciado": "Tomás le dio de comer a su perro, lo peinó y lo sacó a pasear. ¿Cómo trata Tomás a su perro?",
+      "tipo": "multiple",
+      "respuesta_esperada": "Con mucho cariño",
+      "palabras_clave": [],
+      "pista": "Piensa en todo lo que Tomás hace por su perro.",
+      "explicacion": "Tomás cuida, peina y pasea a su perro: lo trata con mucho cariño.",
+      "opciones": [
+        {
+          "texto": "Con descuido",
+          "es_correcta": false
+        },
+        {
+          "texto": "Con enojo",
+          "es_correcta": false
+        },
+        {
+          "texto": "Con mucho cariño",
+          "es_correcta": true
+        }
+      ]
+    }
+  ]
+}
