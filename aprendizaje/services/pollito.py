@@ -41,6 +41,7 @@ FELICITACIONES = {
 PISTA_GENERAL = {
     'multiple': '¡Casi! Vuelve a mirar la pregunta con calma y elige otra vez.',
     'texto': '¡Casi! Vuelve a leer la pregunta con calma e inténtalo otra vez.',
+    'ordenar': '¡Casi! Escucha otra vez la historia y toca las imágenes en el orden en que pasan.',
 }
 
 _FELICITACION_INICIAL = re.compile(r'^\s*¡[^!]*!\s*')
@@ -102,6 +103,8 @@ def explicar(pregunta):
 
     if pregunta.tipo == 'texto':
         instruccion = f'Ahora escribe {respuesta} para seguir.'
+    elif pregunta.tipo == 'ordenar':
+        instruccion = 'Ahora toca las imágenes siguiendo los números 1, 2 y 3.'
     else:
         instruccion = 'Ahora toca la respuesta marcada para seguir.'
 
