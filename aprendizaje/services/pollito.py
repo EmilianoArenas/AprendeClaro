@@ -41,6 +41,7 @@ FELICITACIONES = {
 PISTA_GENERAL = {
     'multiple': '¡Casi! Vuelve a mirar la pregunta con calma y elige otra vez.',
     'texto': '¡Casi! Vuelve a leer la pregunta con calma e inténtalo otra vez.',
+    'pronunciacion': '¡Casi! Escucha cómo suena y dilo despacito con tu voz.',
 }
 
 _FELICITACION_INICIAL = re.compile(r'^\s*¡[^!]*!\s*')

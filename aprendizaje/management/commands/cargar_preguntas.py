@@ -24,7 +24,8 @@ TIPOS_VALIDOS = {
     'multiple',
     'texto',
     'ordenar',
-    'descripcion'
+    'descripcion',
+    'pronunciacion',
 }
 
 class Command(BaseCommand):
@@ -55,9 +56,9 @@ class Command(BaseCommand):
             'Debes especificar también --materia.'
         )
 
-        if numero_nivel and not 1 <= numero_nivel <= 12:
+        if numero_nivel and numero_nivel < 1:
             raise CommandError(
-                'El nivel debe estar entre 1 y 12.'
+                'El nivel debe ser mayor o igual a 1.'
             )
 
         data_dir = (

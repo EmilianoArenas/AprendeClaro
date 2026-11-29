@@ -1068,3 +1068,87 @@ header.barra {
         width: 100%;
     }
 }
+
+
+/* ---------------------------------------------------------------------------
+   Pronunciación con micrófono
+   --------------------------------------------------------------------------- */
+.pronunciacion-caja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--superficie);
+    border: 3px solid var(--borde);
+    border-radius: var(--radio);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.pronunciacion-objetivo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pronunciacion-palabra {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--espanol);
+    background: #F6F1FC;
+    padding: 8px 20px;
+    border-radius: 16px;
+    border: 2px solid #DFD0F5;
+}
+
+.boton-microfono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--espanol);
+    border: none;
+    border-radius: 999px;
+    box-shadow: var(--sombra-boton);
+    cursor: pointer;
+    transition: transform .12s ease, background .15s ease;
+}
+
+.boton-microfono:hover {
+    transform: translateY(-1px);
+}
+
+.boton-microfono--escuchando {
+    background: #E04F5F;
+    animation: pulso-microfono 1.1s infinite ease-in-out;
+}
+
+@keyframes pulso-microfono {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.pronunciacion-estado {
+    margin: 0;
+    min-height: 1.4em;
+    font-size: 1rem;
+    color: var(--texto-suave);
+}
+
+.pronunciacion-escuchado {
+    margin: 0;
+    padding: 10px 16px;
+    background: #FFF9EC;
+    border: 2px dashed var(--dorado);
+    border-radius: 14px;
+    font-size: 1.05rem;
+    color: var(--texto);
+}

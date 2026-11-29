@@ -118,6 +118,24 @@ otras palabras) y van de la más fácil a la más difícil dentro del nivel.
 niveles posteriores.
 """
 
+SYSTEM_LOCAL = """\
+Eres pedagogo de AprendeClaro para una niña mexicana de 6 años con TDAH. \
+Escribe preguntas claras en español de México, en tono cálido y sin castigos.
+
+Reglas estrictas:
+- Enunciado corto (<= 12 palabras), una sola instrucción, sin negaciones ("NO").
+- Si necesita apoyo visual (contar, animales, objetos), usa emojis (máx. 10 iguales).
+- Tipo "multiple": exactamente 3 opciones cortas (1-4 palabras o número), 1 correcta; \
+"respuesta_esperada" idéntico a la opción correcta.
+- Tipo "texto" (solo si el nivel lo permite): enunciado inicia con "Escribe el número que...", \
+"respuesta_esperada" es un número entero en dígitos, "opciones" es [].
+- "pista": 1 frase corta y cálida que ayuda a pensar sin dar la respuesta.
+- "explicacion": máx. 2 frases cortas que explican cómo llegar y dan la respuesta; \
+NO empieces felicitando ("¡Muy bien!", "¡Excelente!", etc.).
+- NUNCA uses en pista o explicación: "incorrecto", "mal", "error", "equivocaste", "fallaste".
+- Preguntas distintas entre sí, de más fácil a más difícil.
+"""
+
 REGLAS_MATERIA = {
     'matematicas': """\
 Reglas de Matemáticas:
@@ -421,6 +439,14 @@ def convertir_a_formato_archivo(preguntas, contexto):
     return resultado
 
 
+def _es_local(solicitar):
+    return solicitar is ia.solicitar_json and ia.proveedor() == 'local'
+
+
+def _system_para(solicitar):
+    return SYSTEM_LOCAL if _es_local(solicitar) else SYSTEM
+
+
 def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
                               max_intentos, al_reintentar, solicitar,
                               validar_extra=None):
@@ -429,11 +455,12 @@ def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
     que los corrija (hasta ``max_intentos`` veces).
     """
     esquema = esquema_para(materia_slug)
+    system = _system_para(solicitar)
     mensajes = [{'role': 'user', 'content': prompt}]
     errores = []
 
     for intento in range(1, max_intentos + 1):
-        datos, contenido = solicitar(SYSTEM, mensajes, esquema)
+        datos, contenido = solicitar(system, mensajes, esquema)
         preguntas = datos.get('preguntas', [])
         errores = validar(preguntas, materia_slug, total=total, max_texto=max_texto)
         if not errores and validar_extra:
@@ -480,6 +507,7 @@ def generar_nivel(contexto, max_intentos=3, al_reintentar=None,
 # ---------------------------------------------------------------------------
 
 MAX_PREGUNTAS_ACTIVIDAD = 10
+TAMANO_LOTE_LOCAL = 3
 
 
 @dataclass
@@ -534,6 +562,14 @@ def construir_prompt_actividad(contexto):
 
 def generar_actividad(contexto, max_intentos=3, al_reintentar=None,
                       solicitar=ia.solicitar_json):
+    if _es_local(solicitar) and contexto.cantidad > TAMANO_LOTE_LOCAL:
+        return _generar_actividad_por_lotes(
+            contexto,
+            max_intentos=max_intentos,
+            al_reintentar=al_reintentar,
+            solicitar=solicitar,
+        )
+
     preguntas = _generar_con_correcciones(
         construir_prompt_actividad(contexto),
         contexto.materia_slug,
@@ -544,6 +580,62 @@ def generar_actividad(contexto, max_intentos=3, al_reintentar=None,
         solicitar=solicitar,
     )
     return [limpiar_pregunta(p) for p in preguntas]
+
+
+def _generar_actividad_por_lotes(contexto, max_intentos, al_reintentar, solicitar):
+    """
+    Para modelos locales ligeros, divide tareas largas en lotes pequeños
+    (máx. TAMANO_LOTE_LOCAL preguntas) evitando repetir enunciados previos.
+    """
+    acumuladas = []
+    vistos = set()
+    restantes = contexto.cantidad
+    max_texto_restante = max_texto_actividad(contexto.materia_slug, contexto.cantidad)
+
+    while restantes > 0:
+        lote = min(TAMANO_LOTE_LOCAL, restantes)
+        max_texto_lote = min(max_texto_restante, max_texto_actividad(contexto.materia_slug, lote))
+
+        subcontexto = ContextoActividad(
+            materia_slug=contexto.materia_slug,
+            materia_nombre=contexto.materia_nombre,
+            titulo_nivel=contexto.titulo_nivel,
+            dificultad=contexto.dificultad,
+            tema=contexto.tema,
+            descripcion=contexto.descripcion,
+            cantidad=lote,
+        )
+        prompt = construir_prompt_actividad(subcontexto)
+        if acumuladas:
+            previos = '\n'.join(f'- {p["enunciado"]}' for p in acumuladas)
+            prompt += f'\n\nPreguntas ya generadas (no las repitas):\n{previos}'
+
+        def sin_repetidas(preguntas):
+            errores = []
+            for idx, p in enumerate(preguntas, start=1):
+                if _clave_texto(p.get('enunciado', '')) in vistos:
+                    errores.append(f'Pregunta {idx}: repite una pregunta ya generada.')
+            return errores
+
+        nuevas = _generar_con_correcciones(
+            prompt,
+            contexto.materia_slug,
+            total=lote,
+            max_texto=max_texto_lote,
+            max_intentos=max_intentos,
+            al_reintentar=al_reintentar,
+            solicitar=solicitar,
+            validar_extra=sin_repetidas if vistos else None,
+        )
+        for p in nuevas:
+            limpia = limpiar_pregunta(p)
+            acumuladas.append(limpia)
+            vistos.add(_clave_texto(limpia['enunciado']))
+            if limpia['tipo'] == 'texto' and max_texto_restante > 0:
+                max_texto_restante -= 1
+        restantes -= lote
+
+    return acumuladas
 
 
 def generar_reemplazo(contexto, existentes, reemplazar, max_intentos=3,

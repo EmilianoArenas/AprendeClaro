@@ -903,4 +903,6 @@
             });
         }, 400);
     });
+
+    window.detenerAudioPollito = detenerAudioPollito;
 })();

@@ -110,6 +110,7 @@ class Pregunta(models.Model):
         TEXTO_CORTO = 'texto', 'Respuesta escrita'
         ORDENAR = 'ordenar', 'Ordenar secuencia'
         DESCRIPCION = 'descripcion', 'Describir imagen'
+        PRONUNCIACION = 'pronunciacion', 'Pronunciación'
         
     codigo = models.CharField(
         max_length=100,

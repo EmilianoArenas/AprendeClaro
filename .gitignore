@@ -22,3 +22,6 @@ aprendizaje/data/tutor/actividades.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Estáticos recolectados para producción
+staticfiles/

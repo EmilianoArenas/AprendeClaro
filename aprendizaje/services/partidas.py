@@ -6,6 +6,7 @@ from aprendizaje.services.ejercicios import (
     seleccionar_preguntas,
     preparar_pregunta,
     respuesta_escrita_correcta,
+    respuesta_pronunciacion_correcta,
 )
 
 TOTAL_PREGUNTAS = 6
@@ -186,6 +187,17 @@ def responder_pregunta(request, nivel, opcion_id=None, respuesta=None):
         correcta = respuesta_escrita_correcta(
             respuesta,
             pregunta.respuesta_esperada
+        )
+
+    elif pregunta.tipo == 'pronunciacion':
+
+        if respuesta is None or not respuesta.strip():
+            return {'error': 'Toca el micrófono y di la palabra en voz alta.'}
+
+        correcta = respuesta_pronunciacion_correcta(
+            respuesta,
+            pregunta.respuesta_esperada,
+            pregunta.palabras_clave,
         )
 
     else:

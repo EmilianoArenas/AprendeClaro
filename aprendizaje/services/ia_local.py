@@ -22,7 +22,8 @@ from aprendizaje.services.ia import ErrorIA
 
 URL_POR_DEFECTO = 'http://localhost:11434'
 TIEMPO_MAXIMO_POR_DEFECTO = 300  # segundos; un modelo local puede ser lento
-TEMPERATURA = 0.7
+TEMPERATURA_POR_DEFECTO = 0.5
+NUM_CTX_POR_DEFECTO = 2048
 
 # Algunos modelos de razonamiento (p. ej. DeepSeek-R1) escriben su
 # "pensamiento" antes de la respuesta.
@@ -42,6 +43,25 @@ def tiempo_maximo():
         return int(os.environ.get('OLLAMA_TIEMPO_MAXIMO', '') or TIEMPO_MAXIMO_POR_DEFECTO)
     except ValueError:
         return TIEMPO_MAXIMO_POR_DEFECTO
+
+
+def num_ctx():
+    try:
+        return int(os.environ.get('OLLAMA_NUM_CTX', '') or NUM_CTX_POR_DEFECTO)
+    except ValueError:
+        return NUM_CTX_POR_DEFECTO
+
+
+def temperatura():
+    try:
+        return float(os.environ.get('OLLAMA_TEMPERATURA', '') or TEMPERATURA_POR_DEFECTO)
+    except ValueError:
+        return TEMPERATURA_POR_DEFECTO
+
+
+def _headers():
+    clave = os.environ.get('OLLAMA_API_KEY', '').strip()
+    return {'Authorization': f'Bearer {clave}'} if clave else {}
 
 
 def _exigir_modelo():
@@ -103,11 +123,19 @@ def solicitar_json(system, mensajes, esquema, esfuerzo='high'):
         'format': esquema,          # salida estructurada con el mismo esquema JSON
         'stream': False,
         'keep_alive': '10m',        # deja el modelo cargado entre reintentos
-        'options': {'temperature': TEMPERATURA},
+        'options': {
+            'temperature': temperatura(),
+            'num_ctx': num_ctx(),
+        },
     }
 
     try:
-        respuesta = requests.post(f'{url()}/api/chat', json=cuerpo, timeout=tiempo_maximo())
+        respuesta = requests.post(
+            f'{url()}/api/chat',
+            json=cuerpo,
+            headers=_headers(),
+            timeout=tiempo_maximo(),
+        )
     except requests.Timeout as error:
         raise ErrorIA(
             f'El modelo local tardó más de {tiempo_maximo()} segundos. Prueba '
@@ -159,7 +187,7 @@ def diagnostico():
     Devuelve (ok, mensaje). Lo usa el comando "probar_ia".
     """
     try:
-        respuesta = requests.get(f'{url()}/api/tags', timeout=5)
+        respuesta = requests.get(f'{url()}/api/tags', headers=_headers(), timeout=5)
         respuesta.raise_for_status()
     except requests.RequestException:
         return False, str(_sin_conexion())

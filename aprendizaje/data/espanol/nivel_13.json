@@ -1,0 +1,154 @@
+{
+  "preguntas": [
+    {
+      "codigo": "ESP-N13-P001",
+      "enunciado": "Di en voz alta: sol ☀️",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "sol",
+      "palabras_clave": ["sol", "el sol"],
+      "pista": "Escucha cómo suena y dilo despacito: sss-o-l.",
+      "explicacion": "Se dice «sol». ¡Intenta decirlo fuerte y claro!",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P002",
+      "enunciado": "Di en voz alta: oso 🐻",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "oso",
+      "palabras_clave": ["oso", "el oso", "un oso"],
+      "pista": "Empieza y termina con la letra o: o-so.",
+      "explicacion": "Se dice «oso». ¡Vamos a decirlo juntos: o-so!",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P003",
+      "enunciado": "Di en voz alta: luna 🌙",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "luna",
+      "palabras_clave": ["luna", "la luna"],
+      "pista": "Sepáralo en dos partes: lu - na.",
+      "explicacion": "Se dice «luna». Pon la lengua arriba para decir lu-na.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P004",
+      "enunciado": "Di en voz alta: casa 🏠",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "casa",
+      "palabras_clave": ["casa", "la casa", "kasa"],
+      "pista": "Son dos sílabas cortitas: ca - sa.",
+      "explicacion": "Se dice «casa». Dilo despacio: ca-sa.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P005",
+      "enunciado": "Di en voz alta: gato 🐱",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "gato",
+      "palabras_clave": ["gato", "el gato", "un gato"],
+      "pista": "Empieza suave con la garganta: ga - to.",
+      "explicacion": "Se dice «gato». Repite conmigo: ga-to.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P006",
+      "enunciado": "Di en voz alta: pelota ⚽",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "pelota",
+      "palabras_clave": ["pelota", "la pelota"],
+      "pista": "Tiene tres sílabas: pe - lo - ta.",
+      "explicacion": "Se dice «pelota». Dilo por partes: pe-lo-ta.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P007",
+      "enunciado": "Di en voz alta: manzana 🍎",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "manzana",
+      "palabras_clave": ["manzana", "la manzana", "mansana"],
+      "pista": "Suena así: man - za - na.",
+      "explicacion": "Se dice «manzana». Pronuncia cada parte: man-za-na.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P008",
+      "enunciado": "Di en voz alta: conejo 🐰",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "conejo",
+      "palabras_clave": ["conejo", "el conejo"],
+      "pista": "Sepáralo despacito: co - ne - jo.",
+      "explicacion": "Se dice «conejo». Suena muy claro si dices co-ne-jo.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P009",
+      "enunciado": "Di en voz alta: mariposa 🦋",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "mariposa",
+      "palabras_clave": ["mariposa", "la mariposa"],
+      "pista": "Es una palabra larga: ma - ri - po - sa.",
+      "explicacion": "Se dice «mariposa». Dilo con calma: ma-ri-po-sa.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P010",
+      "enunciado": "Di en voz alta: elefante 🐘",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "elefante",
+      "palabras_clave": ["elefante", "el elefante"],
+      "pista": "Cuatro pasitos: e - le - fan - te.",
+      "explicacion": "Se dice «elefante». Vamos por partes: e-le-fan-te.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P011",
+      "enunciado": "Di en voz alta: estrella ⭐",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "estrella",
+      "palabras_clave": ["estrella", "la estrella", "estreya"],
+      "pista": "Fíjate en la parte del medio: es - tre - lla.",
+      "explicacion": "Se dice «estrella». Dilo despacito: es-tre-lla.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P012",
+      "enunciado": "Di en voz alta: perro 🐶",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "perro",
+      "palabras_clave": ["perro", "el perro"],
+      "pista": "Haz vibrar fuerte la r: pe - rro.",
+      "explicacion": "Se dice «perro» con la r fuerte: pe-rro.",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P013",
+      "enunciado": "Di en voz alta: El sol brilla ☀️",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "El sol brilla",
+      "palabras_clave": ["el sol brilla", "sol brilla"],
+      "pista": "Son tres palabras cortitas: El - sol - brilla.",
+      "explicacion": "La frase completa es «El sol brilla».",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P014",
+      "enunciado": "Di en voz alta: La luna es blanca 🌙",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "La luna es blanca",
+      "palabras_clave": ["la luna es blanca", "luna blanca"],
+      "pista": "Léelo con calma palabra por palabra.",
+      "explicacion": "La frase completa es «La luna es blanca».",
+      "opciones": []
+    },
+    {
+      "codigo": "ESP-N13-P015",
+      "enunciado": "Di en voz alta: Me gusta leer 📚",
+      "tipo": "pronunciacion",
+      "respuesta_esperada": "Me gusta leer",
+      "palabras_clave": ["me gusta leer", "gusta leer"],
+      "pista": "Dilo con alegría: Me - gusta - leer.",
+      "explicacion": "La frase completa es «Me gusta leer».",
+      "opciones": []
+    }
+  ]
+}

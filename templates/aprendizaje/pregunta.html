@@ -174,14 +174,134 @@
                         </div>
                     </div>
 
+                {% elif pregunta.tipo == 'pronunciacion' %}
+
+                    <div class="pronunciacion-caja" id="pronunciacion-caja">
+                        <div class="pronunciacion-objetivo">
+                            <span class="pronunciacion-palabra">{{ pregunta.respuesta_esperada }}</span>
+                        </div>
+
+                        <button type="button"
+                                id="boton-microfono"
+                                class="boton-microfono"
+                                aria-label="Tocar para hablar por micrófono">
+                            🎙️ Toca y di la palabra
+                        </button>
+
+                        <p id="pronunciacion-estado" class="pronunciacion-estado" role="status">
+                            Toca el botón y dilo en voz alta.
+                        </p>
+
+                        <p id="pronunciacion-escuchado" class="pronunciacion-escuchado" hidden></p>
+
+                        <input type="hidden" id="respuesta-voz" name="respuesta" value="" required>
+                    </div>
+
                 {% endif %}
 
-                <div class="acciones">
-                    <button type="submit" class="boton boton--azul boton--ancho">
+                <div class="acciones" id="acciones-comprobar">
+                    <button type="submit" id="boton-comprobar" class="boton boton--azul boton--ancho">
                         Comprobar
                     </button>
                 </div>
             </form>
+
+            {% if pregunta.tipo == 'pronunciacion' %}
+            <script>
+                (function () {
+                    var botonMic = document.getElementById('boton-microfono');
+                    var estado = document.getElementById('pronunciacion-estado');
+                    var escuchado = document.getElementById('pronunciacion-escuchado');
+                    var inputVoz = document.getElementById('respuesta-voz');
+                    var acciones = document.getElementById('acciones-comprobar');
+                    var form = botonMic ? botonMic.closest('form') : null;
+
+                    if (!botonMic || !inputVoz) return;
+
+                    var Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    if (!Reconocimiento) {
+                        botonMic.hidden = true;
+                        estado.textContent = 'Tu navegador no soporta micrófono aquí. Prueba en Chrome o Edge, o escribe la palabra:';
+                        inputVoz.type = 'text';
+                        inputVoz.className = 'respuesta-escrita';
+                        inputVoz.placeholder = 'Escribe la palabra';
+                        return;
+                    }
+
+                    if (acciones) {
+                        acciones.hidden = true;
+                    }
+
+                    var rec = new Reconocimiento();
+                    rec.lang = 'es-MX';
+                    rec.interimResults = true;
+                    rec.maxAlternatives = 3;
+                    var escuchando = false;
+                    var enviando = false;
+
+                    function fijarEscuchando(activo) {
+                        escuchando = activo;
+                        botonMic.classList.toggle('boton-microfono--escuchando', activo);
+                        botonMic.textContent = activo ? '🛑 Escuchando...' : '🎙️ Toca y di la palabra';
+                    }
+
+                    botonMic.addEventListener('click', function () {
+                        if (enviando) return;
+                        if (escuchando) {
+                            rec.stop();
+                            return;
+                        }
+                        if (typeof window.detenerAudioPollito === 'function') {
+                            window.detenerAudioPollito();
+                        }
+                        inputVoz.value = '';
+                        escuchado.hidden = true;
+                        estado.textContent = 'Te escucho... ¡habla ahora!';
+                        fijarEscuchando(true);
+                        try {
+                            rec.start();
+                        } catch (e) {
+                            fijarEscuchando(false);
+                        }
+                    });
+
+                    rec.onresult = function (evento) {
+                        var texto = '';
+                        for (var i = evento.resultIndex; i < evento.results.length; i++) {
+                            texto += evento.results[i][0].transcript;
+                        }
+                        texto = texto.trim();
+                        if (texto) {
+                            inputVoz.value = texto;
+                            escuchado.textContent = 'Escuché: «' + texto + '»';
+                            escuchado.hidden = false;
+                        }
+                    };
+
+                    rec.onerror = function (evento) {
+                        fijarEscuchando(false);
+                        if (evento.error === 'not-allowed' || evento.error === 'service-not-allowed') {
+                            estado.textContent = 'Permite usar el micrófono en tu navegador para poder escucharte.';
+                        } else if (evento.error === 'no-speech') {
+                            estado.textContent = 'No escuché nada. Toca el botón e inténtalo otra vez.';
+                        } else {
+                            estado.textContent = 'No pude escucharte bien. Inténtalo de nuevo.';
+                        }
+                    };
+
+                    rec.onend = function () {
+                        fijarEscuchando(false);
+                        if (inputVoz.value.trim() && form && !enviando) {
+                            enviando = true;
+                            estado.textContent = '¡Listo! Revisando...';
+                            setTimeout(function () {
+                                form.submit();
+                            }, 550);
+                        }
+                    };
+                })();
+            </script>
+            {% endif %}
 
         {% endif %}
     </section>

@@ -1,4 +1,7 @@
 import random
+import re
+import unicodedata
+from difflib import SequenceMatcher
 
 from aprendizaje.models import Pregunta, OpcionRespuesta
 
@@ -76,7 +79,7 @@ def preparar_pregunta(pregunta, semilla=None):
     Prepara los datos que podrá visualizar la niña.
     """
 
-    return {
+    datos = {
         'id': pregunta.id,
         'codigo': pregunta.codigo,
         'enunciado': pregunta.enunciado,
@@ -88,6 +91,61 @@ def preparar_pregunta(pregunta, semilla=None):
         ),
         'opciones': preparar_opciones(pregunta, semilla)
     }
+
+    if pregunta.tipo == 'pronunciacion':
+        datos['respuesta_esperada'] = pregunta.respuesta_esperada
+
+    return datos
+
+
+def _normalizar_voz(texto):
+    texto = unicodedata.normalize('NFKD', str(texto or '').casefold())
+    texto = ''.join(c for c in texto if not unicodedata.combining(c))
+    return ' '.join(re.findall(r'[a-zñ0-9]+', texto))
+
+
+def _fonetico_es(texto):
+    """Normaliza equivalencias fonéticas comunes en español de México."""
+    t = _normalizar_voz(texto)
+    t = t.replace('v', 'b').replace('z', 's').replace('ll', 'y')
+    t = re.sub(r'c([ei])', r's\1', t)
+    t = t.replace('qu', 'k').replace('h', '')
+    return t
+
+
+def respuesta_pronunciacion_correcta(respuesta, esperada, palabras_clave=None):
+    """
+    Evalúa si lo reconocido por el micrófono coincide con la palabra o frase
+    esperada, tolerando variaciones fonéticas y frases de apoyo ("es ...").
+    """
+    dicho = _normalizar_voz(respuesta)
+    objetivo = _normalizar_voz(esperada)
+
+    if not dicho or not objetivo:
+        return False
+
+    candidatos = [objetivo]
+    for extra in (palabras_clave or []):
+        norm = _normalizar_voz(extra)
+        if norm:
+            candidatos.append(norm)
+
+    dicho_fon = _fonetico_es(dicho)
+
+    for candidato in candidatos:
+        if dicho == candidato or candidato in dicho.split():
+            return True
+        if len(candidato.split()) > 1 and candidato in dicho:
+            return True
+
+        cand_fon = _fonetico_es(candidato)
+        if dicho_fon == cand_fon or (cand_fon and cand_fon in dicho_fon):
+            return True
+
+        if SequenceMatcher(None, dicho_fon, cand_fon).ratio() >= 0.78:
+            return True
+
+    return False
 
 
 def respuesta_escrita_correcta(respuesta, esperada):

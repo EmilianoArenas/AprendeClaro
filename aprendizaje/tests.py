@@ -1169,3 +1169,60 @@ class TareasDelTutorTests(TestCase):
 
         self.assertContains(pagina, 'se interrumpió')
         self.assertContains(pagina, 'Volver a intentar')
+
+
+class PronunciacionTests(TestCase):
+    def setUp(self):
+        self.materia = Materia.objects.create(nombre='Español')
+        self.nivel = Nivel.objects.create(
+            materia=self.materia,
+            numero=13,
+            dificultad=Nivel.Dificultad.AVANZADO,
+            titulo='Pronunciación',
+        )
+        for i in range(1, 7):
+            Pregunta.objects.create(
+                codigo=f'ESP-N13-P00{i}',
+                nivel=self.nivel,
+                enunciado='Di en voz alta: manzana 🍎' if i == 1 else f'Di en voz alta: sol {i}',
+                tipo=Pregunta.Tipo.PRONUNCIACION,
+                respuesta_esperada='manzana' if i == 1 else f'sol',
+                palabras_clave=['manzana', 'la manzana'] if i == 1 else ['sol'],
+                pista='Sepáralo en sílabas: man - za - na.',
+                explicacion='Se dice «manzana».',
+            )
+
+    def test_evaluacion_pronunciacion_tolera_variaciones_y_rechaza_otra_palabra(self):
+        from aprendizaje.services.ejercicios import respuesta_pronunciacion_correcta
+
+        self.assertTrue(respuesta_pronunciacion_correcta('manzana', 'manzana'))
+        self.assertTrue(respuesta_pronunciacion_correcta('¡La manzana!', 'manzana'))
+        self.assertTrue(respuesta_pronunciacion_correcta('mansana', 'manzana'))
+        self.assertTrue(respuesta_pronunciacion_correcta('estreya', 'estrella'))
+        self.assertFalse(respuesta_pronunciacion_correcta('elefante', 'manzana'))
+        self.assertFalse(respuesta_pronunciacion_correcta('', 'manzana'))
+
+    def test_partida_pronunciacion_renderiza_microfono_y_evalua_respuesta(self):
+        self.client.get(reverse('iniciar_nivel', args=[self.nivel.id]))
+        pagina = self.client.get(reverse('mostrar_pregunta', args=[self.nivel.id]))
+        self.assertEqual(pagina.status_code, 200)
+        self.assertContains(pagina, 'id="boton-microfono"')
+        self.assertContains(pagina, 'SpeechRecognition')
+
+        clave = f'partida_{self.nivel.id}'
+        partida = self.client.session[clave]
+        pregunta = Pregunta.objects.get(id=partida['preguntas'][partida['indice']])
+
+        resp_error = self.client.post(
+            reverse('contestar_pregunta', args=[self.nivel.id]),
+            {'indice': partida['indice'], 'respuesta': 'otra palabra'},
+        )
+        self.assertEqual(resp_error.status_code, 302)
+        self.assertEqual(self.client.session[clave]['retro']['estado'], pollito.PISTA)
+
+        resp_ok = self.client.post(
+            reverse('contestar_pregunta', args=[self.nivel.id]),
+            {'indice': partida['indice'], 'respuesta': pregunta.respuesta_esperada},
+        )
+        self.assertEqual(resp_ok.status_code, 302)
+        self.assertEqual(self.client.session[clave]['retro']['estado'], pollito.CORRECTA)
