@@ -121,6 +121,12 @@ def obtener_pregunta_actual(request, nivel):
     if estado == pollito.EXPLICACION:
         if pregunta.tipo == 'texto':
             datos['respuesta_guia'] = pregunta.respuesta_esperada.strip()
+        elif pregunta.tipo == 'ordenar':
+            datos['orden_guia'] = list(
+                pregunta.opciones
+                .order_by('orden_correcto')
+                .values_list('id', flat=True)
+            )
         else:
             correcta_id = (
                 pregunta.opciones
@@ -199,6 +205,27 @@ def responder_pregunta(request, nivel, opcion_id=None, respuesta=None):
             pregunta.respuesta_esperada,
             pregunta.palabras_clave,
         )
+
+    elif pregunta.tipo == 'ordenar':
+
+        if not respuesta or not respuesta.strip():
+            return {'error': 'Toca las 3 imágenes en el orden de la historia'}
+
+        try:
+            ids_usuario = [int(x) for x in respuesta.split(',') if x.strip()]
+        except ValueError:
+            return {'error': 'El orden seleccionado no es válido'}
+
+        ids_correctos = list(
+            pregunta.opciones
+            .order_by('orden_correcto')
+            .values_list('id', flat=True)
+        )
+
+        if len(ids_usuario) != len(ids_correctos):
+            return {'error': 'Acomoda las 3 imágenes antes de comprobar'}
+
+        correcta = (ids_usuario == ids_correctos)
 
     else:
         return {'error': 'Este tipo de pregunta todavía no está implementado'}
