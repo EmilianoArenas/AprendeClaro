@@ -2,330 +2,330 @@
   "preguntas": [
     {
       "codigo": "ESP-N09-P001",
-      "enunciado": "Lola es una gata blanca. Le gusta dormir junto a la ventana. ¿De qué color es Lola?",
+      "enunciado": "Marta abrió su paraguas porque caían gotas del cielo. ¿Cómo estaba el clima?",
       "tipo": "multiple",
-      "respuesta_esperada": "Blanca",
-      "pista": "Vuelve a escuchar la primera oración del cuento.",
-      "explicacion": "El cuento dice que Lola es una gata blanca.",
+      "respuesta_esperada": "Estaba lloviendo",
+      "pista": "Piensa para qué se usa un paraguas.",
+      "explicacion": "Marta abrió el paraguas porque llovía.",
       "opciones": [
         {
-          "texto": "Blanca",
+          "texto": "Estaba lloviendo",
           "es_correcta": true
         },
         {
-          "texto": "Negra",
+          "texto": "Hacía mucho sol",
           "es_correcta": false
         },
         {
-          "texto": "Café",
+          "texto": "Estaba nevando",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P002",
-      "enunciado": "Beto tiene un perro llamado Max. Max corre por el parque. ¿Cómo se llama el perro?",
+      "enunciado": "Diego bostezó y se frotó los ojos. Eran las nueve de la noche. ¿Cómo se sentía Diego?",
       "tipo": "multiple",
-      "respuesta_esperada": "Max",
-      "pista": "Fíjate en el nombre del perro, no en el del niño.",
-      "explicacion": "El perro de Beto se llama Max.",
+      "respuesta_esperada": "Tenía sueño",
+      "pista": "Bostezar y frotarse los ojos pasa cuando estás cansado.",
+      "explicacion": "Diego bostezaba porque tenía sueño.",
       "opciones": [
         {
-          "texto": "Beto",
+          "texto": "Tenía hambre",
           "es_correcta": false
         },
         {
-          "texto": "Max",
+          "texto": "Tenía sueño",
           "es_correcta": true
         },
         {
-          "texto": "Lola",
+          "texto": "Estaba enojado",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P003",
-      "enunciado": "Un pajarito hizo su nido en un árbol. Puso tres huevos azules. ¿Cuántos huevos puso?",
+      "enunciado": "Ana se puso su bata blanca y revisó a un perrito enfermo. ¿Cuál es el trabajo de Ana?",
       "tipo": "multiple",
-      "respuesta_esperada": "Tres",
-      "pista": "Escucha la segunda oración con atención.",
-      "explicacion": "El cuento dice que el pajarito puso tres huevos azules.",
+      "respuesta_esperada": "Es veterinaria",
+      "pista": "Piensa quién cura a los animales.",
+      "explicacion": "Ana cura animales: es veterinaria.",
       "opciones": [
         {
-          "texto": "Dos",
+          "texto": "Es cocinera",
           "es_correcta": false
         },
         {
-          "texto": "Cinco",
+          "texto": "Es piloto",
           "es_correcta": false
         },
         {
-          "texto": "Tres",
+          "texto": "Es veterinaria",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P004",
-      "enunciado": "Sara fue a la playa con su abuelo. Juntos hicieron un castillo de arena. ¿Con quién fue Sara?",
+      "enunciado": "Luis estaba feliz porque su equipo ganó el partido de futbol. ¿Por qué estaba feliz Luis?",
       "tipo": "multiple",
-      "respuesta_esperada": "Con su abuelo",
-      "pista": "Escucha la primera oración: ahí dice quién la acompañó.",
-      "explicacion": "Sara fue a la playa con su abuelo.",
+      "respuesta_esperada": "Porque su equipo ganó",
+      "pista": "Escucha lo que dice el cuento después de «porque».",
+      "explicacion": "Luis estaba feliz porque su equipo ganó.",
       "opciones": [
         {
-          "texto": "Con su abuelo",
+          "texto": "Porque su equipo ganó",
           "es_correcta": true
         },
         {
-          "texto": "Con su maestra",
+          "texto": "Porque llovió",
           "es_correcta": false
         },
         {
-          "texto": "Con su perro",
+          "texto": "Porque perdió su gorra",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P005",
-      "enunciado": "El conejo Pipo tenía hambre. Buscó en el huerto y encontró una zanahoria. ¿Qué encontró Pipo?",
+      "enunciado": "En la mesa había un pastel con velas y muchos regalos. ¿Qué celebraban?",
       "tipo": "multiple",
-      "respuesta_esperada": "Una zanahoria",
-      "pista": "Piensa en la comida favorita de los conejos.",
-      "explicacion": "Pipo encontró una zanahoria en el huerto.",
+      "respuesta_esperada": "Un cumpleaños",
+      "pista": "Piensa cuándo se apagan velas en un pastel.",
+      "explicacion": "El pastel con velas y los regalos son de un cumpleaños.",
       "opciones": [
         {
-          "texto": "Una manzana",
+          "texto": "Una boda",
           "es_correcta": false
         },
         {
-          "texto": "Una zanahoria",
+          "texto": "Un cumpleaños",
           "es_correcta": true
         },
         {
-          "texto": "Una pelota",
+          "texto": "Un examen",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P006",
-      "enunciado": "Hoy llovió mucho. Mateo se puso sus botas y saltó en los charcos. ¿Qué se puso Mateo?",
+      "enunciado": "Paco guardó su chamarra, se puso shorts y fue a nadar. ¿Qué tiempo hacía?",
       "tipo": "multiple",
-      "respuesta_esperada": "Sus botas",
-      "pista": "Para saltar en los charcos, necesita algo en los pies.",
-      "explicacion": "Mateo se puso sus botas para saltar en los charcos.",
+      "respuesta_esperada": "Hacía calor",
+      "pista": "Piensa cuándo nos ponemos shorts y vamos a nadar.",
+      "explicacion": "Paco se puso shorts y fue a nadar porque hacía calor.",
       "opciones": [
         {
-          "texto": "Sus sandalias",
+          "texto": "Hacía frío",
           "es_correcta": false
         },
         {
-          "texto": "Su gorra",
+          "texto": "Estaba nevando",
           "es_correcta": false
         },
         {
-          "texto": "Sus botas",
+          "texto": "Hacía calor",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P007",
-      "enunciado": "La tortuga Tita camina despacio. Un día ganó una carrera porque nunca se detuvo. ¿Cómo camina Tita?",
+      "enunciado": "Rita olvidó su lonche en casa. Su amiga Julia compartió su sándwich con ella. ¿Cómo es Julia?",
       "tipo": "multiple",
-      "respuesta_esperada": "Despacio",
-      "pista": "Piensa cómo caminan las tortugas.",
-      "explicacion": "El cuento dice que Tita camina despacio.",
+      "respuesta_esperada": "Generosa",
+      "pista": "Piensa cómo llamamos a alguien que comparte lo que tiene.",
+      "explicacion": "Julia compartió su comida: es generosa.",
       "opciones": [
         {
-          "texto": "Despacio",
+          "texto": "Generosa",
           "es_correcta": true
         },
         {
-          "texto": "Muy rápido",
+          "texto": "Enojona",
           "es_correcta": false
         },
         {
-          "texto": "Saltando",
+          "texto": "Dormilona",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P008",
-      "enunciado": "Valeria plantó una semilla. La regó todos los días y nació una flor roja. ¿De qué color fue la flor?",
+      "enunciado": "El niño se puso guantes, gorro y bufanda antes de salir. ¿Cómo estaba el día?",
       "tipo": "multiple",
-      "respuesta_esperada": "Roja",
-      "pista": "Escucha el final del cuento.",
-      "explicacion": "De la semilla nació una flor roja.",
+      "respuesta_esperada": "Hacía frío",
+      "pista": "Los guantes y la bufanda nos protegen de algo.",
+      "explicacion": "Se abrigó con guantes, gorro y bufanda porque hacía frío.",
       "opciones": [
         {
-          "texto": "Azul",
+          "texto": "Hacía calor",
           "es_correcta": false
         },
         {
-          "texto": "Roja",
+          "texto": "Hacía frío",
           "es_correcta": true
         },
         {
-          "texto": "Amarilla",
+          "texto": "Había un arcoíris",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P009",
-      "enunciado": "El oso Bruno tenía frío. Se metió a su cueva y durmió todo el invierno. ¿Dónde durmió Bruno?",
+      "enunciado": "Elena regó sus plantas, pero olvidó cerrar la llave. El jardín se llenó de charcos. ¿Qué pasó en el jardín?",
       "tipo": "multiple",
-      "respuesta_esperada": "En su cueva",
-      "pista": "Los osos tienen una casa de piedra en el bosque.",
-      "explicacion": "Bruno durmió en su cueva todo el invierno.",
+      "respuesta_esperada": "Se llenó de charcos",
+      "pista": "Escucha la última oración con atención.",
+      "explicacion": "Como la llave quedó abierta, el jardín se llenó de charcos.",
       "opciones": [
         {
-          "texto": "En un barco",
+          "texto": "Se secó",
           "es_correcta": false
         },
         {
-          "texto": "En la escuela",
+          "texto": "Salió el sol",
           "es_correcta": false
         },
         {
-          "texto": "En su cueva",
+          "texto": "Se llenó de charcos",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P010",
-      "enunciado": "Emilio perdió su pelota. Su hermana lo ayudó a buscarla debajo de la cama. ¿Quién ayudó a Emilio?",
+      "enunciado": "Iván practicó mucho la bicicleta. Al final pudo andar sin rueditas. ¿Qué aprendió Iván?",
       "tipo": "multiple",
-      "respuesta_esperada": "Su hermana",
-      "pista": "Escucha la segunda oración con atención.",
-      "explicacion": "La hermana de Emilio lo ayudó a buscar su pelota.",
+      "respuesta_esperada": "A andar en bicicleta",
+      "pista": "Piensa en qué practicó Iván todos los días.",
+      "explicacion": "Iván practicó mucho y aprendió a andar en bicicleta.",
       "opciones": [
         {
-          "texto": "Su hermana",
+          "texto": "A andar en bicicleta",
           "es_correcta": true
         },
         {
-          "texto": "Su abuelo",
+          "texto": "A nadar",
           "es_correcta": false
         },
         {
-          "texto": "Su perro",
+          "texto": "A cocinar",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P011",
-      "enunciado": "En la granja vivía un patito que no sabía nadar. Su mamá le enseñó en el estanque. ¿Quién le enseñó a nadar?",
+      "enunciado": "La familia se sentó a la mesa a las dos de la tarde. Mamá sirvió sopa y arroz. ¿Qué estaban haciendo?",
       "tipo": "multiple",
-      "respuesta_esperada": "Su mamá",
-      "pista": "Escucha la última oración del cuento.",
-      "explicacion": "La mamá del patito le enseñó a nadar.",
+      "respuesta_esperada": "Estaban comiendo",
+      "pista": "Piensa para qué se sirve la sopa.",
+      "explicacion": "La familia se sentó a la mesa a comer sopa y arroz.",
       "opciones": [
         {
-          "texto": "Un gato",
+          "texto": "Estaban durmiendo",
           "es_correcta": false
         },
         {
-          "texto": "Su mamá",
+          "texto": "Estaban comiendo",
           "es_correcta": true
         },
         {
-          "texto": "El granjero",
+          "texto": "Estaban jugando futbol",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P012",
-      "enunciado": "Camila cumplió seis años. Sus amigos le cantaron las mañanitas. ¿Cuántos años cumplió Camila?",
+      "enunciado": "Nico vio que su planta tenía las hojas secas. Le puso agua y al otro día estaba verde. ¿Qué necesitaba la planta?",
       "tipo": "multiple",
-      "respuesta_esperada": "Seis",
-      "pista": "Escucha la primera oración con atención.",
-      "explicacion": "Camila cumplió seis años.",
+      "respuesta_esperada": "Agua",
+      "pista": "Escucha qué le dio Nico a la planta.",
+      "explicacion": "La planta necesitaba agua; por eso se puso verde otra vez.",
       "opciones": [
         {
-          "texto": "Cinco",
+          "texto": "Juguetes",
           "es_correcta": false
         },
         {
-          "texto": "Siete",
+          "texto": "Una cobija",
           "es_correcta": false
         },
         {
-          "texto": "Seis",
+          "texto": "Agua",
           "es_correcta": true
         }
       ]
     },
     {
       "codigo": "ESP-N09-P013",
-      "enunciado": "Una ardilla guardó nueces en un árbol. En el invierno tuvo mucha comida. ¿Qué guardó la ardilla?",
+      "enunciado": "El gallo cantó quiquiriquí y el sol empezó a salir. ¿Qué momento del día era?",
       "tipo": "multiple",
-      "respuesta_esperada": "Nueces",
-      "pista": "Piensa en la comida que les gusta a las ardillas.",
-      "explicacion": "La ardilla guardó nueces para el invierno.",
+      "respuesta_esperada": "La mañana",
+      "pista": "Piensa cuándo sale el sol.",
+      "explicacion": "El sol estaba saliendo: era la mañana.",
       "opciones": [
         {
-          "texto": "Nueces",
+          "texto": "La mañana",
           "es_correcta": true
         },
         {
-          "texto": "Piedras",
+          "texto": "La noche",
           "es_correcta": false
         },
         {
-          "texto": "Juguetes",
+          "texto": "La tarde",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P014",
-      "enunciado": "A Dani no le gustaba la oscuridad. Su papá le regaló una lamparita y durmió tranquilo. ¿Qué le regaló su papá?",
+      "enunciado": "Clara se lavó las manos, se puso un mandil y sacó harina. ¿Qué va a hacer Clara?",
       "tipo": "multiple",
-      "respuesta_esperada": "Una lamparita",
-      "pista": "Piensa en algo que da luz en la noche.",
-      "explicacion": "Su papá le regaló una lamparita para dormir tranquilo.",
+      "respuesta_esperada": "Va a cocinar",
+      "pista": "Piensa para qué se usa la harina.",
+      "explicacion": "Con mandil y harina, Clara va a cocinar algo rico.",
       "opciones": [
         {
-          "texto": "Un perrito",
+          "texto": "Va a dormir",
           "es_correcta": false
         },
         {
-          "texto": "Una lamparita",
+          "texto": "Va a cocinar",
           "es_correcta": true
         },
         {
-          "texto": "Una bicicleta",
+          "texto": "Va a nadar",
           "es_correcta": false
         }
       ]
     },
     {
       "codigo": "ESP-N09-P015",
-      "enunciado": "El gato Simón subió a un árbol muy alto. Los bomberos lo bajaron con una escalera. ¿Quién bajó a Simón?",
+      "enunciado": "Tomás le dio de comer a su perro, lo peinó y lo sacó a pasear. ¿Cómo trata Tomás a su perro?",
       "tipo": "multiple",
-      "respuesta_esperada": "Los bomberos",
-      "pista": "Escucha la segunda oración: ellos traían una escalera.",
-      "explicacion": "Los bomberos bajaron a Simón con una escalera.",
+      "respuesta_esperada": "Con mucho cariño",
+      "pista": "Piensa en todo lo que Tomás hace por su perro.",
+      "explicacion": "Tomás cuida, peina y pasea a su perro: lo trata con mucho cariño.",
       "opciones": [
         {
-          "texto": "Su dueña",
+          "texto": "Con descuido",
           "es_correcta": false
         },
         {
-          "texto": "Un pájaro",
+          "texto": "Con enojo",
           "es_correcta": false
         },
         {
-          "texto": "Los bomberos",
+          "texto": "Con mucho cariño",
           "es_correcta": true
         }
       ]

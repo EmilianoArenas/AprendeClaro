@@ -1,394 +1,422 @@
-{
-  "preguntas": [
-    {
-      "codigo": "ESP-N08-P001",
-      "enunciado": "Primero siembras una semilla. ¿Qué pasa después?",
-      "tipo": "multiple",
-      "imagen": "preguntas/espanol/planta.png",
-      "respuesta_esperada": "Crece una planta",
-      "pista": "Las semillas necesitan agua y sol para crecer.",
-      "explicacion": "Primero sembramos la semilla y después crece una planta.",
-      "opciones": [
-        {
-          "texto": "Crece una planta",
-          "imagen": "preguntas/espanol/planta.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Se vuelve una pelota",
-          "imagen": "preguntas/comunes/pelota.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Sale un pez",
-          "imagen": "preguntas/ingles/pez.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P002",
-      "enunciado": "Observa la gallina: ¿qué hubo primero antes de que naciera?",
-      "tipo": "multiple",
-      "imagen": "preguntas/comunes/gallina.png",
-      "respuesta_esperada": "Un huevo",
-      "pista": "Piensa de dónde sale un pollito.",
-      "explicacion": "Primero hay un huevo, luego nace el pollito y al final crece la gallina.",
-      "opciones": [
-        {
-          "texto": "Una manzana",
-          "imagen": "preguntas/comunes/manzana.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Un huevo",
-          "imagen": "preguntas/ingles/huevo.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Una flor",
-          "imagen": "preguntas/espanol/flor.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P003",
-      "enunciado": "Primero te pones los calcetines. ¿Qué te pones después?",
-      "tipo": "multiple",
-      "imagen": "preguntas/ingles/calcetines.png",
-      "respuesta_esperada": "Los zapatos",
-      "pista": "Piensa qué va encima de los calcetines.",
-      "explicacion": "Primero los calcetines y después los zapatos.",
-      "opciones": [
-        {
-          "texto": "El sombrero",
-          "imagen": "preguntas/ingles/sombrero.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La mochila",
-          "imagen": "preguntas/ingles/mochila.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Los zapatos",
-          "imagen": "preguntas/comunes/zapato.png",
-          "es_correcta": true
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P004",
-      "enunciado": "¿Qué necesitas primero para lavarte las manos?",
-      "tipo": "multiple",
-      "imagen": "preguntas/comunes/mano.png",
-      "respuesta_esperada": "Abrir el agua",
-      "pista": "Sin agua no puedes mojarte las manos.",
-      "explicacion": "Primero abrimos la llave del agua, luego usamos jabón y al final nos secamos.",
-      "opciones": [
-        {
-          "texto": "Abrir el agua",
-          "imagen": "preguntas/ingles/agua.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Comer pan",
-          "imagen": "preguntas/ingles/pan.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Ponerse los zapatos",
-          "imagen": "preguntas/comunes/zapato.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P005",
-      "enunciado": "Después de enjabonarte las manos, ¿qué usas para enjuagarlas?",
-      "tipo": "multiple",
-      "imagen": "preguntas/comunes/jabon.png",
-      "respuesta_esperada": "Agua limpia",
-      "pista": "Hay que quitar toda la espuma.",
-      "explicacion": "Después del jabón, enjuagamos las manos con agua.",
-      "opciones": [
-        {
-          "texto": "Leche",
-          "imagen": "preguntas/ingles/leche.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Agua limpia",
-          "imagen": "preguntas/ingles/agua.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Jugo",
-          "imagen": "preguntas/ingles/jugo.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P006",
-      "enunciado": "Del huevo nace un pollito. ¿En qué se convierte cuando crece?",
-      "tipo": "multiple",
-      "imagen": "preguntas/ingles/huevo.png",
-      "respuesta_esperada": "En una gallina",
-      "pista": "Piensa en qué se convierte un pollito cuando crece.",
-      "explicacion": "El pollito crece y se convierte en gallina.",
-      "opciones": [
-        {
-          "texto": "En un gato",
-          "imagen": "preguntas/comunes/gato.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "En un pez",
-          "imagen": "preguntas/ingles/pez.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "En una gallina",
-          "imagen": "preguntas/comunes/gallina.png",
-          "es_correcta": true
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P007",
-      "enunciado": "Para preparar un sándwich, ¿qué tomas primero?",
-      "tipo": "multiple",
-      "imagen": "preguntas/ingles/queso.png",
-      "respuesta_esperada": "El pan",
-      "pista": "Piensa qué necesitas antes de ponerle jamón y queso.",
-      "explicacion": "Primero tomamos el pan, luego le ponemos queso y al final lo comemos.",
-      "opciones": [
-        {
-          "texto": "El pan",
-          "imagen": "preguntas/ingles/pan.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Un helado",
-          "imagen": "preguntas/ingles/helado.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Una sopa",
-          "imagen": "preguntas/comunes/sopa.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P008",
-      "enunciado": "La oruga come hojas y hace un capullo. ¿Qué sale después?",
-      "tipo": "multiple",
-      "imagen": "preguntas/espanol/arbol.png",
-      "respuesta_esperada": "Una mariposa",
-      "pista": "Sale con alas de colores.",
-      "explicacion": "Del capullo sale una mariposa.",
-      "opciones": [
-        {
-          "texto": "Una tortuga",
-          "imagen": "preguntas/espanol/tortuga.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Una mariposa",
-          "imagen": "preguntas/espanol/mariposa.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Un ratón",
-          "imagen": "preguntas/espanol/raton.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P009",
-      "enunciado": "En la mañana sale el sol y te despiertas. ¿Qué te pones para vestirte?",
-      "tipo": "multiple",
-      "imagen": "preguntas/comunes/sol.png",
-      "respuesta_esperada": "La ropa",
-      "pista": "Piensa qué te pones para estar listo.",
-      "explicacion": "Al despertar nos levantamos y nos ponemos la ropa.",
-      "opciones": [
-        {
-          "texto": "La pelota",
-          "imagen": "preguntas/comunes/pelota.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La silla",
-          "imagen": "preguntas/ingles/silla.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La camisa",
-          "imagen": "preguntas/ingles/camisa.png",
-          "es_correcta": true
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P010",
-      "enunciado": "Para hacer un dibujo en tu cuaderno, ¿qué usas primero?",
-      "tipo": "multiple",
-      "imagen": "preguntas/ingles/cuaderno.png",
-      "respuesta_esperada": "El lápiz",
-      "pista": "Antes de pintar necesitas trazar el dibujo.",
-      "explicacion": "Primero dibujamos con lápiz y luego pintamos.",
-      "opciones": [
-        {
-          "texto": "El lápiz",
-          "imagen": "preguntas/comunes/lapiz.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Las tijeras",
-          "imagen": "preguntas/ingles/tijeras.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La regla",
-          "imagen": "preguntas/ingles/regla.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P011",
-      "enunciado": "El cielo se pone oscuro y salen las estrellas. ¿Qué aparece en el cielo?",
-      "tipo": "multiple",
-      "imagen": "preguntas/espanol/estrella.png",
-      "respuesta_esperada": "La luna",
-      "pista": "Sale cuando ya es de noche.",
-      "explicacion": "Cuando oscurece y salen las estrellas, vemos la luna en la noche.",
-      "opciones": [
-        {
-          "texto": "El sol",
-          "imagen": "preguntas/comunes/sol.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La luna",
-          "imagen": "preguntas/comunes/luna.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "El arcoíris y la lluvia",
-          "imagen": "preguntas/espanol/lluvia.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P012",
-      "enunciado": "Para ir a estudiar después de desayunar, ¿qué llevas contigo?",
-      "tipo": "multiple",
-      "imagen": "preguntas/ingles/escuela.png",
-      "respuesta_esperada": "La mochila",
-      "pista": "Ahí guardas tus cuadernos y lápices.",
-      "explicacion": "Después de desayunar tomamos la mochila para ir a la escuela.",
-      "opciones": [
-        {
-          "texto": "La sopa",
-          "imagen": "preguntas/comunes/sopa.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "El pastel",
-          "imagen": "preguntas/ingles/pastel.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La mochila",
-          "imagen": "preguntas/ingles/mochila.png",
-          "es_correcta": true
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P013",
-      "enunciado": "Cuando hace mucho frío y cae nieve, ¿qué prenda te pones?",
-      "tipo": "multiple",
-      "imagen": "preguntas/espanol/copo_nieve.png",
-      "respuesta_esperada": "La chamarra",
-      "pista": "Sirve para mantenerte calientito.",
-      "explicacion": "Cuando hace frío nos ponemos la chamarra.",
-      "opciones": [
-        {
-          "texto": "La chamarra",
-          "imagen": "preguntas/ingles/chamarra.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "El helado",
-          "imagen": "preguntas/ingles/helado.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "La sandía",
-          "imagen": "preguntas/ingles/sandia.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P014",
-      "enunciado": "Cuando el semáforo está en rojo, ¿qué haces antes de cruzar la calle?",
-      "tipo": "multiple",
-      "imagen": "preguntas/espanol/semaforo.png",
-      "respuesta_esperada": "Detenerte y esperar",
-      "pista": "Hay que revisar que no pasen carros.",
-      "explicacion": "Con el semáforo en rojo nos detenemos y esperamos.",
-      "opciones": [
-        {
-          "texto": "Jugar con la pelota",
-          "imagen": "preguntas/comunes/pelota.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Detenerte y esperar",
-          "imagen": "preguntas/comunes/mano.png",
-          "es_correcta": true
-        },
-        {
-          "texto": "Correr rápido",
-          "imagen": "preguntas/comunes/zapato.png",
-          "es_correcta": false
-        }
-      ]
-    },
-    {
-      "codigo": "ESP-N08-P015",
-      "enunciado": "Riegas una planta con agua todos los días. ¿Qué le sale al final?",
-      "tipo": "multiple",
-      "imagen": "preguntas/espanol/planta.png",
-      "respuesta_esperada": "Una flor",
-      "pista": "El agua y el sol ayudan a que florezca.",
-      "explicacion": "Con agua y sol, la planta crece y da flores.",
-      "opciones": [
-        {
-          "texto": "Un hueso",
-          "imagen": "preguntas/comunes/diente.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Un zapato",
-          "imagen": "preguntas/comunes/zapato.png",
-          "es_correcta": false
-        },
-        {
-          "texto": "Una flor",
-          "imagen": "preguntas/espanol/flor.png",
-          "es_correcta": true
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "codigo": "ESP-N08-P001",
+    "enunciado": "Escucha la historia: Primero había un huevo en el nido, después nació un pollito amarillo y al final creció una gallina.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Piensa qué va primero: el huevo, el pollito o la gallina grande.",
+    "explicacion": "La historia pasa así: primero el huevo, después el pollito y al final la gallina.",
+    "opciones": [
+      {
+        "texto": "Un huevo",
+        "imagen": "preguntas/ingles/huevo.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "Un pollito",
+        "imagen": "preguntas/ingles/pollo.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "Una gallina",
+        "imagen": "preguntas/comunes/gallina.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P002",
+    "enunciado": "Escucha la historia: Primero salió una pequeña planta de la tierra, luego le brotó una bonita flor y al final creció un árbol grande.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Empieza por lo más pequeño que nace de la tierra hasta llegar al árbol.",
+    "explicacion": "Primero crece la planta, luego sale la flor y al final se convierte en un árbol.",
+    "opciones": [
+      {
+        "texto": "La planta",
+        "imagen": "preguntas/espanol/planta.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La flor",
+        "imagen": "preguntas/espanol/flor.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "El árbol",
+        "imagen": "preguntas/espanol/arbol.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P003",
+    "enunciado": "Escucha la historia: Primero se juntaron nubes grises en el cielo, después empezó a caer mucha lluvia y al final volvió a brillar el sol.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Fíjate qué pasa antes de que llueva y qué sale cuando termina la lluvia.",
+    "explicacion": "Primero salen las nubes, después cae la lluvia y al final brilla el sol.",
+    "opciones": [
+      {
+        "texto": "Las nubes",
+        "imagen": "preguntas/espanol/nube.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La lluvia",
+        "imagen": "preguntas/espanol/lluvia.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "El sol",
+        "imagen": "preguntas/comunes/sol.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P004",
+    "enunciado": "Escucha la historia: Primero amaneció en el campo, después jugamos todo el día bajo el sol y al final salió la luna para dormir.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Ordena los momentos del día desde la mañana hasta la noche.",
+    "explicacion": "Primero es el amanecer, luego el sol de la tarde y al final la luna de la noche.",
+    "opciones": [
+      {
+        "texto": "El amanecer",
+        "imagen": "preguntas/ingles/amanecer.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "El sol",
+        "imagen": "preguntas/comunes/sol.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "La luna",
+        "imagen": "preguntas/comunes/luna.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P005",
+    "enunciado": "Escucha la historia: Primero la abeja voló hacia una flor, después recogió néctar dulce y al final preparó un frasco de miel.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Quién hace la miel y adónde va primero para conseguirla?",
+    "explicacion": "Primero va la abeja, luego visita la flor y al final produce la miel.",
+    "opciones": [
+      {
+        "texto": "La abeja",
+        "imagen": "preguntas/espanol/abeja.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La flor",
+        "imagen": "preguntas/espanol/flor.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "La miel",
+        "imagen": "preguntas/espanol/miel.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P006",
+    "enunciado": "Escucha la historia: Primero rompimos un huevo fresco, después lo cocinamos en el sartén como huevo frito y al final lo acompañamos con pan.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Piensa cómo está el huevo antes de cocinarlo y qué pasa después.",
+    "explicacion": "Primero está el huevo entero, luego el huevo frito y al final el pan para desayunar.",
+    "opciones": [
+      {
+        "texto": "El huevo",
+        "imagen": "preguntas/ingles/huevo.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "El huevo frito",
+        "imagen": "preguntas/espanol/huevo_frito.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "El pan",
+        "imagen": "preguntas/ingles/pan.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P007",
+    "enunciado": "Escucha la historia: Primero Sofía guardó su cuaderno, después lo metió dentro de su mochila y al final caminó feliz hacia la escuela.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Qué guardas primero antes de ponerte la mochila e ir a estudiar?",
+    "explicacion": "Primero guarda el cuaderno, luego usa la mochila y al final llega a la escuela.",
+    "opciones": [
+      {
+        "texto": "El cuaderno",
+        "imagen": "preguntas/ingles/cuaderno.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La mochila",
+        "imagen": "preguntas/ingles/mochila.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "La escuela",
+        "imagen": "preguntas/ingles/escuela.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P008",
+    "enunciado": "Escucha la historia: Primero Mateo se puso los calcetines, después se amarró los zapatos y al final salió a jugar con su pelota.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Qué te pones en los pies antes de los zapatos?",
+    "explicacion": "Primero van los calcetines, después los zapatos y al final la pelota para jugar.",
+    "opciones": [
+      {
+        "texto": "Los calcetines",
+        "imagen": "preguntas/ingles/calcetines.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "El zapato",
+        "imagen": "preguntas/comunes/zapato.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "La pelota",
+        "imagen": "preguntas/comunes/pelota.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P009",
+    "enunciado": "Escucha la historia: Primero lavamos una naranja fresca, después la exprimimos para hacer jugo y al final nos lo tomamos en un vaso.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Piensa de qué fruta sale el jugo antes de servirlo.",
+    "explicacion": "Primero tenemos la naranja, luego preparamos el jugo y al final tomamos agua o bebida fresca.",
+    "opciones": [
+      {
+        "texto": "La naranja",
+        "imagen": "preguntas/ingles/naranja.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "El jugo",
+        "imagen": "preguntas/ingles/jugo.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "El vaso de agua",
+        "imagen": "preguntas/ingles/agua.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P010",
+    "enunciado": "Escucha la historia: Primero nos lavamos las manos con jabón, después cenamos un plato de sopa caliente y al final nos fuimos a dormir.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Qué hacemos antes de comer y qué hacemos cuando termina el día?",
+    "explicacion": "Primero lavamos las manos con jabón, luego comemos sopa y al final vamos a dormir.",
+    "opciones": [
+      {
+        "texto": "El jabón",
+        "imagen": "preguntas/comunes/jabon.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La sopa",
+        "imagen": "preguntas/comunes/sopa.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "A dormir",
+        "imagen": "preguntas/espanol/dormir.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P011",
+    "enunciado": "Escucha la historia: Primero la vaca comió pasto verde en el campo, después dio leche fresca y al final con esa leche hicieron queso.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Quién da la leche y qué alimento se prepara después con ella?",
+    "explicacion": "Primero está la vaca, luego obtenemos la leche y al final se prepara el queso.",
+    "opciones": [
+      {
+        "texto": "La vaca",
+        "imagen": "preguntas/comunes/vaca.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La leche",
+        "imagen": "preguntas/ingles/leche.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "El queso",
+        "imagen": "preguntas/ingles/queso.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P012",
+    "enunciado": "Escucha la historia: Primero Ana tomó su lápiz, después dibujó en su cuaderno y al final recortó su dibujo con las tijeras.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Con qué dibujas primero antes de recortar la hoja?",
+    "explicacion": "Primero usa el lápiz, después el cuaderno y al final las tijeras.",
+    "opciones": [
+      {
+        "texto": "El lápiz",
+        "imagen": "preguntas/comunes/lapiz.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "El cuaderno",
+        "imagen": "preguntas/ingles/cuaderno.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "Las tijeras",
+        "imagen": "preguntas/ingles/tijeras.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P013",
+    "enunciado": "Escucha la historia: Primero dos amigos se saludaron de mano, después se dieron un abrazo y al final se pusieron muy felices.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Escucha en qué orden se saludaron y cómo se sintieron al final.",
+    "explicacion": "Primero se dan la mano, luego un abrazo y al final están felices.",
+    "opciones": [
+      {
+        "texto": "Apretón de manos",
+        "imagen": "preguntas/espanol/apreton_manos.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "Un abrazo",
+        "imagen": "preguntas/espanol/abrazo.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "Muy felices",
+        "imagen": "preguntas/ingles/feliz.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P014",
+    "enunciado": "Escucha la historia: Primero empezó a caer nieve fría, después nos abrigamos con una chamarra y al final tomamos sopa caliente en casa.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "¿Qué pasó en el clima primero y qué nos pusimos para no tener frío?",
+    "explicacion": "Primero cayó la nieve, después nos pusimos la chamarra y al final tomamos sopa caliente.",
+    "opciones": [
+      {
+        "texto": "La nieve",
+        "imagen": "preguntas/espanol/copo_nieve.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "La chamarra",
+        "imagen": "preguntas/ingles/chamarra.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "La sopa caliente",
+        "imagen": "preguntas/comunes/sopa.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  },
+  {
+    "codigo": "ESP-N08-P015",
+    "enunciado": "Escucha la historia: Primero Luis infló un globo de colores, después partimos un delicioso pastel y al final abrió un regalo de osito de peluche.",
+    "tipo": "ordenar",
+    "respuesta_esperada": "1,2,3",
+    "pista": "Ordena los momentos de la fiesta: la decoración, el pastel y el regalo.",
+    "explicacion": "Primero el globo de la fiesta, luego el pastel y al final el osito de peluche.",
+    "opciones": [
+      {
+        "texto": "El globo",
+        "imagen": "preguntas/ingles/globo.png",
+        "es_correcta": true,
+        "orden_correcto": 1
+      },
+      {
+        "texto": "El pastel",
+        "imagen": "preguntas/ingles/pastel.png",
+        "es_correcta": false,
+        "orden_correcto": 2
+      },
+      {
+        "texto": "El osito de peluche",
+        "imagen": "preguntas/ingles/osito_peluche.png",
+        "es_correcta": false,
+        "orden_correcto": 3
+      }
+    ]
+  }
+]

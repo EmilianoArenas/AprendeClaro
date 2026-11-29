@@ -58,8 +58,6 @@ class Command(BaseCommand):
                     'Completar oraciones',
                     'Descripción de situaciones',
                     'Secuencias de imágenes',
-                    'Ordenar historias',
-                    'Cuentos cortos',
                     'Comprensión lectora'
                 ],
 
@@ -72,8 +70,6 @@ class Command(BaseCommand):
                     Nivel.Dificultad.INTERMEDIO,
                     Nivel.Dificultad.INTERMEDIO,
 
-                    Nivel.Dificultad.AVANZADO,
-                    Nivel.Dificultad.AVANZADO,
                     Nivel.Dificultad.AVANZADO,
                     Nivel.Dificultad.AVANZADO,
                     Nivel.Dificultad.AVANZADO,
