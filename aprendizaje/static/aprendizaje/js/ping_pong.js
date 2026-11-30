@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
 
     // ELEMENTOS DEL DOM
@@ -36,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const paleta = {
         ancho: 14,
         alto: 90,
-        velocidad: 18
+        velocidad: 10
     };
 
     let jugador;
@@ -76,8 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
             x: ANCHO / 2,
             y: ALTO / 2,
             radio: 10,
-            velocidadX: 10,
-            velocidadY: 3
+            velocidadX: 7,
+            velocidadY: 7
         };
 
         objetivoComputadora = ALTO / 2;
@@ -198,15 +197,14 @@ document.addEventListener('DOMContentLoaded', () => {
     
 function moverComputadora() {
 
-    const centro =
-        computadora.y + paleta.alto / 2;
+    const centro =computadora.y + paleta.alto / 2;
 
-    const velocidadComputadora = 3;
+    const velocidadComputadora = 3;//-----------------
 
     // La computadora tarda en actualizar su objetivo.
     contadorReaccion++;
 
-    if (contadorReaccion >= 12) {
+    if (contadorReaccion >= 13) {//----------
 
         contadorReaccion = 0;
 
@@ -214,7 +212,7 @@ function moverComputadora() {
 
             // La computadora intenta anticipar la pelota,
             // pero a veces calcula mal su trayectoria.
-            const error = Math.random() * 140 - 70;
+            const error = Math.random() * 160 - 80;//------
 
             objetivoComputadora = pelota.y + error;
 
@@ -227,11 +225,11 @@ function moverComputadora() {
     }
 
     // Moverse hacia el objetivo.
-    if (centro < objetivoComputadora - 8) {
+    if (centro < objetivoComputadora -9) {//.-----
 
         computadora.y += velocidadComputadora;
 
-    } else if (centro > objetivoComputadora + 8) {
+    } else if (centro > objetivoComputadora + 9) {//------
 
         computadora.y -= velocidadComputadora;
     }
@@ -254,8 +252,8 @@ function moverComputadora() {
         pelota.x = ANCHO / 2;
         pelota.y = ALTO / 2;
 
-        pelota.velocidadX = 5 * direccion;
-        pelota.velocidadY = Math.random() * 4 - 2;
+        pelota.velocidadX = 13 * direccion;//--------
+        pelota.velocidadY = Math.random() * 4- 2//------
     }
 
     // COLISIONES
@@ -421,7 +419,7 @@ function moverComputadora() {
             }
 
             mensajeRecompensa.textContent =
-                `Te quedan ${datos.partidas_restantes} partidas de Ping Pong.`;
+                Te quedan ${datos.partidas_restantes} partidas de Ping Pong.;
 
         } catch (error) {
 
