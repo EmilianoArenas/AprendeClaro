@@ -4,8 +4,8 @@ from django.db.models import Sum
 from aprendizaje.models import RegistroPuntos,RecompensaJuegos
 from django.core.exceptions import ValidationError
 
-ESTRELLAS_POR_RECOMPENSA=5
-MAX_VIBORITA=2
+ESTRELLAS_POR_RECOMPENSA=8
+MAX_VIBORITA=1
 MAX_PING_PONG=1
 
 def actualizar_recompensas():
@@ -35,7 +35,7 @@ def actualizar_recompensas():
         #Entregar paquetes completos cuando haya espacio
         while recompensa.paquetes_pendientes>0:
             hay_espacio_viborita=(
-                recompensa.partidas_viborita +2 <=MAX_VIBORITA
+                recompensa.partidas_viborita +1 <=MAX_VIBORITA
             )
             
             hay_espacio_ping_pong=(
@@ -45,7 +45,7 @@ def actualizar_recompensas():
             if not(hay_espacio_viborita and hay_espacio_ping_pong):
                 break
             
-            recompensa.partidas_viborita +=2
+            recompensa.partidas_viborita +=1
             recompensa.partidas_ping_pong +=1
             recompensa.paquetes_pendientes -=1
         recompensa.save()
