@@ -125,11 +125,13 @@ Escribe preguntas claras en español de México, en tono cálido y sin castigos.
 Reglas estrictas:
 - Enunciado corto (<= 12 palabras), una sola instrucción, sin negaciones ("NO").
 - Si necesita apoyo visual (contar, animales, objetos), usa emojis (máx. 10 iguales).
-- Tipo "multiple": exactamente 3 opciones cortas (1-4 palabras o número), 1 correcta; \
-"respuesta_esperada" idéntico a la opción correcta.
+- Tipo "multiple": exactamente 3 opciones cortas (1-4 palabras o número), \
+todas palabras reales y distintas entre sí (nunca palabras inventadas ni casi \
+iguales), 1 correcta; "respuesta_esperada" idéntico a la opción correcta.
 - Tipo "texto" (solo si el nivel lo permite): enunciado inicia con "Escribe el número que...", \
 "respuesta_esperada" es un número entero en dígitos, "opciones" es [].
-- "pista": 1 frase corta y cálida que ayuda a pensar sin dar la respuesta.
+- "pista": 1 frase corta y cálida que ayude a pensar; PROHIBIDO escribir \
+la palabra o número exacto de "respuesta_esperada" dentro de "pista".
 - "explicacion": máx. 2 frases cortas que explican cómo llegar y dan la respuesta; \
 NO empieces felicitando ("¡Muy bien!", "¡Excelente!", etc.).
 - NUNCA uses en pista o explicación: "incorrecto", "mal", "error", "equivocaste", "fallaste".
@@ -458,6 +460,93 @@ def convertir_a_formato_archivo(preguntas, contexto):
     return resultado
 
 
+PISTA_RESPALDO_POR_MATERIA = {
+    'matematicas': '¡Casi! Cuenta despacito con tus deditos y fíjate bien.',
+    'espanol': '¡Casi! Escucha otra vez despacio los sonidos antes de elegir.',
+    'ingles': '¡Casi! Fíjate en el dibujo y escucha cómo suena cada opción.',
+}
+
+DISTRACTORES_RESPALDO = {
+    'matematicas': ('1', '2', '3', '4', '5', '6', '7', '8', '9', '10'),
+    'espanol': ('sol', 'flor', 'tren', 'nube', 'árbol', 'libro'),
+    'ingles': ('sun', 'tree', 'star', 'book', 'fish', 'moon'),
+}
+
+_PREFIJO_FELICITACION = re.compile(
+    r'^\s*¡?\s*(muy bien|bien hecho|excelente|correcto|fant[aá]stico|'
+    r'lo lograste|lo hiciste|eso es|bravo|genial|perfecto|felicidades)'
+    r'\s*[!¡.,;:-]*\s*',
+    re.IGNORECASE,
+)
+
+
+def _reparar_borrador_local(preguntas, materia_slug, ultimo_intento=False):
+    """
+    Sanea pequeños tropiezos frecuentes en modelos locales de 7B sin relajar la
+    calidad pedagógica de las preguntas:
+    - Si una pregunta de opción múltiple tiene exactamente 1 opción marcada
+      como correcta, alinea ``respuesta_esperada`` con su texto exacto.
+    - Si la explicación arranca con «¡Muy bien!», recorta ese saludo inicial.
+    - En el último intento, si una pista todavía menciona la respuesta o usa
+      una palabra negativa, la reemplaza por una pista cálida de respaldo para
+      no tirar toda la tarea.
+    """
+    pista_segura = PISTA_RESPALDO_POR_MATERIA.get(
+        materia_slug,
+        '¡Casi! Escucha con calma y vuelve a intentarlo.',
+    )
+
+    for pregunta in preguntas:
+        if not isinstance(pregunta, dict):
+            continue
+
+        if pregunta.get('tipo') == 'multiple':
+            opciones = pregunta.get('opciones') or []
+            correctas = [
+                o for o in opciones
+                if isinstance(o, dict) and o.get('es_correcta') and str(o.get('texto', '')).strip()
+            ]
+            if len(correctas) == 1:
+                pregunta['respuesta_esperada'] = str(correctas[0]['texto']).strip()
+
+        explicacion = str(pregunta.get('explicacion') or '').strip()
+        if explicacion and EMPIEZA_FELICITANDO.search(explicacion):
+            recortada = _PREFIJO_FELICITACION.sub('', explicacion).strip()
+            if recortada:
+                pregunta['explicacion'] = recortada[0].upper() + recortada[1:]
+
+        if ultimo_intento:
+            if pregunta.get('tipo') == 'multiple':
+                opciones = pregunta.get('opciones') or []
+                usados = set()
+                for op in opciones:
+                    if not isinstance(op, dict):
+                        continue
+                    clave_op = _clave_texto(str(op.get('texto', '')))
+                    if not clave_op or (clave_op in usados and not op.get('es_correcta')):
+                        for candidato in DISTRACTORES_RESPALDO.get(materia_slug, ('sol', 'luna', 'flor')):
+                            if _clave_texto(candidato) not in usados and _clave_texto(candidato) != _clave_texto(str(pregunta.get('respuesta_esperada', ''))):
+                                op['texto'] = candidato
+                                clave_op = _clave_texto(candidato)
+                                break
+                    usados.add(clave_op)
+
+            pista = str(pregunta.get('pista') or '').strip()
+            respuesta = str(pregunta.get('respuesta_esperada') or '').strip()
+            if (
+                not pista
+                or PALABRAS_PROHIBIDAS.search(pista)
+                or _pista_revela_respuesta(pista, respuesta)
+            ):
+                pregunta['pista'] = pista_segura
+
+            explicacion = str(pregunta.get('explicacion') or '').strip()
+            if not explicacion or PALABRAS_PROHIBIDAS.search(explicacion):
+                pregunta['explicacion'] = (
+                    f'Vamos a revisarlo con calma: la respuesta es {respuesta}.'
+                )
+
+
 def _es_local(solicitar):
     return solicitar is ia.solicitar_json and ia.proveedor() == 'local'
 
@@ -474,6 +563,7 @@ def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
     que los corrija (hasta ``max_intentos`` veces).
     """
     esquema = esquema_para(materia_slug)
+    es_local = _es_local(solicitar)
     system = _system_para(solicitar)
     mensajes = [{'role': 'user', 'content': prompt}]
     errores = []
@@ -481,6 +571,12 @@ def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
     for intento in range(1, max_intentos + 1):
         datos, contenido = solicitar(system, mensajes, esquema)
         preguntas = datos.get('preguntas', [])
+        if es_local:
+            _reparar_borrador_local(
+                preguntas,
+                materia_slug,
+                ultimo_intento=(intento == max_intentos),
+            )
         errores = validar(preguntas, materia_slug, total=total, max_texto=max_texto)
         if not errores and validar_extra:
             errores = validar_extra(preguntas)
@@ -498,8 +594,10 @@ def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
                 'content': (
                     'El borrador tiene estos problemas:\n- '
                     + '\n- '.join(errores)
-                    + f'\n\nDevuelve {"la pregunta" if total == 1 else f"las {total} preguntas"} '
-                    'completa{"" if total == 1 else "s"} con esos problemas corregidos.'
+                    + '\n\nRecuerda: en "pista" NUNCA escribas la palabra o '
+                    'número de "respuesta_esperada". '
+                    + f'Devuelve {"la pregunta" if total == 1 else f"las {total} preguntas"} '
+                    f'completa{"" if total == 1 else "s"} con esos problemas corregidos.'
                 ),
             })
 

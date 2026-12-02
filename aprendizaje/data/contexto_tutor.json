@@ -490,8 +490,8 @@
             "intermedio": "Unir 2 sílabas directas (ca + sa, lu + na, va + ca, me + sa).",
             "avanzado": "Unir 3 sílabas directas (pe + lo + ta, co + ne + jo, pa + lo + ma)."
           },
-          "guia_formato": "Muestra las sílabas o letras separadas con guiones o signos más (por ejemplo «lu + na») y da 3 palabras de opción.",
-          "vocabulario_clave": ["sol", "pan", "casa", "luna", "gato", "pato", "pelota", "conejo", "camisa"],
+          "guia_formato": "Muestra las sílabas exactas de la palabra separadas con signos más (verifica que al juntarlas den exactamente la palabra correcta, p. ej. «me» + «sa» = «mesa», «ca» + «ma» = «cama», «pe» + «lo» + «ta» = «pelota») y usa como opciones incorrectas otras dos palabras reales y cotidianas bien distintas (nunca palabras inventadas).",
+          "vocabulario_clave": ["ca+sa=casa", "me+sa=mesa", "ca+ma=cama", "si+lla=silla", "va+so=vaso", "pu+er+ta=puerta", "lu+na=luna", "ga+to=gato", "pa+to=pato", "pe+lo+ta=pelota", "co+ne+jo=conejo"],
           "temas_rapidos": [
             "Unir dos sílabas sencillas",
             "Formar nombres de animales",
@@ -501,15 +501,15 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "Si juntas las sílabas «lu» + «na», ¿qué palabra formas? 🌙",
+              "enunciado": "Si juntas las sílabas «me» + «sa», ¿qué palabra formas? 🪑",
               "tipo": "multiple",
-              "respuesta_esperada": "luna",
-              "pista": "Léelas seguiditas en voz alta: luuu-naaa.",
-              "explicacion": "Al unir «lu» y «na» formamos la palabra «luna».",
+              "respuesta_esperada": "mesa",
+              "pista": "Une los dos sonidos seguiditos en voz alta.",
+              "explicacion": "Al unir «me» y «sa» formamos la palabra «mesa».",
               "opciones": [
-                {"texto": "luna", "es_correcta": true},
-                {"texto": "lupa", "es_correcta": false},
-                {"texto": "cuna", "es_correcta": false}
+                {"texto": "mesa", "es_correcta": true},
+                {"texto": "cama", "es_correcta": false},
+                {"texto": "vaso", "es_correcta": false}
               ]
             }
           ]
