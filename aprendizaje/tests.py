@@ -1266,7 +1266,7 @@ class ContextoCurricularTutorTests(TestCase):
         prompt = generador.construir_prompt_actividad(ctx)
         self.assertIn('Contexto curricular automático', prompt)
         self.assertIn('Identificar las vocales (A, E, I, O, U)', prompt)
-        self.assertIn('¿Con qué vocal empieza la palabra 🐻 oso?', prompt)
+        self.assertIn('¿Con qué vocal empieza la palabra «oso»?', prompt)
 
         respuesta = self.client.get(reverse('nueva_actividad'))
         self.assertEqual(respuesta.status_code, 200)
@@ -1275,3 +1275,42 @@ class ContextoCurricularTutorTests(TestCase):
         self.assertContains(respuesta, 'Repasar las cinco vocales')
         self.assertContains(respuesta, 'name="descripcion"')
         self.assertContains(respuesta, 'minlength="10"')
+
+    def test_validador_contenido_detecta_huecos_rotos_emojis_y_fuera_de_tema(self):
+        from aprendizaje.services import validador_contenido
+
+        p_emoji = {'enunciado': '¿Cómo se dice 👄 «nariz» en inglés?'}
+        validador_contenido.sanear_emojis_pregunta(p_emoji, 'ingles', 'Partes del cuerpo')
+        self.assertEqual(p_emoji['enunciado'], '¿Cómo se dice 👃 «nariz» en inglés?')
+
+        malas_completar = [
+            {'enunciado': '¿Qué letra falta en «c_a_t» para decir «gato»?', 'respuesta_esperada': 'a'},
+            {'enunciado': '¿Qué letra falta en «pe_a» para decir «casa»?', 'respuesta_esperada': 'r'},
+        ]
+        self.assertEqual(
+            len(validador_contenido.validar_coherencia_actividad(malas_completar, 'espanol', 'Completar palabras', 'Palabras')),
+            2,
+        )
+        malas_silabas = [
+            {'enunciado': 'Si juntas las sílabas «pe» + «la», ¿qué formas?', 'respuesta_esperada': 'pelota'},
+        ]
+        self.assertEqual(
+            len(validador_contenido.validar_coherencia_actividad(malas_silabas, 'espanol', 'Formación de palabras', 'Palabras')),
+            1,
+        )
+
+        malas_ing = [
+            {'enunciado': '¿Cómo se dice perro en inglés?', 'respuesta_esperada': 'dog', 'explicacion': ''},
+        ]
+        errs_ing = validador_contenido.validar_coherencia_actividad(
+            malas_ing, 'ingles', 'Partes del cuerpo', 'Repaso del cuerpo humano'
+        )
+        self.assertEqual(len(errs_ing), 1)
+
+        malas_mat = [
+            {'enunciado': '¿Cuánto es 3 + 2?', 'respuesta_esperada': '6'},
+        ]
+        errs_mat = validador_contenido.validar_coherencia_actividad(
+            malas_mat, 'matematicas', 'Sumas', 'Sumas'
+        )
+        self.assertEqual(len(errs_mat), 1)

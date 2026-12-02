@@ -3,7 +3,7 @@ import unicodedata
 
 from dataclasses import dataclass
 
-from aprendizaje.services import contexto_tutor, ia
+from aprendizaje.services import contexto_tutor, ia, validador_contenido
 
 
 TOTAL_PREGUNTAS = 15
@@ -124,7 +124,10 @@ Escribe preguntas claras en español de México, en tono cálido y sin castigos.
 
 Reglas estrictas:
 - Enunciado corto (<= 12 palabras), una sola instrucción, sin negaciones ("NO").
-- Si necesita apoyo visual (contar, animales, objetos), usa emojis (máx. 10 iguales).
+- Usa español natural y correcto de México; en Español jamás uses palabras en inglés.
+- Cíñete exclusivamente al nivel indicado y apóyate en su banco de referencia.
+- No agregues emojis decorativos en preguntas de vocabulario, letras o sílabas; \
+úsalos solo cuando haya que contar objetos, completar patrones o describir escenas (máx. 10 iguales).
 - Tipo "multiple": exactamente 3 opciones cortas (1-4 palabras o número), \
 todas palabras reales y distintas entre sí (nunca palabras inventadas ni casi \
 iguales), 1 correcta; "respuesta_esperada" idéntico a la opción correcta.
@@ -143,14 +146,13 @@ REGLAS_MATERIA = {
 Reglas de Matemáticas:
 - Usa números acordes a la dificultad: básico, hasta 10; intermedio, \
 hasta 20; avanzado, hasta 50. Las sumas y restas no deben dar más de 20.
-- Incluye como máximo 5 preguntas de tipo "texto"; el resto son "multiple".
-- Para sumas y restas con objetos, usa emojis: "🍌🍌 + 🍌 = ?".""",
+- Verifica siempre que la operación matemática coincida con "respuesta_esperada".
+- Incluye como máximo 5 preguntas de tipo "texto"; el resto son "multiple".""",
 
     'espanol': """\
 Reglas de Español:
-- Todas las preguntas son de tipo "multiple".
-- Para letras, sílabas y palabras, apóyate en un emoji: \
-"¿Con qué letra empieza 🐻 oso?".
+- Todas las preguntas son de tipo "multiple" y usan únicamente palabras reales en español.
+- En letras, sílabas y completar palabras, verifica letra por letra que la respuesta forme o inicie realmente la palabra del enunciado.
 - Para lectura (cuentos cortos, comprensión), el texto que la niña escucha \
 va dentro del enunciado y no pasa de 3 oraciones cortas, seguido de la \
 pregunta.
@@ -159,14 +161,12 @@ o al final, con opciones cortas.""",
 
     'ingles': """\
 Reglas de Inglés:
-- Todas las preguntas son de tipo "multiple".
-- Los enunciados van en español y las palabras que se aprenden, en inglés: \
-"¿Cómo se dice 🐶 perro en inglés?" con opciones "dog", "cat", "bird". \
-También puedes preguntar al revés: "¿Qué significa red?" con opciones en \
-español.
-- La explicación va en español y puede incluir cómo se pronuncia la palabra, \
-escrito como se leería en español: "Amarillo se dice yellow (se pronuncia \
-'yélou')".""",
+- Todas las preguntas son de tipo "multiple" y tratan únicamente del vocabulario del nivel elegido.
+- Si preguntas «¿Cómo se dice ... en inglés?», las 3 opciones van en inglés. \
+Si preguntas «¿Qué significa ... en español?», las 3 opciones van en español \
+(nunca mezcles idiomas entre las 3 opciones).
+- La explicación va en español e incluye cómo suena la pronunciación en español \
+usando el banco de referencia del nivel.""",
 }
 
 EJEMPLO = """\
@@ -480,10 +480,11 @@ _PREFIJO_FELICITACION = re.compile(
 )
 
 
-def _reparar_borrador_local(preguntas, materia_slug, ultimo_intento=False):
+def _reparar_borrador_local(preguntas, materia_slug, titulo_nivel='', ultimo_intento=False):
     """
     Sanea pequeños tropiezos frecuentes en modelos locales de 7B sin relajar la
     calidad pedagógica de las preguntas:
+    - Corrige o elimina emojis alucinados que contradigan la palabra preguntada.
     - Si una pregunta de opción múltiple tiene exactamente 1 opción marcada
       como correcta, alinea ``respuesta_esperada`` con su texto exacto.
     - Si la explicación arranca con «¡Muy bien!», recorta ese saludo inicial.
@@ -499,6 +500,9 @@ def _reparar_borrador_local(preguntas, materia_slug, ultimo_intento=False):
     for pregunta in preguntas:
         if not isinstance(pregunta, dict):
             continue
+
+        validador_contenido.sanear_emojis_pregunta(pregunta, materia_slug, titulo_nivel)
+        validador_contenido.sanear_terminologia_espanol(pregunta, materia_slug)
 
         if pregunta.get('tipo') == 'multiple':
             opciones = pregunta.get('opciones') or []
@@ -557,7 +561,7 @@ def _system_para(solicitar):
 
 def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
                               max_intentos, al_reintentar, solicitar,
-                              validar_extra=None):
+                              validar_extra=None, titulo_nivel=''):
     """
     Pide las preguntas a la IA, las valida y, si hay problemas, le pide
     que los corrija (hasta ``max_intentos`` veces).
@@ -575,6 +579,7 @@ def _generar_con_correcciones(prompt, materia_slug, total, max_texto,
             _reparar_borrador_local(
                 preguntas,
                 materia_slug,
+                titulo_nivel=titulo_nivel,
                 ultimo_intento=(intento == max_intentos),
             )
         errores = validar(preguntas, materia_slug, total=total, max_texto=max_texto)
@@ -624,7 +629,7 @@ def generar_nivel(contexto, max_intentos=3, al_reintentar=None,
 # ---------------------------------------------------------------------------
 
 MAX_PREGUNTAS_ACTIVIDAD = 10
-TAMANO_LOTE_LOCAL = 3
+TAMANO_LOTE_LOCAL = 6
 
 
 @dataclass
@@ -694,12 +699,23 @@ def construir_prompt_actividad(contexto):
 
 def generar_actividad(contexto, max_intentos=3, al_reintentar=None,
                       solicitar=ia.solicitar_json):
+    if _es_local(solicitar) and max_intentos == 3:
+        max_intentos = 4
+
     if _es_local(solicitar) and contexto.cantidad > TAMANO_LOTE_LOCAL:
         return _generar_actividad_por_lotes(
             contexto,
             max_intentos=max_intentos,
             al_reintentar=al_reintentar,
             solicitar=solicitar,
+        )
+
+    def coherencia(preguntas):
+        return validador_contenido.validar_coherencia_actividad(
+            preguntas,
+            contexto.materia_slug,
+            contexto.titulo_nivel,
+            contexto.tema,
         )
 
     preguntas = _generar_con_correcciones(
@@ -710,6 +726,8 @@ def generar_actividad(contexto, max_intentos=3, al_reintentar=None,
         max_intentos=max_intentos,
         al_reintentar=al_reintentar,
         solicitar=solicitar,
+        validar_extra=coherencia,
+        titulo_nivel=contexto.titulo_nivel,
     )
     return [limpiar_pregunta(p) for p in preguntas]
 
@@ -740,13 +758,23 @@ def _generar_actividad_por_lotes(contexto, max_intentos, al_reintentar, solicita
         prompt = construir_prompt_actividad(subcontexto)
         if acumuladas:
             previos = '\n'.join(f'- {p["enunciado"]}' for p in acumuladas)
-            prompt += f'\n\nPreguntas ya generadas (no las repitas):\n{previos}'
+            prompt += (
+                f'\n\nMantente estrictamente en el nivel "{contexto.titulo_nivel}" '
+                f'y el tema "{contexto.tema}".\n'
+                f'Preguntas ya generadas (no las repitas):\n{previos}'
+            )
 
-        def sin_repetidas(preguntas):
-            errores = []
-            for idx, p in enumerate(preguntas, start=1):
-                if _clave_texto(p.get('enunciado', '')) in vistos:
-                    errores.append(f'Pregunta {idx}: repite una pregunta ya generada.')
+        def validar_lote(preguntas):
+            errores = validador_contenido.validar_coherencia_actividad(
+                preguntas,
+                contexto.materia_slug,
+                contexto.titulo_nivel,
+                contexto.tema,
+            )
+            if vistos:
+                for idx, p in enumerate(preguntas, start=1):
+                    if _clave_texto(p.get('enunciado', '')) in vistos:
+                        errores.append(f'Pregunta {idx}: repite una pregunta ya generada.')
             return errores
 
         nuevas = _generar_con_correcciones(
@@ -757,7 +785,8 @@ def _generar_actividad_por_lotes(contexto, max_intentos, al_reintentar, solicita
             max_intentos=max_intentos,
             al_reintentar=al_reintentar,
             solicitar=solicitar,
-            validar_extra=sin_repetidas if vistos else None,
+            validar_extra=validar_lote,
+            titulo_nivel=contexto.titulo_nivel,
         )
         for p in nuevas:
             limpia = limpiar_pregunta(p)
@@ -782,10 +811,16 @@ def generar_reemplazo(contexto, existentes, reemplazar, max_intentos=3,
     ]
     vistos = {_clave_texto(e) for e in otras + [reemplazar['enunciado']]}
 
-    def no_repetida(preguntas):
+    def validar_nueva(preguntas):
+        errores = validador_contenido.validar_coherencia_actividad(
+            preguntas,
+            contexto.materia_slug,
+            contexto.titulo_nivel,
+            contexto.tema,
+        )
         if _clave_texto(preguntas[0].get('enunciado', '')) in vistos:
-            return ['La pregunta repite una que ya está en la tarea.']
-        return []
+            errores.append('La pregunta repite una que ya está en la tarea.')
+        return errores
 
     prompt = (
         'El tutor está revisando una tarea corta y quiere cambiar una '
@@ -810,6 +845,7 @@ def generar_reemplazo(contexto, existentes, reemplazar, max_intentos=3,
         max_intentos=max_intentos,
         al_reintentar=None,
         solicitar=solicitar,
-        validar_extra=no_repetida,
+        validar_extra=validar_nueva,
+        titulo_nivel=contexto.titulo_nivel,
     )
     return limpiar_pregunta(preguntas[0])

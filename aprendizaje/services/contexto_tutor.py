@@ -92,7 +92,7 @@ def construir_bloque_curricular(materia_slug, titulo_nivel, dificultad, tema='',
         clave_dif = _clave_dificultad(dificultad)
         alcances = ficha.get('alcance_por_dificultad', {})
         alcance = alcances.get(clave_dif) or next(iter(alcances.values()), '')
-        vocab = ', '.join(ficha.get('vocabulario_clave', [])[:10])
+        vocab = ', '.join(ficha.get('vocabulario_clave', [])[:15])
 
         lineas.append(f'- Objetivo del nivel "{titulo_nivel}": {ficha.get("objetivo", "")}')
         if alcance:

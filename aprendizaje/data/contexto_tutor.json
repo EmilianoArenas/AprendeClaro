@@ -25,8 +25,21 @@
             "intermedio": "Saludos del día y cortesía: good morning, good night, thank you, you're welcome, sorry.",
             "avanzado": "Presentaciones y preguntas cortas: My name is..., How are you?, I am fine, Nice to meet you."
           },
-          "guia_formato": "Pregunta cómo se dice un saludo en inglés o qué significa en español, apoyándote en emojis expresivos (👋, ☀️, 🌙, 😊).",
-          "vocabulario_clave": ["hello", "goodbye", "good morning", "good night", "please", "thank you", "my name is", "how are you"],
+          "guia_formato": "Pregunta cómo se dice un saludo en inglés o qué significa en español sin agregar emojis innecesarios. En la explicación incluye siempre la pronunciación exacta del banco.",
+          "vocabulario_clave": [
+            "hola = Hello (pronunciación: jelóu)",
+            "adiós = Goodbye (gudbái)",
+            "buenos días = Good morning (gud mórning)",
+            "buenas tardes = Good afternoon (gud afternún)",
+            "buenas noches = Good night (gud náit)",
+            "por favor = Please (plis)",
+            "gracias = Thank you (zank iu)",
+            "de nada = You are welcome (iu ar uélcom)",
+            "perdón = Sorry (sóri)",
+            "¿cómo estás? = How are you? (jáu ar iu)",
+            "estoy bien = I am fine (ái am fáin)",
+            "me llamo... = My name is... (mái néim is)"
+          ],
           "temas_rapidos": [
             "Saludos al llegar y despedirse",
             "Palabras mágicas de cortesía",
@@ -36,27 +49,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice «hola» en inglés? 👋",
+              "enunciado": "¿Cómo se dice «hola» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Hello",
-              "pista": "Empieza con el sonido suave de la letra H.",
-              "explicacion": "Para saludar en inglés decimos Hello (se pronuncia 'jelóu').",
+              "pista": "Lo decimos al llegar y empieza con la letra H.",
+              "explicacion": "Hola en inglés se dice Hello (se pronuncia «jelóu»).",
               "opciones": [
-                {"texto": "Hello", "es_correcta": true},
-                {"texto": "Goodbye", "es_correcta": false},
-                {"texto": "Night", "es_correcta": false}
-              ]
-            },
-            {
-              "enunciado": "¿Qué significa «thank you» en español? 😊",
-              "tipo": "multiple",
-              "respuesta_esperada": "Gracias",
-              "pista": "Lo decimos cuando alguien nos comparte algo bonito.",
-              "explicacion": "Thank you significa «gracias» (se pronuncia 'zank iu').",
-              "opciones": [
-                {"texto": "Adiós", "es_correcta": false},
-                {"texto": "Gracias", "es_correcta": true},
-                {"texto": "Hola", "es_correcta": false}
+                {
+                  "texto": "Hello",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Goodbye",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Thank you",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -69,8 +79,21 @@
             "intermedio": "Números del 1 al 10 (one a ten) traduciendo o contando objetos.",
             "avanzado": "Números del 1 al 15 (incluyendo eleven, twelve, thirteen, fourteen, fifteen) y conteo directo en inglés."
           },
-          "guia_formato": "Combina traducción de números y conteo visual con emojis para elegir la palabra en inglés.",
-          "vocabulario_clave": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+          "guia_formato": "Pregunta cómo se dice un número en inglés o qué número significa en español usando las palabras exactas del banco.",
+          "vocabulario_clave": [
+            "1 uno = One (uán)",
+            "2 dos = Two (tu)",
+            "3 tres = Three (zri)",
+            "4 cuatro = Four (for)",
+            "5 cinco = Five (fáiv)",
+            "6 seis = Six (siks)",
+            "7 siete = Seven (séven)",
+            "8 ocho = Eight (éit)",
+            "9 nueve = Nine (náin)",
+            "10 diez = Ten (ten)",
+            "11 once = Eleven (iléven)",
+            "12 doce = Twelve (tuélv)"
+          ],
           "temas_rapidos": [
             "Números del 1 al 5",
             "Números del 1 al 10",
@@ -86,9 +109,18 @@
               "pista": "Cuenta en inglés desde uno: one, two...",
               "explicacion": "Hay 3 estrellas, y tres en inglés se dice Three (se pronuncia 'zri').",
               "opciones": [
-                {"texto": "Two", "es_correcta": false},
-                {"texto": "Three", "es_correcta": true},
-                {"texto": "Five", "es_correcta": false}
+                {
+                  "texto": "Two",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Three",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Five",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -101,8 +133,20 @@
             "intermedio": "Agrega orange, pink, purple, black, white.",
             "avanzado": "Todos los colores básicos más brown y gray, preguntando de qué color es un objeto en inglés."
           },
-          "guia_formato": "Usa emojis de colores u objetos claros (🍎, ☀️, 🐸, 🌸) para asociar el color con su nombre en inglés.",
-          "vocabulario_clave": ["red", "blue", "yellow", "green", "orange", "pink", "purple", "black", "white", "brown"],
+          "guia_formato": "Pregunta cómo se dice un color en inglés o qué color significa en español usando las traducciones y pronunciaciones exactas del banco.",
+          "vocabulario_clave": [
+            "rojo = Red (red)",
+            "azul = Blue (blu)",
+            "amarillo = Yellow (yélou)",
+            "verde = Green (grin)",
+            "naranja = Orange (óranch)",
+            "rosa = Pink (pink)",
+            "morado = Purple (pérpol)",
+            "negro = Black (blak)",
+            "blanco = White (juáit)",
+            "café = Brown (bráun)",
+            "gris = Gray (gréi)"
+          ],
           "temas_rapidos": [
             "Colores primarios en inglés",
             "Colores de las frutas",
@@ -112,15 +156,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice «amarillo» en inglés? ☀️",
+              "enunciado": "¿Cómo se dice «amarillo» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Yellow",
               "pista": "Es el color brillante del sol y de un pollito.",
-              "explicacion": "Amarillo en inglés se dice Yellow (se pronuncia 'yélou').",
+              "explicacion": "Amarillo en inglés se dice Yellow (se pronuncia «yélou»).",
               "opciones": [
-                {"texto": "Blue", "es_correcta": false},
-                {"texto": "Yellow", "es_correcta": true},
-                {"texto": "Red", "es_correcta": false}
+                {
+                  "texto": "Blue",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Yellow",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Red",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -133,8 +186,23 @@
             "intermedio": "Animales de la granja: cow, pig, horse, duck, chicken, sheep.",
             "avanzado": "Animales de la selva y el mar: lion, elephant, monkey, bear, turtle, dolphin."
           },
-          "guia_formato": "Acompaña siempre el animal con su emoji (🐶, 🐱, 🐮, 🦁) y alterna español→inglés e inglés→español.",
-          "vocabulario_clave": ["dog", "cat", "bird", "fish", "rabbit", "cow", "pig", "duck", "lion", "monkey", "elephant"],
+          "guia_formato": "Pregunta únicamente por animales usando las traducciones y pronunciaciones exactas del banco.",
+          "vocabulario_clave": [
+            "perro = Dog (dog)",
+            "gato = Cat (cat)",
+            "pájaro = Bird (berd)",
+            "pez = Fish (fish)",
+            "conejo = Rabbit (rábit)",
+            "vaca = Cow (cáu)",
+            "cerdo = Pig (pig)",
+            "pato = Duck (dak)",
+            "caballo = Horse (jors)",
+            "león = Lion (láion)",
+            "mono = Monkey (mónki)",
+            "elefante = Elephant (élefant)",
+            "tortuga = Turtle (tértol)",
+            "oso = Bear (ber)"
+          ],
           "temas_rapidos": [
             "Mascotas de la casa",
             "Animales de la granja",
@@ -144,15 +212,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice 🐶 «perro» en inglés?",
+              "enunciado": "¿Cómo se dice «conejo» en inglés?",
               "tipo": "multiple",
-              "respuesta_esperada": "Dog",
-              "pista": "Es una palabra cortita de tres letras que empieza con D.",
-              "explicacion": "Perro en inglés se dice Dog (se pronuncia 'dog').",
+              "respuesta_esperada": "Rabbit",
+              "pista": "Es un animalito de orejas largas que salta y empieza con R.",
+              "explicacion": "Conejo en inglés se dice Rabbit (se pronuncia «rábit»).",
               "opciones": [
-                {"texto": "Cat", "es_correcta": false},
-                {"texto": "Dog", "es_correcta": true},
-                {"texto": "Bird", "es_correcta": false}
+                {
+                  "texto": "Rabbit",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Duck",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Horse",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -165,8 +242,19 @@
             "intermedio": "Agrega abuelos y formas completas: grandma, grandpa, mother, father, family.",
             "avanzado": "Agrega aunt, uncle, cousin y frases cortas como My mom o My brother."
           },
-          "guia_formato": "Usa situaciones familiares cálidas y emojis claros (👩, 👨, 👶, 👵, 👴).",
-          "vocabulario_clave": ["mom", "dad", "sister", "brother", "baby", "grandma", "grandpa", "family"],
+          "guia_formato": "Pregunta únicamente por integrantes de la familia usando las palabras y pronunciaciones del banco.",
+          "vocabulario_clave": [
+            "mamá = Mom (mom)",
+            "papá = Dad (dad)",
+            "bebé = Baby (béibi)",
+            "hermana = Sister (síster)",
+            "hermano = Brother (bróder)",
+            "abuela = Grandma (gránma)",
+            "abuelo = Grandpa (gránpa)",
+            "familia = Family (fámili)",
+            "tía = Aunt (ant)",
+            "tío = Uncle (ánkol)"
+          ],
           "temas_rapidos": [
             "Mamá, papá y hermanos",
             "Mis abuelitos en inglés",
@@ -176,15 +264,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice «mamá» en inglés? 👩",
+              "enunciado": "¿Cómo se dice «mamá» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Mom",
-              "pista": "Suena parecido a mamá y empieza con la letra M.",
-              "explicacion": "Mamá en inglés se dice Mom (se pronuncia 'mom').",
+              "pista": "Es una palabra cortita de tres letras que empieza con M.",
+              "explicacion": "Mamá en inglés se dice Mom (se pronuncia «mom»).",
               "opciones": [
-                {"texto": "Mom", "es_correcta": true},
-                {"texto": "Dad", "es_correcta": false},
-                {"texto": "Baby", "es_correcta": false}
+                {
+                  "texto": "Mom",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Dad",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Sister",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -197,8 +294,21 @@
             "intermedio": "Salón y más útiles: ruler, scissors, eraser, chair, table.",
             "avanzado": "Escuela completa: school, teacher, notebook, pen, desk, window."
           },
-          "guia_formato": "Usa emojis de útiles (✏️, 📚, 🎒, ✂️) y preguntas directas sobre lo que llevamos en la mochila.",
-          "vocabulario_clave": ["book", "pencil", "backpack", "crayon", "scissors", "ruler", "eraser", "chair", "teacher", "school"],
+          "guia_formato": "Pregunta únicamente por útiles y objetos de la escuela usando el banco verificado.",
+          "vocabulario_clave": [
+            "libro = Book (buk)",
+            "lápiz = Pencil (pénsil)",
+            "mochila = Backpack (bákpak)",
+            "crayola = Crayon (kréion)",
+            "tijeras = Scissors (sísors)",
+            "regla = Ruler (rúler)",
+            "borrador = Eraser (iréiser)",
+            "silla = Chair (cher)",
+            "mesa = Table (téibol)",
+            "cuaderno = Notebook (nóutbuk)",
+            "maestra = Teacher (tícher)",
+            "escuela = School (skul)"
+          ],
           "temas_rapidos": [
             "Lo que llevo en mi mochila",
             "Útiles para dibujar y pintar",
@@ -208,15 +318,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice ✏️ «lápiz» en inglés?",
+              "enunciado": "¿Cómo se dice «lápiz» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Pencil",
-              "pista": "Empieza con la letra P, igual que pluma.",
-              "explicacion": "Lápiz en inglés se dice Pencil (se pronuncia 'pénsil').",
+              "pista": "Lo usamos para escribir y empieza con la letra P.",
+              "explicacion": "Lápiz en inglés se dice Pencil (se pronuncia «pénsil»).",
               "opciones": [
-                {"texto": "Book", "es_correcta": false},
-                {"texto": "Pencil", "es_correcta": true},
-                {"texto": "Chair", "es_correcta": false}
+                {
+                  "texto": "Book",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Pencil",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Chair",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -229,8 +348,21 @@
             "intermedio": "Cuerpo completo: ears, hair, arms, legs, feet.",
             "avanzado": "Acciones sencillas con el cuerpo: fingers, knees, shoulders, clap your hands."
           },
-          "guia_formato": "Relaciona la parte del cuerpo con lo que hacemos con ella (ver, escuchar, caminar) y su emoji (👀, 👃, 👄, ✋).",
-          "vocabulario_clave": ["head", "eyes", "nose", "mouth", "ears", "hands", "arms", "legs", "feet", "hair"],
+          "guia_formato": "Pregunta EXCLUSIVAMENTE por partes del cuerpo humano (NUNCA animales ni objetos). No pongas emojis junto a las partes del cuerpo para evitar confusiones visuales; usa las pronunciaciones exactas del banco.",
+          "vocabulario_clave": [
+            "cabeza = Head (jed)",
+            "ojos = Eyes (áis)",
+            "nariz = Nose (nóus)",
+            "boca = Mouth (máuz)",
+            "orejas = Ears (írs)",
+            "manos = Hands (jands)",
+            "brazos = Arms (arms)",
+            "piernas = Legs (legs)",
+            "pies = Feet (fit)",
+            "cabello = Hair (jer)",
+            "dedos = Fingers (fínguers)",
+            "rodillas = Knees (nis)"
+          ],
           "temas_rapidos": [
             "Partes de la cara",
             "Manos, brazos y pies",
@@ -240,15 +372,45 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice 👀 «ojos» en inglés?",
+              "enunciado": "¿Cómo se dice «nariz» en inglés?",
               "tipo": "multiple",
-              "respuesta_esperada": "Eyes",
-              "pista": "Con ellos miramos todo a nuestro alrededor.",
-              "explicacion": "Ojos en inglés se dice Eyes (se pronuncia 'áis').",
+              "respuesta_esperada": "Nose",
+              "pista": "Con ella olemos las flores y empieza con la letra N.",
+              "explicacion": "Nariz en inglés se dice Nose (se pronuncia «nóus»).",
               "opciones": [
-                {"texto": "Eyes", "es_correcta": true},
-                {"texto": "Nose", "es_correcta": false},
-                {"texto": "Hands", "es_correcta": false}
+                {
+                  "texto": "Nose",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Mouth",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Ears",
+                  "es_correcta": false
+                }
+              ]
+            },
+            {
+              "enunciado": "¿Qué significa «hands» en español?",
+              "tipo": "multiple",
+              "respuesta_esperada": "Manos",
+              "pista": "Las usamos para aplaudir, saludar y dibujar.",
+              "explicacion": "Hands quiere decir «manos» (se pronuncia «jands»).",
+              "opciones": [
+                {
+                  "texto": "Pies",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Manos",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Ojos",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -261,8 +423,21 @@
             "intermedio": "Comidas favoritas: chicken, rice, soup, juice, cookie, cake.",
             "avanzado": "Desayuno y postres: ice cream, sandwich, pizza, cereal, honey."
           },
-          "guia_formato": "Apóyate en emojis de comida (🥛, 🍞, 🧀, 🍪) en situaciones de desayuno o comida.",
-          "vocabulario_clave": ["water", "milk", "bread", "egg", "cheese", "juice", "chicken", "rice", "cookie", "cake", "ice cream"],
+          "guia_formato": "Pregunta únicamente por comidas y bebidas usando las traducciones y pronunciaciones del banco.",
+          "vocabulario_clave": [
+            "agua = Water (uóter)",
+            "leche = Milk (milk)",
+            "pan = Bread (bred)",
+            "huevo = Egg (eg)",
+            "queso = Cheese (chis)",
+            "jugo = Juice (yus)",
+            "pollo = Chicken (chíken)",
+            "arroz = Rice (ráis)",
+            "sopa = Soup (sup)",
+            "galleta = Cookie (kúki)",
+            "pastel = Cake (kéik)",
+            "helado = Ice cream (áis krim)"
+          ],
           "temas_rapidos": [
             "El desayuno en inglés",
             "Bebidas: agua, leche y jugo",
@@ -272,15 +447,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice 🥛 «leche» en inglés?",
+              "enunciado": "¿Cómo se dice «leche» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Milk",
-              "pista": "Es una palabra cortita que empieza con M.",
-              "explicacion": "Leche en inglés se dice Milk (se pronuncia 'milk').",
+              "pista": "Es una bebida blanca que tomamos en el desayuno y empieza con M.",
+              "explicacion": "Leche en inglés se dice Milk (se pronuncia «milk»).",
               "opciones": [
-                {"texto": "Water", "es_correcta": false},
-                {"texto": "Milk", "es_correcta": true},
-                {"texto": "Bread", "es_correcta": false}
+                {
+                  "texto": "Water",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Milk",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Bread",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -293,8 +477,21 @@
             "intermedio": "Más frutas y verduras básicas: strawberry, watermelon, carrot, tomato, potato.",
             "avanzado": "Combinación de frutas, verduras y sus colores: lemon, corn, lettuce, broccoli, pineapple."
           },
-          "guia_formato": "Acompaña cada fruta o verdura con su emoji (🍎, 🍌, 🍓, 🥕, 🌽).",
-          "vocabulario_clave": ["apple", "banana", "orange", "strawberry", "watermelon", "pear", "carrot", "tomato", "corn", "lemon"],
+          "guia_formato": "Pregunta únicamente por frutas y verduras usando el banco verificado.",
+          "vocabulario_clave": [
+            "manzana = Apple (ápol)",
+            "plátano = Banana (banána)",
+            "naranja = Orange (óranch)",
+            "fresa = Strawberry (stróberi)",
+            "sandía = Watermelon (uótermelon)",
+            "pera = Pear (per)",
+            "uva = Grape (gréip)",
+            "zanahoria = Carrot (kárrot)",
+            "tomate = Tomato (toméitou)",
+            "papa = Potato (potéitou)",
+            "elote = Corn (korn)",
+            "limón = Lemon (lémon)"
+          ],
           "temas_rapidos": [
             "Frutas dulces en inglés",
             "Verduras de la huerta",
@@ -304,15 +501,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice 🍎 «manzana» en inglés?",
+              "enunciado": "¿Cómo se dice «manzana» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Apple",
-              "pista": "Empieza con la letra A.",
-              "explicacion": "Manzana en inglés se dice Apple (se pronuncia 'ápol').",
+              "pista": "Es una fruta roja o verde muy rica y empieza con A.",
+              "explicacion": "Manzana en inglés se dice Apple (se pronuncia «ápol»).",
               "opciones": [
-                {"texto": "Apple", "es_correcta": true},
-                {"texto": "Banana", "es_correcta": false},
-                {"texto": "Carrot", "es_correcta": false}
+                {
+                  "texto": "Apple",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Carrot",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Pear",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -325,8 +531,21 @@
             "intermedio": "Prendas básicas: shirt, pants, dress, shoes, socks.",
             "avanzado": "Ropa de clima y juguetes mezclados: hat, jacket, sweater, bike, balloon, train."
           },
-          "guia_formato": "Usa emojis claros (⚽, 🧸, 🚗, 👕, 👟, 👒) diferenciando bien juguetes y ropa.",
-          "vocabulario_clave": ["ball", "doll", "car", "teddy bear", "kite", "balloon", "shirt", "pants", "dress", "shoes", "socks", "hat"],
+          "guia_formato": "Pregunta únicamente por juguetes y prendas de vestir usando el banco verificado.",
+          "vocabulario_clave": [
+            "pelota = Ball (bol)",
+            "muñeca = Doll (dol)",
+            "carrito = Car (kar)",
+            "osito de peluche = Teddy bear (tédi ber)",
+            "papalote = Kite (káit)",
+            "globo = Balloon (balún)",
+            "camisa = Shirt (shert)",
+            "pantalón = Pants (pants)",
+            "vestido = Dress (dres)",
+            "zapatos = Shoes (shus)",
+            "calcetines = Socks (soks)",
+            "sombrero = Hat (jat)"
+          ],
           "temas_rapidos": [
             "Mis juguetes favoritos",
             "Ropa de todos los días",
@@ -336,15 +555,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Cómo se dice ⚽ «pelota» en inglés?",
+              "enunciado": "¿Cómo se dice «pelota» en inglés?",
               "tipo": "multiple",
               "respuesta_esperada": "Ball",
-              "pista": "Empieza con B y rima un poquito con gol.",
-              "explicacion": "Pelota en inglés se dice Ball (se pronuncia 'bol').",
+              "pista": "Es redonda, sirve para jugar y empieza con la letra B.",
+              "explicacion": "Pelota en inglés se dice Ball (se pronuncia «bol»).",
               "opciones": [
-                {"texto": "Ball", "es_correcta": true},
-                {"texto": "Shoe", "es_correcta": false},
-                {"texto": "Hat", "es_correcta": false}
+                {
+                  "texto": "Ball",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Shoes",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Hat",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -358,7 +586,16 @@
             "avanzado": "Acciones cotidianas cortas: Let's play, I can jump, Look at the sun, I love my family."
           },
           "guia_formato": "Frases en inglés de 2 a 4 palabras máximo; pide qué significan en español o cómo decir una idea corta.",
-          "vocabulario_clave": ["I am happy", "I am sad", "I like", "I have", "It is big", "It is small", "Let's play", "I can run"],
+          "vocabulario_clave": [
+            "I am happy",
+            "I am sad",
+            "I like",
+            "I have",
+            "It is big",
+            "It is small",
+            "Let's play",
+            "I can run"
+          ],
           "temas_rapidos": [
             "Emociones: feliz y tranquilo",
             "Cosas que me gustan (I like...)",
@@ -374,9 +611,18 @@
               "pista": "Mira la carita sonriente: habla de cómo te sientes.",
               "explicacion": "I am happy significa «Estoy feliz» (se pronuncia 'ái am jápi').",
               "opciones": [
-                {"texto": "Estoy feliz", "es_correcta": true},
-                {"texto": "Tengo sueño", "es_correcta": false},
-                {"texto": "Tengo hambre", "es_correcta": false}
+                {
+                  "texto": "Estoy feliz",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Tengo sueño",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Tengo hambre",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -390,7 +636,18 @@
             "avanzado": "Combinaciones cortas como 'red apple', 'two dogs', 'blue ball' y frases breves."
           },
           "guia_formato": "Alterna temas variados para mantener la atención y usa emojis representativos en cada reactivo.",
-          "vocabulario_clave": ["hello", "three", "red", "dog", "mom", "pencil", "apple", "milk", "ball", "happy"],
+          "vocabulario_clave": [
+            "hello",
+            "three",
+            "red",
+            "dog",
+            "mom",
+            "pencil",
+            "apple",
+            "milk",
+            "ball",
+            "happy"
+          ],
           "temas_rapidos": [
             "Repaso general divertido",
             "Colores y animales juntos",
@@ -406,9 +663,18 @@
               "pista": "Apple es una fruta y red es su color.",
               "explicacion": "Red significa roja y apple es manzana: «manzana roja».",
               "opciones": [
-                {"texto": "Manzana roja", "es_correcta": true},
-                {"texto": "Perro azul", "es_correcta": false},
-                {"texto": "Pelota verde", "es_correcta": false}
+                {
+                  "texto": "Manzana roja",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Perro azul",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Pelota verde",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -426,8 +692,24 @@
             "intermedio": "Vocales al inicio o al final de palabras y consonantes muy sonoras (M, P, S, L, T).",
             "avanzado": "Identificar qué palabra empieza o termina con cierta vocal o consonante entre tres palabras."
           },
-          "guia_formato": "Acompaña la palabra con un emoji claro (🐻 oso, 🐝 abeja, 🍇 uvas) y pon opciones de una letra o una palabra corta.",
-          "vocabulario_clave": ["A", "E", "I", "O", "U", "abeja", "estrella", "iglú", "oso", "uvas", "mamá", "sol", "luna"],
+          "guia_formato": "Pregunta con qué vocal o letra empieza (o termina) una palabra clara en español. No agregues emojis aleatorios. Verifica que la palabra realmente empiece con la letra correcta.",
+          "vocabulario_clave": [
+            "abeja empieza con A",
+            "árbol empieza con A",
+            "avión empieza con A",
+            "elefante empieza con E",
+            "estrella empieza con E",
+            "escoba empieza con E",
+            "isla empieza con I",
+            "iglú empieza con I",
+            "iguana empieza con I",
+            "oso empieza con O",
+            "ojo empieza con O",
+            "oreja empieza con O",
+            "uvas empieza con U",
+            "uña empieza con U",
+            "uno empieza con U"
+          ],
           "temas_rapidos": [
             "Repasar las cinco vocales",
             "Vocales con animales",
@@ -437,15 +719,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Con qué vocal empieza la palabra 🐻 oso?",
+              "enunciado": "¿Con qué vocal empieza la palabra «oso»?",
               "tipo": "multiple",
               "respuesta_esperada": "O",
-              "pista": "Escucha el primer sonido cuando dices despacio: ooo-so.",
-              "explicacion": "Oso empieza con el sonido redondo de la vocal O.",
+              "pista": "Di la palabra muy despacito y escucha el primer sonido.",
+              "explicacion": "La palabra «oso» empieza con la vocal O.",
               "opciones": [
-                {"texto": "A", "es_correcta": false},
-                {"texto": "O", "es_correcta": true},
-                {"texto": "U", "es_correcta": false}
+                {
+                  "texto": "A",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "O",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "U",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -458,8 +749,21 @@
             "intermedio": "Sílabas con l, t, d, n, c, b y conteo de 2 o 3 sílabas dando palmadas.",
             "avanzado": "Sílabas finales, palabras de 3 sílabas (ma-ri-po-sa, pe-lo-ta) e identificar qué sílaba falta."
           },
-          "guia_formato": "Pide la sílaba inicial, final o cuántas palmadas (sílabas) tiene una palabra acompañada de su emoji.",
-          "vocabulario_clave": ["ma-no", "pa-to", "sa-po", "lu-na", "me-sa", "ca-sa", "pe-lo-ta", "to-ma-te"],
+          "guia_formato": "Pregunta con qué sílaba empieza o termina una palabra, o cuántas sílabas tiene. Verifica siempre la división silábica exacta con el banco.",
+          "vocabulario_clave": [
+            "ma-no (empieza con ma, 2 sílabas)",
+            "me-sa (me, 2)",
+            "mo-no (mo, 2)",
+            "pa-to (pa, 2)",
+            "pe-lo-ta (pe, 3)",
+            "pa-lo-ma (pa, 3)",
+            "sa-po (sa, 2)",
+            "so-pa (so, 2)",
+            "lu-na (lu, 2)",
+            "to-ma-te (to, 3)",
+            "ca-sa (ca, 2)",
+            "ma-ri-po-sa (ma, 4)"
+          ],
           "temas_rapidos": [
             "Sílabas con M y P (ma, pa...)",
             "Sílabas con S, L y T",
@@ -469,15 +773,24 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Con qué sílaba empieza 🦆 pato?",
+              "enunciado": "¿Con qué sílaba empieza la palabra «pato»?",
               "tipo": "multiple",
               "respuesta_esperada": "pa",
-              "pista": "Di la palabra dando dos palmadas y escucha cómo empieza.",
-              "explicacion": "Al separar pa - to, la primera sílaba que suena es «pa».",
+              "pista": "Separa la palabra dando dos palmadas y escucha la primera.",
+              "explicacion": "Al separar pa - to, la primera sílaba es «pa».",
               "opciones": [
-                {"texto": "pa", "es_correcta": true},
-                {"texto": "to", "es_correcta": false},
-                {"texto": "ma", "es_correcta": false}
+                {
+                  "texto": "pa",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "to",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "ma",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -491,7 +804,19 @@
             "avanzado": "Unir 3 sílabas directas (pe + lo + ta, co + ne + jo, pa + lo + ma)."
           },
           "guia_formato": "Muestra las sílabas exactas de la palabra separadas con signos más (verifica que al juntarlas den exactamente la palabra correcta, p. ej. «me» + «sa» = «mesa», «ca» + «ma» = «cama», «pe» + «lo» + «ta» = «pelota») y usa como opciones incorrectas otras dos palabras reales y cotidianas bien distintas (nunca palabras inventadas).",
-          "vocabulario_clave": ["ca+sa=casa", "me+sa=mesa", "ca+ma=cama", "si+lla=silla", "va+so=vaso", "pu+er+ta=puerta", "lu+na=luna", "ga+to=gato", "pa+to=pato", "pe+lo+ta=pelota", "co+ne+jo=conejo"],
+          "vocabulario_clave": [
+            "ca+sa=casa",
+            "me+sa=mesa",
+            "ca+ma=cama",
+            "si+lla=silla",
+            "va+so=vaso",
+            "pu+er+ta=puerta",
+            "lu+na=luna",
+            "ga+to=gato",
+            "pa+to=pato",
+            "pe+lo+ta=pelota",
+            "co+ne+jo=conejo"
+          ],
           "temas_rapidos": [
             "Unir dos sílabas sencillas",
             "Formar nombres de animales",
@@ -507,9 +832,18 @@
               "pista": "Une los dos sonidos seguiditos en voz alta.",
               "explicacion": "Al unir «me» y «sa» formamos la palabra «mesa».",
               "opciones": [
-                {"texto": "mesa", "es_correcta": true},
-                {"texto": "cama", "es_correcta": false},
-                {"texto": "vaso", "es_correcta": false}
+                {
+                  "texto": "mesa",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "cama",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "vaso",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -523,7 +857,13 @@
             "avanzado": "Rimas sencillas (gato/pato, luna/cuna) y adivinanzas muy directas de una oración."
           },
           "guia_formato": "Haz preguntas claras de una sola pista descriptiva con emojis amigables.",
-          "vocabulario_clave": ["animales", "objetos de casa", "frutas", "opuestos", "rimas sencillas"],
+          "vocabulario_clave": [
+            "animales",
+            "objetos de casa",
+            "frutas",
+            "opuestos",
+            "rimas sencillas"
+          ],
           "temas_rapidos": [
             "Adivina el animal",
             "Palabras opuestas (antónimos)",
@@ -539,9 +879,18 @@
               "pista": "Busca la palabra que también termina con «ato».",
               "explicacion": "«Gato» y «pato» terminan igual en «ato», por eso riman.",
               "opciones": [
-                {"texto": "pato", "es_correcta": true},
-                {"texto": "perro", "es_correcta": false},
-                {"texto": "luna", "es_correcta": false}
+                {
+                  "texto": "pato",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "perro",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "luna",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -554,8 +903,24 @@
             "intermedio": "Falta una consonante o sílaba inicial/final en palabras de dos sílabas: _ato 🐱, ca_a 🏠.",
             "avanzado": "Falta la sílaba intermedia en palabras de tres sílabas: pe___ta ⚽, ma___posa 🦋."
           },
-          "guia_formato": "Pon siempre un emoji que muestre sin ambigüedad qué palabra es, para que no haya dos respuestas posibles.",
-          "vocabulario_clave": ["vocal faltante", "sílaba inicial faltante", "sílaba media faltante"],
+          "guia_formato": "REGLA CRÍTICA: Toma una palabra en español real (NUNCA en inglés) y reemplaza EXACTAMENTE UNA letra o UNA sílaba por un solo guion bajo «_» (jamás pongas varios guiones separados como c_a_t). Al sustituir «_» por respuesta_esperada DEBE formarse exactamente la palabra nombrada en el enunciado. Usa los patrones verificados del banco.",
+          "vocabulario_clave": [
+            "«ga_o» + «t» = gato",
+            "«ca_a» + «s» = casa",
+            "«m_sa» + «e» = mesa",
+            "«p_to» + «a» = pato",
+            "«s_l» + «o» = sol",
+            "«l_na» + «u» = luna",
+            "«p_z» + «e» = pez",
+            "«fl_r» + «o» = flor",
+            "«c_ma» + «a» = cama",
+            "«v_so» + «a» = vaso",
+            "«pe_ro» + «r» = perro",
+            "«ár_ol» + «b» = árbol",
+            "«pe_ta» + «lo» = pelota",
+            "«co_jo» + «ne» = conejo",
+            "«za_to» + «pa» = zapato"
+          ],
           "temas_rapidos": [
             "Completar vocales faltantes",
             "Completar nombres de animales",
@@ -565,15 +930,45 @@
           ],
           "ejemplos": [
             {
-              "enunciado": "¿Qué letra falta en «ga_o» para decir 🐱 gato?",
+              "enunciado": "¿Qué letra falta en «ga_o» para decir «gato»?",
               "tipo": "multiple",
               "respuesta_esperada": "t",
-              "pista": "Escucha el sonido de la segunda sílaba: ga - to.",
-              "explicacion": "Con la letra «t» se completa la palabra «gato».",
+              "pista": "Escucha cómo suena la segunda mitad cuando dices ga - to.",
+              "explicacion": "Al poner la letra «t» en «ga_o» se forma «gato».",
               "opciones": [
-                {"texto": "t", "es_correcta": true},
-                {"texto": "p", "es_correcta": false},
-                {"texto": "l", "es_correcta": false}
+                {
+                  "texto": "t",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "p",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "l",
+                  "es_correcta": false
+                }
+              ]
+            },
+            {
+              "enunciado": "¿Qué sílaba falta en «pe_ta» para decir «pelota»?",
+              "tipo": "multiple",
+              "respuesta_esperada": "lo",
+              "pista": "Di la palabra en tres palmadas y escucha la sílaba de en medio.",
+              "explicacion": "Con la sílaba «lo» completamos pe - lo - ta: «pelota».",
+              "opciones": [
+                {
+                  "texto": "lo",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "ma",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "pa",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -587,7 +982,11 @@
             "avanzado": "Oraciones con verbos y adjetivos cotidianos que requieren fijarse en el contexto."
           },
           "guia_formato": "Usa tres guiones bajos (___) para el espacio vacío y opciones de 1 o 2 palabras.",
-          "vocabulario_clave": ["sustantivos cotidianos", "acciones simples", "lugares familiares"],
+          "vocabulario_clave": [
+            "sustantivos cotidianos",
+            "acciones simples",
+            "lugares familiares"
+          ],
           "temas_rapidos": [
             "Oraciones sobre animales",
             "Rutinas del día y la noche",
@@ -603,9 +1002,18 @@
               "pista": "Piensa dónde viven y nadan los peces.",
               "explicacion": "Los peces viven en el agua: «El pez nada en el agua».",
               "opciones": [
-                {"texto": "agua", "es_correcta": true},
-                {"texto": "árbol", "es_correcta": false},
-                {"texto": "cielo", "es_correcta": false}
+                {
+                  "texto": "agua",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "árbol",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "cielo",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -619,7 +1027,12 @@
             "avanzado": "Inferir por qué pasa algo sencillo (lleva paraguas porque llueve)."
           },
           "guia_formato": "En tareas del tutor genera preguntas tipo 'multiple' usando 2 o 3 emojis que ilustren la escena.",
-          "vocabulario_clave": ["acciones cotidianas", "emociones", "clima", "juegos"],
+          "vocabulario_clave": [
+            "acciones cotidianas",
+            "emociones",
+            "clima",
+            "juegos"
+          ],
           "temas_rapidos": [
             "Qué hacen los niños",
             "Emociones en situaciones diarias",
@@ -635,9 +1048,18 @@
               "pista": "Fíjate en las gotitas de lluvia y lo que lleva en la mano.",
               "explicacion": "Como está lloviendo, la niña usa su paraguas para no mojarse.",
               "opciones": [
-                {"texto": "Usa su paraguas", "es_correcta": true},
-                {"texto": "Come helado", "es_correcta": false},
-                {"texto": "Duerme en cama", "es_correcta": false}
+                {
+                  "texto": "Usa su paraguas",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Come helado",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Duerme en cama",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -651,7 +1073,12 @@
             "avanzado": "Secuencias de causa y efecto: preparar comida, construir algo, lavar las manos."
           },
           "guia_formato": "En tareas del tutor usa tipo 'multiple' mostrando la secuencia con emojis y flechas (🌱 ➡️ 🌿 ➡️ ❓) y preguntando qué sigue.",
-          "vocabulario_clave": ["primero", "después", "al final", "antes"],
+          "vocabulario_clave": [
+            "primero",
+            "después",
+            "al final",
+            "antes"
+          ],
           "temas_rapidos": [
             "Crecimiento de plantas y animales",
             "Rutina de la mañana",
@@ -667,9 +1094,18 @@
               "pista": "Primero está en el cascarón, luego nace... ¿y después?",
               "explicacion": "Primero es un huevo, luego sale del cascarón y al final crece el pollito.",
               "opciones": [
-                {"texto": "Crece el pollito 🐥", "es_correcta": true},
-                {"texto": "Cae nieve ❄️", "es_correcta": false},
-                {"texto": "Sale la luna 🌙", "es_correcta": false}
+                {
+                  "texto": "Crece el pollito 🐥",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Cae nieve ❄️",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Sale la luna 🌙",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -683,7 +1119,12 @@
             "avanzado": "Identificar el paso intermedio correcto para que una historia tenga sentido."
           },
           "guia_formato": "En tareas del tutor usa tipo 'multiple': cuenta una historia brevísima (2-3 frases) y pregunta qué pasó primero, después o al final.",
-          "vocabulario_clave": ["primero", "después", "al final", "inicio"],
+          "vocabulario_clave": [
+            "primero",
+            "después",
+            "al final",
+            "inicio"
+          ],
           "temas_rapidos": [
             "Qué pasó primero en el cuento",
             "Qué pasó al final de la historia",
@@ -699,9 +1140,18 @@
               "pista": "Escucha el principio de la historia: es lo primerito que hizo Tomás.",
               "explicacion": "Lo primero que hizo Tomás para preparar su sándwich fue poner el pan.",
               "opciones": [
-                {"texto": "Puso pan", "es_correcta": true},
-                {"texto": "Puso queso", "es_correcta": false},
-                {"texto": "Se durmió", "es_correcta": false}
+                {
+                  "texto": "Puso pan",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Puso queso",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Se durmió",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -715,7 +1165,12 @@
             "avanzado": "Comprender cómo se sintió el personaje o cómo resolvió algo sencillo."
           },
           "guia_formato": "Escribe el microcuento (máximo 2-3 oraciones muy breves) seguido de la pregunta dentro del mismo enunciado.",
-          "vocabulario_clave": ["personaje", "lugar", "emoción", "comprensión auditiva"],
+          "vocabulario_clave": [
+            "personaje",
+            "lugar",
+            "emoción",
+            "comprensión auditiva"
+          ],
           "temas_rapidos": [
             "Cuentos de animalitos amigos",
             "Cuentos mágicos sencillos",
@@ -731,9 +1186,18 @@
               "pista": "Es una verdura naranja que les encanta a los conejos.",
               "explicacion": "El cuento dice que la conejita Lola encontró una zanahoria naranja.",
               "opciones": [
-                {"texto": "Una zanahoria", "es_correcta": true},
-                {"texto": "Un zapato", "es_correcta": false},
-                {"texto": "Una pelota", "es_correcta": false}
+                {
+                  "texto": "Una zanahoria",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Un zapato",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Una pelota",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -747,7 +1211,14 @@
             "avanzado": "Sonidos de rr, tr, pl, fl (perro, tren, flor, plátano) identificando sus sílabas y sonidos."
           },
           "guia_formato": "En tareas generadas del tutor usa tipo 'multiple' enfocándote en cómo suena una palabra, cuántas sílabas suenan o cuál empieza con el mismo sonido.",
-          "vocabulario_clave": ["sonidos iniciales", "sílabas claras", "rr", "pl", "fl", "tr"],
+          "vocabulario_clave": [
+            "sonidos iniciales",
+            "sílabas claras",
+            "rr",
+            "pl",
+            "fl",
+            "tr"
+          ],
           "temas_rapidos": [
             "Sonidos suaves y fuertes de la R",
             "Palabras que suenan parecido",
@@ -763,9 +1234,18 @@
               "pista": "Dilas en voz alta y siente cuál hace vibrar fuerte tu lengua.",
               "explicacion": "«Carro» tiene el sonido fuerte «rr» igual que «perro».",
               "opciones": [
-                {"texto": "carro 🚗", "es_correcta": true},
-                {"texto": "pato 🦆", "es_correcta": false},
-                {"texto": "luna 🌙", "es_correcta": false}
+                {
+                  "texto": "carro 🚗",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "pato 🦆",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "luna 🌙",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -784,7 +1264,11 @@
             "avanzado": "Contar de 6 a 10 objetos iguales (nunca más de 10 emojis)."
           },
           "guia_formato": "Coloca en el enunciado exactamente la cantidad de emojis que indique la respuesta correcta (verifica el conteo exacto).",
-          "vocabulario_clave": ["contar", "cuántos hay", "1 al 10"],
+          "vocabulario_clave": [
+            "contar",
+            "cuántos hay",
+            "1 al 10"
+          ],
           "temas_rapidos": [
             "Contar frutas deliciosas",
             "Contar animalitos",
@@ -800,9 +1284,18 @@
               "pista": "Toca cada fresa con tu dedito mientras cuentas despacio.",
               "explicacion": "Contemos juntos: 1, 2, 3 y 4. ¡Hay 4 fresas!",
               "opciones": [
-                {"texto": "3", "es_correcta": false},
-                {"texto": "4", "es_correcta": true},
-                {"texto": "5", "es_correcta": false}
+                {
+                  "texto": "3",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "4",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "5",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -816,7 +1309,11 @@
             "avanzado": "Números hasta el 30 identificando cómo se escriben con dígitos."
           },
           "guia_formato": "Pregunta cuál es el número que corresponde a una palabra numérica (ej. «siete» → 7) o viceversa.",
-          "vocabulario_clave": ["uno a diez", "once a veinte", "dígitos"],
+          "vocabulario_clave": [
+            "uno a diez",
+            "once a veinte",
+            "dígitos"
+          ],
           "temas_rapidos": [
             "Números del 1 al 10",
             "Números del 11 al 20",
@@ -844,7 +1341,12 @@
             "avanzado": "Series ascendentes hasta el 20 y conteo de 2 en 2 sencillo (2, 4, 6...)."
           },
           "guia_formato": "Usa series visuales cortas como «3, 4, __» o preguntas directas de antes/después.",
-          "vocabulario_clave": ["antes", "después", "en medio", "qué número sigue"],
+          "vocabulario_clave": [
+            "antes",
+            "después",
+            "en medio",
+            "qué número sigue"
+          ],
           "temas_rapidos": [
             "Qué número va después",
             "Qué número va antes",
@@ -860,9 +1362,18 @@
               "pista": "Cuenta en voz alta: cinco, seis... ¿cuál dices después?",
               "explicacion": "Después del 5 y el 6 sigue el número 7.",
               "opciones": [
-                {"texto": "6", "es_correcta": false},
-                {"texto": "7", "es_correcta": true},
-                {"texto": "9", "es_correcta": false}
+                {
+                  "texto": "6",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "7",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "9",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -876,7 +1387,11 @@
             "avanzado": "Decenas exactas (10, 20, 30) y combinaciones de 2 decenas con unidades."
           },
           "guia_formato": "Habla de «grupos de 10» o «decenas» y «sueltos» o «unidades» de forma muy concreta.",
-          "vocabulario_clave": ["decena", "unidades", "grupo de 10"],
+          "vocabulario_clave": [
+            "decena",
+            "unidades",
+            "grupo de 10"
+          ],
           "temas_rapidos": [
             "Qué es una decena (grupos de 10)",
             "Armar números del 11 al 19",
@@ -892,9 +1407,18 @@
               "pista": "Una decena vale 10; súmale 3 más: 10 + 3.",
               "explicacion": "1 decena son 10, y con 3 unidades más formamos el 13.",
               "opciones": [
-                {"texto": "13", "es_correcta": true},
-                {"texto": "31", "es_correcta": false},
-                {"texto": "4", "es_correcta": false}
+                {
+                  "texto": "13",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "31",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "4",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -908,7 +1432,12 @@
             "avanzado": "Sumas mentales de dos números con resultado hasta 20."
           },
           "guia_formato": "Escribe siempre los números con dígitos acompañados de un emoji temático (por ejemplo «¿Cuánto es 2 🦕 + 3 🦕?») y verifica que la suma sea exacta.",
-          "vocabulario_clave": ["más (+)", "en total", "juntar", "sumar"],
+          "vocabulario_clave": [
+            "más (+)",
+            "en total",
+            "juntar",
+            "sumar"
+          ],
           "temas_rapidos": [
             "Sumas con frutas",
             "Sumas con animalitos",
@@ -924,9 +1453,18 @@
               "pista": "Empieza en 2 y cuenta 3 deditos más hacia adelante.",
               "explicacion": "2 dinosaurios más 3 dinosaurios son 5 en total.",
               "opciones": [
-                {"texto": "4", "es_correcta": false},
-                {"texto": "5", "es_correcta": true},
-                {"texto": "6", "es_correcta": false}
+                {
+                  "texto": "4",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "5",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "6",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -940,7 +1478,11 @@
             "avanzado": "Restas con números hasta 20 sin resultados negativos."
           },
           "guia_formato": "Nunca uses resultados negativos; verifica que minuendo menos sustraendo coincida exactamente con la respuesta.",
-          "vocabulario_clave": ["menos (-)", "quedan", "quitar"],
+          "vocabulario_clave": [
+            "menos (-)",
+            "quedan",
+            "quitar"
+          ],
           "temas_rapidos": [
             "Restas quitando frutas",
             "Globos y burbujas que se van",
@@ -956,9 +1498,18 @@
               "pista": "Pon 5 deditos arriba y baja 2 deditos.",
               "explicacion": "Si a 5 galletas le quitamos 2, nos quedan 3 galletas.",
               "opciones": [
-                {"texto": "2", "es_correcta": false},
-                {"texto": "3", "es_correcta": true},
-                {"texto": "7", "es_correcta": false}
+                {
+                  "texto": "2",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "3",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "7",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -972,7 +1523,13 @@
             "avanzado": "Relacionar objetos cotidianos (rueda, ventana, rebanada de pizza, puerta) con su figura geométrica."
           },
           "guia_formato": "Usa comparaciones cotidianas claras y preguntas sobre cantidad de lados o esquinas.",
-          "vocabulario_clave": ["círculo", "cuadrado", "triángulo", "rectángulo", "lados"],
+          "vocabulario_clave": [
+            "círculo",
+            "cuadrado",
+            "triángulo",
+            "rectángulo",
+            "lados"
+          ],
           "temas_rapidos": [
             "Círculo, cuadrado y triángulo",
             "Cuántos lados tiene cada figura",
@@ -988,9 +1545,18 @@
               "pista": "Su nombre empieza con «tri», que viene de tres.",
               "explicacion": "El triángulo tiene 3 lados rectos y 3 piquitos.",
               "opciones": [
-                {"texto": "Círculo", "es_correcta": false},
-                {"texto": "Triángulo", "es_correcta": true},
-                {"texto": "Cuadrado", "es_correcta": false}
+                {
+                  "texto": "Círculo",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "Triángulo",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "Cuadrado",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -1004,7 +1570,12 @@
             "avanzado": "Comparar números hasta el 50 eligiendo el mayor o el menor entre tres opciones."
           },
           "guia_formato": "Pregunta claramente «¿Qué número es mayor?» o «¿Qué número es menor?» sin usar símbolos abstractos (< o >) solos.",
-          "vocabulario_clave": ["mayor", "menor", "más grande", "más pequeño"],
+          "vocabulario_clave": [
+            "mayor",
+            "menor",
+            "más grande",
+            "más pequeño"
+          ],
           "temas_rapidos": [
             "Cuál número es mayor (hasta 10)",
             "Cuál número es menor (hasta 10)",
@@ -1020,9 +1591,18 @@
               "pista": "Cuenta con tus deditos y fíjate cuál grupo tiene más dulces.",
               "explicacion": "9 cosas son más que 4 cosas, así que el 9 es mayor.",
               "opciones": [
-                {"texto": "4", "es_correcta": false},
-                {"texto": "9", "es_correcta": true},
-                {"texto": "1", "es_correcta": false}
+                {
+                  "texto": "4",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "9",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "1",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -1036,7 +1616,11 @@
             "avanzado": "Patrones de 3 elementos ABCABC o numéricos sencillos."
           },
           "guia_formato": "Muestra al menos 4 o 5 elementos del patrón con emojis para que la repetición sea obvia a simple vista.",
-          "vocabulario_clave": ["patrón", "qué sigue", "serie"],
+          "vocabulario_clave": [
+            "patrón",
+            "qué sigue",
+            "serie"
+          ],
           "temas_rapidos": [
             "Patrones de dos colores",
             "Patrones con frutas",
@@ -1052,9 +1636,18 @@
               "pista": "Dilo en voz alta: manzana, plátano, manzana, plátano, manzana...",
               "explicacion": "Después de cada manzana siempre va un plátano 🍌.",
               "opciones": [
-                {"texto": "🍌", "es_correcta": true},
-                {"texto": "🍎", "es_correcta": false},
-                {"texto": "🍇", "es_correcta": false}
+                {
+                  "texto": "🍌",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "🍎",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "🍇",
+                  "es_correcta": false
+                }
               ]
             }
           ]
@@ -1068,7 +1661,12 @@
             "avanzado": "Problemas con resultado hasta 20 mezclando situaciones de agregar y quitar."
           },
           "guia_formato": "Mantén el enunciado corto (<= 14 palabras) con nombres cortos (Ana, Luis, Leo) y una sola operación clara.",
-          "vocabulario_clave": ["tiene y le regalan", "había y se fueron", "cuántos quedan", "cuántos tiene en total"],
+          "vocabulario_clave": [
+            "tiene y le regalan",
+            "había y se fueron",
+            "cuántos quedan",
+            "cuántos tiene en total"
+          ],
           "temas_rapidos": [
             "Problemas en la tiendita",
             "Problemas con mascotas y animales",
@@ -1084,9 +1682,18 @@
               "pista": "Empieza en 4 y cuenta 2 globos más hacia adelante.",
               "explicacion": "4 globos más 2 globos que le dieron suman 6 globos en total.",
               "opciones": [
-                {"texto": "5", "es_correcta": false},
-                {"texto": "6", "es_correcta": true},
-                {"texto": "2", "es_correcta": false}
+                {
+                  "texto": "5",
+                  "es_correcta": false
+                },
+                {
+                  "texto": "6",
+                  "es_correcta": true
+                },
+                {
+                  "texto": "2",
+                  "es_correcta": false
+                }
               ]
             }
           ]
