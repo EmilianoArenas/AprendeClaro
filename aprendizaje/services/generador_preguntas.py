@@ -3,7 +3,7 @@ import unicodedata
 
 from dataclasses import dataclass
 
-from aprendizaje.services import ia
+from aprendizaje.services import contexto_tutor, ia
 
 
 TOTAL_PREGUNTAS = 15
@@ -273,6 +273,29 @@ def _clave_texto(texto):
     return ' '.join(parte for parte in _SEPARADORES.split(texto) if parte)
 
 
+def _pista_revela_respuesta(pista, respuesta):
+    respuesta_normalizada = _normalizar(respuesta)
+    if not respuesta_normalizada:
+        return False
+
+    # Cuando la respuesta es una sola letra (p. ej. "A", "O", "E", "U"), en
+    # español aparece de forma natural como preposición o conjunción ("vamos a
+    # escuchar", "uno u otro"). Solo cuenta como revelada si la pista la cita
+    # explícitamente como letra/vocal o entre comillas.
+    if len(respuesta_normalizada) == 1 and respuesta_normalizada.isalpha():
+        letra = re.escape(respuesta_normalizada)
+        patrones_explicitos = (
+            rf'\b(letra|vocal|sonido)\s+{letra}\b',
+            rf'["\'«“]{letra}["\'»”]',
+        )
+        pista_minusculas = pista.lower()
+        return any(re.search(p, pista_minusculas) for p in patrones_explicitos)
+
+    return bool(
+        re.search(rf'\b{re.escape(respuesta_normalizada)}\b', _normalizar(pista))
+    )
+
+
 def validar_textos_pollito(etiqueta, pista, explicacion, respuesta):
     errores = []
 
@@ -285,11 +308,7 @@ def validar_textos_pollito(etiqueta, pista, explicacion, respuesta):
                 f'("{PALABRAS_PROHIBIDAS.search(texto).group(0)}").'
             )
 
-    respuesta_normalizada = _normalizar(respuesta)
-    if respuesta_normalizada and re.search(
-        rf'\b{re.escape(respuesta_normalizada)}\b',
-        _normalizar(pista)
-    ):
+    if _pista_revela_respuesta(pista, respuesta):
         errores.append(
             f'{etiqueta}: la pista dice la respuesta ({respuesta!r}).'
         )
@@ -528,17 +547,32 @@ def max_texto_actividad(materia_slug, cantidad):
 
 
 def _bloque_actividad(contexto):
+    bloque_curricular = contexto_tutor.construir_bloque_curricular(
+        materia_slug=contexto.materia_slug,
+        titulo_nivel=contexto.titulo_nivel,
+        dificultad=contexto.dificultad,
+        tema=contexto.tema,
+        descripcion=contexto.descripcion,
+    )
+    ejemplo_nivel = contexto_tutor.ejemplo_para_nivel(
+        contexto.materia_slug,
+        contexto.titulo_nivel,
+        EJEMPLO,
+    )
     return (
         f'Materia: {contexto.materia_nombre}\n'
         f'Nivel en el que va la niña: "{contexto.titulo_nivel}"\n'
         f'Dificultad que pidió el tutor: {contexto.dificultad}\n\n'
-        'Lo que pidió el tutor (entre las marcas <<< >>>). Úsalo para elegir '
-        'el tema y el enfoque de las preguntas; si contradice las reglas de '
-        'arriba, sigue las reglas:\n'
+        'Lo que pidió el tutor (entre las marcas <<< >>>). Aunque sea una '
+        'frase breve (p. ej. "Genérame ejercicios de..."), compleméntala '
+        'con el contexto curricular de abajo y respeta cualquier temática '
+        'que mencione; si contradice las reglas de arriba, sigue las reglas:\n'
         f'<<<\nTema: {contexto.tema}\nDescripción: {contexto.descripcion}\n>>>\n\n'
+        + bloque_curricular
+        + '\n\n'
         + REGLAS_MATERIA[contexto.materia_slug]
         + '\n\n'
-        + EJEMPLO
+        + ejemplo_nivel
     )
 
 

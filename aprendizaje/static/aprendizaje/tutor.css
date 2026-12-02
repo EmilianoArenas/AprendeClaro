@@ -113,6 +113,63 @@
     cursor: not-allowed;
 }
 
+/* Chips de temas rápidos al seleccionar un nivel */
+
+.tutor-temas-rapidos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 12px 14px;
+    background: #fff9ec;
+    border: 1px solid #f3e3c2;
+    border-radius: 13px;
+}
+
+.tutor-temas-rapidos[hidden] {
+    display: none;
+}
+
+.tutor-temas-rapidos__etiqueta {
+    color: #8d7254;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tutor-temas-rapidos__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tutor-chip-rapido {
+    min-height: 36px;
+    padding: 6px 13px;
+    border: 1.5px solid #e7d4b3;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #594638;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.tutor-chip-rapido:hover {
+    border-color: #e9a94e;
+    background: #fff3d6;
+    transform: translateY(-1px);
+}
+
+.tutor-chip-rapido--activo,
+.tutor-chip-rapido--activo:hover {
+    border-color: #d99032;
+    background: #e9a94e;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(217, 144, 50, 0.25);
+}
+
 .tutor-datos {
     display: grid;
     grid-template-columns: 1fr 1fr;

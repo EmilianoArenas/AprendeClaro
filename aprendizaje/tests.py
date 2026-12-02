@@ -1226,3 +1226,52 @@ class PronunciacionTests(TestCase):
         )
         self.assertEqual(resp_ok.status_code, 302)
         self.assertEqual(self.client.session[clave]['retro']['estado'], pollito.CORRECTA)
+
+
+class ContextoCurricularTutorTests(TestCase):
+    def test_json_cubre_todos_los_niveles_y_ejemplos_son_validos(self):
+        from aprendizaje.services import contexto_tutor
+
+        call_command('crear_niveles', verbosity=0)
+        niveles = list(Nivel.objects.select_related('materia'))
+        self.assertEqual(len(niveles), 33)
+
+        temas_mapa = contexto_tutor.temas_rapidos_por_nivel(niveles)
+        self.assertEqual(len(temas_mapa), 33)
+
+        for nivel in niveles:
+            slug = contexto_tutor.SLUG_POR_NOMBRE[nivel.materia.nombre]
+            ficha = contexto_tutor.ficha_nivel(slug, nivel.titulo, numero=nivel.numero)
+            self.assertIsNotNone(ficha, f'Falta ficha para {nivel.materia.nombre} - {nivel.titulo}')
+            self.assertGreaterEqual(len(ficha.get('temas_rapidos', [])), 4)
+            ejemplos = ficha.get('ejemplos', [])
+            self.assertGreaterEqual(len(ejemplos), 1)
+            errores = generador.validar(ejemplos, slug, total=len(ejemplos), max_texto=len(ejemplos))
+            self.assertEqual(errores, [], f'Errores en {nivel.titulo}: {errores}')
+
+    def test_prompt_enriquece_frase_corta_del_tutor_y_formulario_muestra_chips(self):
+        call_command('crear_niveles', verbosity=0)
+        nivel_vocales = Nivel.objects.select_related('materia').get(
+            materia__nombre='Español', titulo='Vocales y letras'
+        )
+        ctx = generador.ContextoActividad(
+            materia_slug='espanol',
+            materia_nombre='Español',
+            titulo_nivel=nivel_vocales.titulo,
+            dificultad='Básico',
+            tema='Repasar las cinco vocales',
+            descripcion='Genérame ejercicios para repasar vocales',
+            cantidad=3,
+        )
+        prompt = generador.construir_prompt_actividad(ctx)
+        self.assertIn('Contexto curricular automático', prompt)
+        self.assertIn('Identificar las vocales (A, E, I, O, U)', prompt)
+        self.assertIn('¿Con qué vocal empieza la palabra 🐻 oso?', prompt)
+
+        respuesta = self.client.get(reverse('nueva_actividad'))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, 'id="contenedor-temas-rapidos"')
+        self.assertContains(respuesta, 'id="temas-por-nivel"')
+        self.assertContains(respuesta, 'Repasar las cinco vocales')
+        self.assertContains(respuesta, 'name="descripcion"')
+        self.assertContains(respuesta, 'minlength="10"')

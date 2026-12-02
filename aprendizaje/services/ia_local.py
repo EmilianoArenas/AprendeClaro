@@ -23,7 +23,7 @@ from aprendizaje.services.ia import ErrorIA
 URL_POR_DEFECTO = 'http://localhost:11434'
 TIEMPO_MAXIMO_POR_DEFECTO = 300  # segundos; un modelo local puede ser lento
 TEMPERATURA_POR_DEFECTO = 0.5
-NUM_CTX_POR_DEFECTO = 2048
+NUM_CTX_POR_DEFECTO = 4096
 
 # Algunos modelos de razonamiento (p. ej. DeepSeek-R1) escriben su
 # "pensamiento" antes de la respuesta.

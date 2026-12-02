@@ -10,7 +10,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from aprendizaje.models import Actividad, Materia, Nivel, Puntos,RegistroPuntos
-from aprendizaje.services import actividades, pollito, voz
+from aprendizaje.services import actividades, contexto_tutor, pollito, voz
 from aprendizaje.services.recompensas import actualizar_recompensas,consumir_partida
 from django.http import JsonResponse
 
@@ -602,9 +602,14 @@ def nueva_actividad(request):
         else:
             return redirect('ver_actividad', actividad_id=actividad.id)
 
+    niveles = list(
+        Nivel.objects.select_related('materia').order_by('materia__id', 'numero')
+    )
+
     return render(request, 'aprendizaje/tutor.html', {
         'materias': Materia.objects.all().order_by('id'),
-        'niveles': Nivel.objects.select_related('materia').order_by('materia__id', 'numero'),
+        'niveles': niveles,
+        'temas_por_nivel': contexto_tutor.temas_rapidos_por_nivel(niveles),
         'dificultades': Nivel.Dificultad.choices,
         'cantidades': range(1, 11),
         'datos': datos,

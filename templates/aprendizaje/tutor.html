@@ -4,7 +4,7 @@
 {% block titulo %}Nueva tarea{% endblock %}
 
 {% block estilos %}
-    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=14">
 {% endblock %}
 
 {% block barra %}
@@ -73,6 +73,11 @@
                 value="{{ datos.tema|default:'' }}"
                 required
             >
+
+            <div class="tutor-temas-rapidos" id="contenedor-temas-rapidos" hidden>
+                <span class="tutor-temas-rapidos__etiqueta">Temas rápidos del nivel (toca uno para llenar el tema):</span>
+                <div class="tutor-temas-rapidos__lista" id="lista-temas-rapidos" role="group" aria-label="Temas rápidos sugeridos"></div>
+            </div>
         </div>
 
         <div class="tutor-campo">
@@ -84,7 +89,7 @@
                 rows="4"
                 minlength="10"
                 maxlength="1000"
-                placeholder="Ej. Sumas de dos números con resultado hasta 10, usando frutas para contar."
+                placeholder="Ej. Genérame ejercicios de sumas con temática de dinosaurios, o Genérame ejercicios para repasar vocales."
                 required
             >{{ datos.descripcion|default:'' }}</textarea>
         </div>
@@ -155,13 +160,61 @@
     </form>
 </section>
 
+{{ temas_por_nivel|json_script:"temas-por-nivel" }}
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const materiaSelect = document.getElementById('materia');
         const nivelSelect = document.getElementById('nivel');
+        const temaInput = document.getElementById('tema');
+        const descripcionInput = document.getElementById('descripcion');
+        const contenedorTemas = document.getElementById('contenedor-temas-rapidos');
+        const listaTemas = document.getElementById('lista-temas-rapidos');
+        const datosTemasEl = document.getElementById('temas-por-nivel');
+        const temasPorNivel = datosTemasEl ? JSON.parse(datosTemasEl.textContent) : {};
 
         const opcionesNivel = Array.from(nivelSelect.options)
             .filter(opcion => opcion.value !== '');
+
+        function marcarChipActivo() {
+            const actual = temaInput.value.trim().toLowerCase();
+            Array.from(listaTemas.children).forEach(boton => {
+                const coincide = boton.dataset.tema.toLowerCase() === actual;
+                boton.classList.toggle('tutor-chip-rapido--activo', coincide);
+                boton.setAttribute('aria-pressed', coincide ? 'true' : 'false');
+            });
+        }
+
+        function renderizarTemasRapidos() {
+            const nivelId = nivelSelect.value;
+            const temas = temasPorNivel[nivelId] || [];
+            listaTemas.innerHTML = '';
+
+            if (!temas.length) {
+                contenedorTemas.hidden = true;
+                return;
+            }
+
+            temas.forEach(function (tema) {
+                const boton = document.createElement('button');
+                boton.type = 'button';
+                boton.className = 'tutor-chip-rapido';
+                boton.dataset.tema = tema;
+                boton.textContent = tema;
+                boton.setAttribute('aria-pressed', 'false');
+                boton.addEventListener('click', function () {
+                    temaInput.value = tema;
+                    marcarChipActivo();
+                    if (!descripcionInput.value.trim()) {
+                        descripcionInput.focus();
+                    }
+                });
+                listaTemas.appendChild(boton);
+            });
+
+            contenedorTemas.hidden = false;
+            marcarChipActivo();
+        }
 
         function actualizarNiveles(conservar) {
             const materiaSeleccionada = materiaSelect.value;
@@ -186,11 +239,15 @@
             if (conservar && anterior) {
                 nivelSelect.value = anterior;
             }
+
+            renderizarTemasRapidos();
         }
 
         materiaSelect.addEventListener('change', function () {
             actualizarNiveles(false);
         });
+        nivelSelect.addEventListener('change', renderizarTemasRapidos);
+        temaInput.addEventListener('input', marcarChipActivo);
         actualizarNiveles(true);
 
         document.getElementById('form-tarea').addEventListener('submit', function () {
