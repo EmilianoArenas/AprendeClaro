@@ -252,19 +252,20 @@ function moverComputadora() {
         pelota.x = ANCHO / 2;
         pelota.y = ALTO / 2;
 
-        pelota.velocidadX = 13 * direccion;//--------
-        pelota.velocidadY = Math.random() * 4- 2//------
+        pelota.velocidadX = 7 * direccion;
+        pelota.velocidadY = (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 2);
     }
 
     // COLISIONES
     function comprobarColision() {
 
         // Pared superior e inferior
-        if (
-            pelota.y - pelota.radio <= 0 ||
-            pelota.y + pelota.radio >= ALTO
-        ) {
-            pelota.velocidadY *= -1;
+        if (pelota.y - pelota.radio <= 0) {
+            pelota.y = pelota.radio;
+            pelota.velocidadY = Math.abs(pelota.velocidadY);
+        } else if (pelota.y + pelota.radio >= ALTO) {
+            pelota.y = ALTO - pelota.radio;
+            pelota.velocidadY = -Math.abs(pelota.velocidadY);
         }
 
         // Paleta del jugador
@@ -300,7 +301,7 @@ function moverComputadora() {
     // COMPROBAR PUNTOS
     function comprobarPunto() {
 
-        // Punto para el jugador
+        // Punto para la computadora
         if (pelota.x < 0) {
 
             computadora.puntos++;
@@ -308,14 +309,14 @@ function moverComputadora() {
             actualizarMarcador();
 
             if (computadora.puntos >= PUNTOS_PARA_GANAR) {
-                finalizarJuego(true);
+                finalizarJuego(false);
                 return;
             }
 
             reiniciarPelota(1);
         }
 
-        // Punto para la computadora
+        // Punto para el jugador
         if (pelota.x > ANCHO) {
 
             jugador.puntos++;
@@ -323,7 +324,7 @@ function moverComputadora() {
             actualizarMarcador();
 
             if (jugador.puntos >= PUNTOS_PARA_GANAR) {
-                finalizarJuego(false);
+                finalizarJuego(true);
                 return;
             }
 
@@ -381,8 +382,8 @@ function moverComputadora() {
         botonCerrar.hidden = true;
 
         resultadoFinal.textContent = ganoJugador
-            ? 'Sigue intentando '
-            : 'Ganaste ';
+            ? '¡Ganaste!'
+            : '¡Sigue intentando!';
 
         mensajeFinal.hidden = false;
 
@@ -419,7 +420,7 @@ function moverComputadora() {
             }
 
             mensajeRecompensa.textContent =
-                Te quedan ${datos.partidas_restantes} partidas de Ping Pong.;
+                `Te quedan ${datos.partidas_restantes} partidas de Ping Pong.`;
 
         } catch (error) {
 
@@ -478,6 +479,31 @@ function moverComputadora() {
             teclas.abajo = false;
         }
     });
+    // CONTROLES TÁCTILES / ARRASTRE EN CELULAR
+    function moverConPuntero(clienteY) {
+        if (modal.hidden || !juegoActivo || !jugador) return;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.height) return;
+        const escalaY = ALTO / rect.height;
+        const posicionY = (clienteY - rect.top) * escalaY - paleta.alto / 2;
+        jugador.y = Math.max(0, Math.min(ALTO - paleta.alto, posicionY));
+    }
+
+    canvas.addEventListener('touchmove', (event) => {
+        if (modal.hidden || !juegoActivo) return;
+        if (event.touches.length > 0) {
+            event.preventDefault();
+            moverConPuntero(event.touches[0].clientY);
+        }
+    }, { passive: false });
+
+    canvas.addEventListener('touchstart', (event) => {
+        if (modal.hidden || !juegoActivo) return;
+        if (event.touches.length > 0) {
+            moverConPuntero(event.touches[0].clientY);
+        }
+    }, { passive: true });
+
     // BOTONES DEL MODAL
 
     botonCerrar.addEventListener('click', cerrarModal);
