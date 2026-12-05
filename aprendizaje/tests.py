@@ -529,6 +529,72 @@ class PantallasTests(TestCase):
         self.assertNotContains(respuesta, reverse('iniciar_nivel', args=[self.niveles[2].id]))
         self.assertNotContains(respuesta, reverse('iniciar_nivel', args=[nivel_4.id]))
 
+    def test_espanol_nivel_10_sin_preguntas_se_oculta_y_no_bloquea_el_11(self):
+        espanol = Materia.objects.create(nombre='Español')
+        niveles = {}
+        for numero, titulo in (
+            (9, 'Ordenar historias'),
+            (10, 'Cuentos cortos'),
+            (11, 'Pronunciación'),
+        ):
+            niveles[numero] = Nivel.objects.create(
+                materia=espanol,
+                numero=numero,
+                dificultad=Nivel.Dificultad.AVANZADO,
+                titulo=titulo,
+            )
+
+        for numero in (9, 11):
+            for i in range(6):
+                pregunta = Pregunta.objects.create(
+                    codigo=f'ESP-N{numero:02d}-P{i:03d}',
+                    nivel=niveles[numero],
+                    enunciado='¿?',
+                    tipo='multiple',
+                    respuesta_esperada='1',
+                )
+                OpcionRespuesta.objects.create(
+                    pregunta=pregunta, texto='1', es_correcta=True
+                )
+
+        Puntos.objects.create(
+            materia=espanol, nivel=niveles[9], puntos=50, completado=True
+        )
+
+        respuesta_materias = self.client.get(reverse('listar_materias'))
+        self.assertContains(respuesta_materias, '1 de 2 niveles')
+
+        respuesta_niveles = self.client.get(reverse('listar_niveles', args=[espanol.id]))
+        camino = respuesta_niveles.context['camino']
+        self.assertEqual([paso['nivel'].numero for paso in camino], [9, 11])
+        self.assertEqual([paso['estado'] for paso in camino], ['completado', 'disponible'])
+        self.assertNotContains(respuesta_niveles, 'Cuentos cortos')
+
+        iniciar_11 = self.client.get(reverse('iniciar_nivel', args=[niveles[11].id]))
+        self.assertRedirects(iniciar_11, reverse('mostrar_pregunta', args=[niveles[11].id]))
+
+        res_9 = self.client.get(reverse('resultado_partida', args=[niveles[9].id]))
+        self.assertEqual(res_9.context['siguiente_nivel'], niveles[11])
+        self.assertTrue(res_9.context['hay_mas_niveles'])
+
+        # Si el nivel 10 llega a tener preguntas suficientes, vuelve a mostrarse.
+        for i in range(6):
+            pregunta = Pregunta.objects.create(
+                codigo=f'ESP-N10-P{i:03d}',
+                nivel=niveles[10],
+                enunciado='¿?',
+                tipo='multiple',
+                respuesta_esperada='1',
+            )
+            OpcionRespuesta.objects.create(
+                pregunta=pregunta, texto='1', es_correcta=True
+            )
+
+        camino_con_10 = self.client.get(
+            reverse('listar_niveles', args=[espanol.id])
+        ).context['camino']
+        self.assertEqual([paso['nivel'].numero for paso in camino_con_10], [9, 10, 11])
+
     def test_pregunta_muestra_pollito_desde_el_inicio(self):
         nivel = self.niveles[0]
         self.client.get(reverse('iniciar_nivel', args=[nivel.id]))

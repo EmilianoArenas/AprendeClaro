@@ -42,6 +42,25 @@ def _estilo(materia):
     return ESTILO_MATERIAS.get(materia.nombre, ('⭐', 'general'))
 
 
+def _es_nivel_oculto(nivel, activas):
+    """Oculta temporalmente Español 10 (Cuentos cortos) si no tiene preguntas."""
+    return (
+        nivel.materia.nombre == 'Español'
+        and nivel.numero == 10
+        and activas < TOTAL_PREGUNTAS
+    )
+
+
+def _niveles_visibles(materia):
+    niveles = (
+        materia.niveles
+        .select_related('materia')
+        .annotate(activas=Count('preguntas', filter=PREGUNTAS_DEL_NIVEL))
+        .order_by('numero')
+    )
+    return [n for n in niveles if not _es_nivel_oculto(n, n.activas)]
+
+
 # ---------------------------------------------------------------------------
 # Inicio y camino de niveles
 # ---------------------------------------------------------------------------
@@ -50,7 +69,7 @@ def listar_materias(request):
     materias = []
 
     for materia in Materia.objects.all().order_by('id'):
-        total_niveles = materia.niveles.count()
+        total_niveles = len(_niveles_visibles(materia))
         puntos_materia = list(
             Puntos.objects.filter(materia=materia, completado=True)
         )
@@ -202,7 +221,7 @@ def restaurar_tarea(request, actividad_id):
 
 
 def _niveles_desbloqueados_ids(materia):
-    niveles = list(materia.niveles.order_by('numero'))
+    niveles = _niveles_visibles(materia)
     completados = set(
         Puntos.objects.filter(materia=materia, completado=True)
         .values_list('nivel_id', flat=True)
@@ -218,11 +237,7 @@ def _niveles_desbloqueados_ids(materia):
 
 def listar_niveles(request, materia_id):
     materia = get_object_or_404(Materia, id=materia_id)
-    niveles = list(
-        materia.niveles
-        .annotate(activas=Count('preguntas', filter=PREGUNTAS_DEL_NIVEL))
-        .order_by('numero')
-    )
+    niveles = _niveles_visibles(materia)
 
     progreso = {
         p.nivel_id: p
@@ -555,22 +570,22 @@ def _guardar_resultado_actividad(actividad,puntos):
 
 
 def resultado_partida(request, nivel_id):
-    nivel = get_object_or_404(Nivel, id=nivel_id)
+    nivel = get_object_or_404(Nivel.objects.select_related('materia'), id=nivel_id)
 
+    posteriores = [
+        n for n in _niveles_visibles(nivel.materia)
+        if n.numero > nivel.numero
+    ]
+    siguiente_candidato = posteriores[0] if posteriores else None
     siguiente_nivel = (
-        Nivel.objects
-        .filter(materia=nivel.materia, numero=nivel.numero + 1)
-        .annotate(activas=Count('preguntas', filter=PREGUNTAS_DEL_NIVEL))
-        .filter(activas__gte=TOTAL_PREGUNTAS)
-        .first()
+        siguiente_candidato
+        if siguiente_candidato and siguiente_candidato.activas >= TOTAL_PREGUNTAS
+        else None
     )
 
     return _resultado(request, _juego_nivel(nivel), {
         'siguiente_nivel': siguiente_nivel,
-        'hay_mas_niveles': Nivel.objects.filter(
-            materia=nivel.materia,
-            numero__gt=nivel.numero
-        ).exists(),
+        'hay_mas_niveles': bool(posteriores),
     })
 
 
