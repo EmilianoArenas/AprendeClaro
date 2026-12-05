@@ -16,7 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const detalle = document.getElementById('detalle-viborita');
 
     const botonCerrar = document.getElementById('cerrar-viborita');
+    const botonPausar = document.getElementById('pausar-viborita');
     const botonVolver = document.getElementById('volver-viborita');
+    const avisoError = document.getElementById('error-viborita');
+    const avisoErrorTexto = document.getElementById('error-viborita-texto');
+    const botonSalirForzado = document.getElementById('salir-forzado-viborita');
 
     const csrfToken = document.querySelector(
         '#csrf-viborita [name=csrfmiddlewaretoken]'
@@ -66,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let puntuacion = 0;
     let juegoActivo = false;
+    let enPausa = false;
     let partidaFinalizada = false;
     let finalEnviado = false;
 
@@ -216,11 +221,20 @@ document.addEventListener('DOMContentLoaded', () => {
         marcador.textContent = puntuacion;
 
         juegoActivo = true;
+        enPausa = false;
         partidaFinalizada = false;
         finalEnviado = false;
 
         resultado.hidden = true;
         botonCerrar.hidden = false;
+        if (avisoError) {
+            avisoError.hidden = true;
+        }
+        if (botonPausar) {
+            botonPausar.hidden = false;
+            botonPausar.textContent = '⏸ Pausar';
+            botonPausar.setAttribute('aria-pressed', 'false');
+        }
 
         crearRocas();
         crearEnemigos();
@@ -371,9 +385,32 @@ document.addEventListener('DOMContentLoaded', () => {
         siguienteDireccion = nuevaDireccion;
     }
 
+    function alternarPausa() {
+        if (!juegoActivo || partidaFinalizada) return;
+        enPausa = !enPausa;
+        if (botonPausar) {
+            botonPausar.textContent = enPausa ? '▶ Seguir' : '⏸ Pausar';
+            botonPausar.setAttribute('aria-pressed', enPausa ? 'true' : 'false');
+        }
+    }
+
     document.addEventListener('keydown', event => {
 
-        if (modal.hidden || !juegoActivo) return;
+        if (modal.hidden) return;
+
+        if (event.key === 'Escape' && !partidaFinalizada) {
+            event.preventDefault();
+            cerrarModal();
+            return;
+        }
+
+        if (!juegoActivo) return;
+
+        if (event.key === ' ' || event.key === 'p' || event.key === 'P') {
+            event.preventDefault();
+            alternarPausa();
+            return;
+        }
 
         const teclas = {
             ArrowUp: 'arriba',
@@ -385,11 +422,45 @@ document.addEventListener('DOMContentLoaded', () => {
         const nuevaDireccion = teclas[event.key];
 
         if (nuevaDireccion) {
-
             event.preventDefault();
+            if (enPausa) alternarPausa();
             cambiarDireccion(nuevaDireccion);
         }
     });
+
+    // Controles táctiles: cruceta en pantalla y deslizamiento sobre el tablero
+    document.querySelectorAll('.boton-cruceta[data-direccion]').forEach(boton => {
+        boton.addEventListener('click', () => {
+            if (modal.hidden || !juegoActivo) return;
+            if (enPausa) alternarPausa();
+            cambiarDireccion(boton.getAttribute('data-direccion'));
+        });
+    });
+
+    let toqueInicioX = null;
+    let toqueInicioY = null;
+
+    canvas.addEventListener('touchstart', event => {
+        if (modal.hidden || !juegoActivo || !event.touches.length) return;
+        toqueInicioX = event.touches[0].clientX;
+        toqueInicioY = event.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', event => {
+        if (modal.hidden || !juegoActivo || toqueInicioX === null || !event.touches.length) return;
+        const dx = event.touches[0].clientX - toqueInicioX;
+        const dy = event.touches[0].clientY - toqueInicioY;
+        if (Math.abs(dx) < 22 && Math.abs(dy) < 22) return;
+        event.preventDefault();
+        if (enPausa) alternarPausa();
+        if (Math.abs(dx) > Math.abs(dy)) {
+            cambiarDireccion(dx > 0 ? 'derecha' : 'izquierda');
+        } else {
+            cambiarDireccion(dy > 0 ? 'abajo' : 'arriba');
+        }
+        toqueInicioX = event.touches[0].clientX;
+        toqueInicioY = event.touches[0].clientY;
+    }, { passive: false });
 
     // MOVER JUGADOR
 
@@ -552,7 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ACTUALIZAR JUEGO
     function actualizarJuego() {
 
-        if (!juegoActivo) return;
+        if (!juegoActivo || enPausa) return;
 
         moverJugador();
 
@@ -577,10 +648,13 @@ document.addEventListener('DOMContentLoaded', () => {
         intervalo = null;
 
         botonCerrar.hidden = true;
+        if (botonPausar) {
+            botonPausar.hidden = true;
+        }
 
-        mensaje.textContent = 'Fin del juego ';
+        mensaje.textContent = '🎉 ¡Buen juego!';
         detalle.textContent =
-            `Conseguiste ${puntuacion} puntos.`;
+            `🍎 ¡Ganaste ${puntuacion} puntos!`;
 
         resultado.hidden = false;
 
@@ -666,13 +740,28 @@ document.addEventListener('DOMContentLoaded', () => {
             botonCerrar.disabled = false;
             console.error(error);
 
-            alert('No pudimos cerrar la partida. Inténtalo de nuevo.');
+            if (avisoError && avisoErrorTexto) {
+                avisoErrorTexto.textContent = 'No pudimos avisar al servidor para guardar tu partida. Prueba el botón × otra vez o sal directamente.';
+                avisoError.hidden = false;
+            } else {
+                window.location.href = window.location.pathname;
+            }
         }
     }
 
     // BOTONES
 
     botonCerrar.addEventListener('click', cerrarModal);
+
+    if (botonPausar) {
+        botonPausar.addEventListener('click', alternarPausa);
+    }
+
+    if (botonSalirForzado) {
+        botonSalirForzado.addEventListener('click', () => {
+            window.location.href = window.location.pathname;
+        });
+    }
 
     botonVolver.addEventListener('click', () => {
         window.location.href = window.location.pathname;

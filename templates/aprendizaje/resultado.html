@@ -1,6 +1,6 @@
 {% extends 'aprendizaje/base.html' %}
 
-{% block titulo %}{% if juego.es_actividad %}Tarea completada{% else %}Nivel completado{% endif %}{% endblock %}
+{% block titulo %}{% if juego.es_actividad %}¡Lo lograste!{% else %}¡Nivel completado!{% endif %}{% endblock %}
 
 {% block contenido %}
 
@@ -18,27 +18,36 @@
 
         <p class="puntos-grandes">⭐ {{ puntos }} puntos</p>
 
+        {% if partidas_disponibles_total > 0 %}
+            <a class="boton-atajo-nivel" href="{% url 'juegos' %}">
+                🎁 ¡Ir a tus juegos! ({{ partidas_disponibles_total }})
+            </a>
+        {% endif %}
+
         <div class="acciones">
             {% if juego.es_actividad %}
                 <a class="boton boton--verde" href="{{ juego.url_salir }}">
-                    Volver al inicio
+                    🏠 Volver al inicio
                 </a>
                 <a class="boton boton--claro" href="{{ juego.url_iniciar }}">
-                    Practicar otra vez
+                    🔄 Jugar otra vez
                 </a>
             {% else %}
                 {% if siguiente_nivel %}
                     <a class="boton boton--verde" href="{% url 'iniciar_nivel' siguiente_nivel.id %}">
-                        Siguiente nivel ➜
+                        ▶ Siguiente nivel ➜
                     </a>
                 {% elif not hay_mas_niveles %}
-                    <p class="nota">¡Completaste todos los niveles de {{ nivel.materia.nombre }}!</p>
+                    <p class="nota">🎉 ¡Terminaste todo {{ nivel.materia.nombre }}!</p>
                 {% else %}
                     <p class="nota">¡Pronto habrá más niveles!</p>
                 {% endif %}
 
                 <a class="boton boton--claro" href="{{ juego.url_salir }}">
-                    Volver al camino
+                    ⬅ Camino
+                </a>
+                <a class="boton boton--claro" href="{{ juego.url_iniciar }}">
+                    🔄 Jugar otra vez
                 </a>
             {% endif %}
         </div>

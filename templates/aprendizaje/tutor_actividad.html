@@ -4,14 +4,14 @@
 {% block titulo %}{{ actividad.tema }}{% endblock %}
 
 {% block estilos %}
-    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=15">
     {% if actividad.estado == 'generando' %}
-        <meta http-equiv="refresh" content="3">
+        <meta http-equiv="refresh" content="4">
     {% endif %}
 {% endblock %}
 
 {% block barra %}
-    <a class="boton-volver" href="{% url 'tutor' %}" aria-label="Volver a las tareas">⬅</a>
+    <a class="boton-volver" href="{% url 'tutor' %}" aria-label="Volver a las tareas" title="Volver al panel del tutor">⬅</a>
     <span class="marca">Revisar tarea</span>
 {% endblock %}
 
@@ -35,15 +35,31 @@
 
     {% if actividad.estado == 'generando' %}
 
-        <div class="tutor-espera" role="status">
+        <div class="tutor-espera" role="status" aria-live="polite">
             <div class="tutor-espera__pollito" aria-hidden="true">🐣</div>
             <p><strong>La IA está escribiendo {{ actividad.cantidad }} pregunta{{ actividad.cantidad|pluralize }}…</strong></p>
-            <p>Suele tardar entre 20 segundos y 2 minutos. Esta página se actualiza sola, puedes salir y volver después.</p>
+            <p>Suele tardar entre 20 segundos y 2 minutos. Esta pantalla se actualiza automáticamente.</p>
+            <p class="tutor-espera__reloj" id="reloj-espera">Verificando estado… (0 s)</p>
         </div>
+
+        <script>
+            (function () {
+                var seg = 0;
+                var el = document.getElementById('reloj-espera');
+                if (!el) return;
+                setInterval(function () {
+                    seg += 1;
+                    el.textContent = 'Revisando avance automáticamente… (' + seg + ' s)';
+                }, 1000);
+            })();
+        </script>
 
     {% elif actividad.estado == 'error' %}
 
-        <div class="tutor-mensaje tutor-error tutor-error--detalle">{{ actividad.error|linebreaksbr }}</div>
+        <div class="tutor-mensaje tutor-error tutor-error--detalle">
+            <strong>No se pudo terminar de generar la tarea:</strong><br>
+            {{ actividad.error|linebreaksbr }}
+        </div>
 
         <div class="tutor-acciones">
             <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
@@ -61,9 +77,9 @@
         {% if editable %}
             <p class="tutor-ayuda">
                 Revisa cada pregunta como si fueras Samari. Toca 🔊 para escucharla con la voz del pollito.
-                Si una no te convence, pide <strong>otra versión</strong> o <strong>quítala</strong>.
+                Si una no te convence, pide <strong>Otra versión</strong> o <strong>Quitar</strong>.
             </p>
-                {% elif actividad.estado == 'aprobada' %}
+        {% elif actividad.estado == 'aprobada' %}
             <p class="tutor-ayuda">
                 {% if actividad.completada %}
                     ⭐ Samari ya la completó ({% for n in '123' %}{% if forloop.counter <= estrellas %}★{% else %}☆{% endif %}{% endfor %}, mejor puntaje: {{ actividad.mejor_puntos }}).
@@ -71,18 +87,15 @@
                     ✅ Publicada: Samari la ve en su inicio como “Tarea de tu tutor”.
                 {% endif %}
             </p>
-
         {% elif actividad.estado == 'programada' %}
             <p class="tutor-ayuda">
                 📅 Esta tarea está programada para el
                 <strong>{{ actividad.fecha_publicacion|date:"j F Y" }}</strong>.
                 Samari podrá verla cuando llegue esa fecha.
             </p>
-
         {% else %}
-            <p class="tutor-ayuda">📦 Archivada: Samari ya no la ve.</p>
-        {% endif %}    
-
+            <p class="tutor-ayuda">📦 Archivada: Samari ya no la ve en su pantalla de inicio.</p>
+        {% endif %}
 
         <ol class="tutor-preguntas">
             {% for p in preguntas %}
@@ -104,16 +117,16 @@
                             {% endfor %}
                         </ul>
                     {% else %}
-                        <p class="tutor-respuesta">✍️ Respuesta escrita: <strong>{{ p.respuesta_esperada }}</strong></p>
+                        <p class="tutor-respuesta">✍️ Respuesta esperada: <strong>{{ p.respuesta_esperada }}</strong></p>
                     {% endif %}
 
                     <dl class="tutor-pollito">
                         <div>
-                            <dt>🐣 Si se equivoca</dt>
+                            <dt>🐣 Si se equivoca (1.ª vez)</dt>
                             <dd>{{ p.pista }}</dd>
                         </div>
                         <div>
-                            <dt>💡 Si se equivoca otra vez</dt>
+                            <dt>💡 Si se equivoca otra vez (explicación)</dt>
                             <dd>{{ p.explicacion }}</dd>
                         </div>
                     </dl>
@@ -124,7 +137,11 @@
                             <input type="hidden" name="indice" value="{{ forloop.counter0 }}">
                             <button type="submit" name="accion" value="cambiar" class="tutor-mini">🔄 Otra versión</button>
                             {% if preguntas|length > 1 %}
-                                <button type="submit" name="accion" value="quitar" class="tutor-mini tutor-mini--quitar">🗑 Quitar</button>
+                                <button type="submit"
+                                        name="accion"
+                                        value="quitar"
+                                        data-confirmar="¿Quitar la pregunta {{ forloop.counter }} del borrador?"
+                                        class="tutor-mini tutor-mini--quitar">🗑 Quitar</button>
                             {% endif %}
                         </form>
                     {% endif %}
@@ -132,19 +149,18 @@
             {% endfor %}
         </ol>
 
-        {# Secundarias al final de la lista; solo la acción principal queda fija abajo. #}
         <div class="tutor-acciones">
             {% if editable %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}" data-confirmar="Se descartarán estas preguntas y la IA escribirá todas de nuevo. ¿Continuar?">
                     {% csrf_token %}
                     <button class="tutor-boton tutor-boton--secundario" name="accion" value="regenerar">🔄 Generar de nuevo</button>
                 </form>
-                <form method="POST" action="{% url 'accion_actividad' actividad.id %}" data-confirmar="¿Eliminar esta tarea?">
+                <form method="POST" action="{% url 'accion_actividad' actividad.id %}" data-confirmar="¿Eliminar este borrador de tarea?">
                     {% csrf_token %}
                     <button class="tutor-enlace" name="accion" value="eliminar">Eliminar borrador</button>
                 </form>
             {% elif actividad.estado == 'aprobada' %}
-                <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
+                <form method="POST" action="{% url 'accion_actividad' actividad.id %}" data-confirmar="¿Archivar esta tarea? Samari dejará de verla en su pantalla de inicio.">
                     {% csrf_token %}
                     <button class="tutor-boton tutor-boton--secundario" name="accion" value="archivar">📦 Archivar (ocultar a Samari)</button>
                 </form>
@@ -160,14 +176,14 @@
             {% if editable %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
                     {% csrf_token %}
-                    <button class="tutor-boton tutor-boton--verde" name="accion" value="aprobar"> Publicar para Samari</button>
+                    <button class="tutor-boton tutor-boton--verde" name="accion" value="aprobar">✅ Publicar para Samari</button>
                 </form>
             {% elif actividad.estado == 'aprobada' %}
-                <a class="tutor-boton" href="{% url 'iniciar_actividad' actividad.id %}"> Probarla como Samari</a>
+                <a class="tutor-boton" href="{% url 'iniciar_actividad' actividad.id %}">🎮 Probarla como Samari</a>
             {% else %}
                 <form method="POST" action="{% url 'accion_actividad' actividad.id %}">
                     {% csrf_token %}
-                    <button class="tutor-boton" name="accion" value="publicar"> Volver a publicar</button>
+                    <button class="tutor-boton" name="accion" value="publicar">🔄 Volver a publicar</button>
                 </form>
             {% endif %}
         </div>
@@ -178,14 +194,13 @@
 <script>
     document.addEventListener('submit', function (evento) {
         const form = evento.target;
-        const pregunta = form.getAttribute('data-confirmar');
+        const boton = evento.submitter;
+        const pregunta = (boton && boton.getAttribute('data-confirmar')) || form.getAttribute('data-confirmar');
         if (pregunta && !window.confirm(pregunta)) {
             evento.preventDefault();
             return;
         }
 
-        // Evita dobles envíos y avisa cuando la IA tarda unos segundos.
-        const boton = evento.submitter;
         const espera = form.getAttribute('data-espera');
         if (boton && boton.value === 'cambiar' && espera) {
             const aviso = document.createElement('p');

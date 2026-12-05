@@ -1,185 +1,78 @@
-
 {% extends 'aprendizaje/base.html' %}
 
-{% block titulo %}Historial de tareas{% endblock %}
+{% block titulo %}Mis tareas{% endblock %}
 
 {% block contenido %}
 
 <section class="historial">
 
-    <!-- Encabezado -->
-    <header class="historial__portada">
+    {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=saludo_historial %}
 
-        <div>
-            <span class="historial__etiqueta">
-                MI APRENDIZAJE
-            </span>
+    <h1 class="titulo">🏅 Mis tareas</h1>
 
-            <h1>Historial de tareas</h1>
+    <!-- Botones grandes con dibujos y colores por materia -->
+    <nav class="filtros-materias" aria-label="Ver tareas por materia">
+        <a href="{% url 'historial_tareas' %}"
+           class="chip-materia {% if not materia_seleccionada %}chip-materia--activo{% endif %}"
+           {% if not materia_seleccionada %}aria-current="true"{% endif %}>
+            ✨ Todas
+        </a>
 
+        {% for item in materias_filtro %}
+            <a href="{% url 'historial_tareas' %}?materia={{ item.materia.id }}"
+               class="chip-materia chip-materia--{{ item.clase }} {% if materia_seleccionada and item.materia.id == materia_seleccionada.id %}chip-materia--activo{% endif %}"
+               {% if materia_seleccionada and item.materia.id == materia_seleccionada.id %}aria-current="true"{% endif %}>
+                <span aria-hidden="true">{{ item.icono }}</span>
+                {{ item.materia.nombre }}
+            </a>
+        {% endfor %}
+    </nav>
 
-    </header>
+    <div class="historial__lista">
+        {% for item in tareas %}
+            <article class="historial__tarjeta">
+                {% if item.jugable %}
+                    <a class="tarea tarea--{{ item.clase }}{% if not item.actividad.completada %} tarea--nueva{% endif %}"
+                       href="{% url 'iniciar_actividad' item.actividad.id %}">
+                {% else %}
+                    <button type="button"
+                            class="tarea tarea--{{ item.clase }} tarea--archivada"
+                            data-leer="Esta tarea ya está guardada por tu tutor.">
+                {% endif %}
 
-    <!-- Selector de materia -->
-    <section class="historial__filtro">
+                        <span class="tarea__icono" aria-hidden="true">{{ item.icono }}</span>
 
-        <div>
-            <h2>Mis tareas</h2>
-
-            <p>
-                Selecciona una materia para consultar tus actividades.
-            </p>
-        </div>
-
-        <form method="get">
-
-            
-
-            <select
-                name="materia"
-                id="materia"
-                onchange="this.form.submit()"
-            >
-
-                <option value="">
-                    Selecciona una materia
-                </option>
-
-                {% for materia in materias %}
-
-                    <option
-                        value="{{ materia.id }}"
-                        {% if materia_seleccionada and materia.id == materia_seleccionada.id %}
-                            selected
-                        {% endif %}
-                    >
-                        {{ materia.nombre }}
-                    </option>
-
-                {% endfor %}
-
-            </select>
-
-        </form>
-
-    </section>
-
-    {% if materia_seleccionada %}
-
-        <!-- Materia seleccionada -->
-        <div class="historial__materia">
-
-           
-
-            <div>
-                <h2>{{ materia_seleccionada.nombre }}</h2>
-            </div>
-
-        </div>
-
-        <!-- Lista de tareas -->
-        <div class="historial__lista">
-
-            {% for item in tareas %}
-
-                <article class="historial__tarjeta">
-
-                    <a
-                        class="tarea tarea--{{ item.clase }}{% if not item.actividad.completada %} tarea--nueva{% endif %}"
-                        href="{% url 'iniciar_actividad' item.actividad.id %}"
-                    >
-
-                        <!-- Icono -->
-                        <span class="tarea__icono">
-                            {{ item.icono }}
-                        </span>
-
-                        <!-- Información -->
                         <span class="tarea__contenido">
-
-                            <strong class="tarea__tema">
-                                {{ item.actividad.tema }}
-                            </strong>
-
+                            <strong class="tarea__tema">{{ item.actividad.tema }}</strong>
                             <span class="tarea__detalle">
-                                {{ item.actividad.total }} preguntas
+                                {{ item.actividad.materia.nombre }}
                             </span>
-
                         </span>
 
-                        <!-- Estrellas -->
-                        <span
-                            class="tarea__estado"
-                            aria-label="{{ item.estrellas }} estrellas"
-                        >
-
-                            {% for numero in "123" %}
-
-                                {% if forloop.counter <= item.estrellas %}
-                                    ★
-                                {% else %}
-                                    ☆
-                                {% endif %}
-
-                            {% endfor %}
-
-                        </span>
-
-                    </a>
-
-                    <!-- Estado de la actividad -->
-                    <div class="historial__estado">
-
-                        {% if item.actividad.completada %}
-
-                            <span class="historial__estado-completada">
-                                Completada
+                        {% if not item.jugable %}
+                            <span class="historial__estado-archivada">📦 Guardada</span>
+                        {% elif item.actividad.completada %}
+                            <span class="tarea__estado" aria-label="{{ item.estrellas }} de 3 estrellas">
+                                {% for numero in "123" %}{% if forloop.counter <= item.estrellas %}★{% else %}☆{% endif %}{% endfor %}
                             </span>
-
                         {% else %}
-
-                            <span class="historial__estado-pendiente">
-                                Pendiente
-                            </span>
-
+                            <span class="tarea__estado tarea__estado--nueva">¡Nueva!</span>
                         {% endif %}
 
-                    </div>
-
-                </article>
-
-            {% empty %}
-
-                <div class="historial__vacio">
-
-                    <h3>Aún no hay tareas</h3>
-
-                    <p>
-                        Cuando recibas actividades de tu tutor,
-                        aparecerán aquí.
-                    </p>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    {% else %}
-
-        <!-- Estado inicial -->
-        <div class="historial__vacio">
-
-            
-
-            <p>
-                Selecciona una materia para descubrir
-                tus tareas anteriores.
-            </p>
-
-        </div>
-
-    {% endif %}
+                {% if item.jugable %}
+                    </a>
+                {% else %}
+                    </button>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="historial__vacio">
+                <p class="historial__vacio-icono" aria-hidden="true">🌟</p>
+                <h2>¡Aún no tienes tareas!</h2>
+                <a class="boton boton--azul" href="{% url 'listar_materias' %}">📚 ¡Ir a jugar!</a>
+            </div>
+        {% endfor %}
+    </div>
 
 </section>
 

@@ -4,13 +4,25 @@
 
 {% block contenido %}
 
-    {% include 'aprendizaje/_pollito.html' with pose='pensativo' estado='pista' mensaje='¡Ups! Algo no salió como esperábamos. No te preocupes, vamos a intentarlo de nuevo.' %}
+    {% include 'aprendizaje/_pollito.html' with pose='pensativo' estado='pista' mensaje='¡Ups! Todavía no está listo. ¡Vamos a elegir otro juego!' %}
 
     <p class="nota">{{ mensaje }}</p>
 
     <div class="acciones">
-        <a class="boton boton--azul" href="{% url 'listar_materias' %}">
-            Volver al inicio
+        {% if url_reintentar %}
+            <a class="boton boton--verde" href="{{ url_reintentar }}">
+                🔄 Otra vez
+            </a>
+        {% endif %}
+
+        {% if url_retorno and url_retorno != '/' %}
+            <a class="boton boton--azul" href="{{ url_retorno }}">
+                ⬅ Regresar
+            </a>
+        {% endif %}
+
+        <a class="boton boton--claro" href="{% url 'listar_materias' %}">
+            🏠 Inicio
         </a>
     </div>
 

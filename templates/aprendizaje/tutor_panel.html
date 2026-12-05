@@ -1,15 +1,14 @@
-
 {% extends 'aprendizaje/base.html' %}
 {% load static %}
 
 {% block titulo %}Zona del tutor{% endblock %}
 
 {% block estilos %}
-    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=13">
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=15">
 {% endblock %}
 
 {% block barra %}
-    <a class="boton-volver" href="{% url 'listar_materias' %}" aria-label="Volver al inicio">⬅</a>
+    <a class="boton-volver" href="{% url 'listar_materias' %}" aria-label="Volver al inicio de la niña" title="Volver al inicio">⬅</a>
     <span class="marca">Zona del tutor</span>
 {% endblock %}
 
@@ -20,8 +19,8 @@
     <header class="tutor-encabezado">
         <div class="tutor-icono" aria-hidden="true">🐥</div>
         <div>
-            <h1>Tareas</h1>
-            <p>Crea tareas cortas con IA.</p>
+            <h1>Tareas de Samari</h1>
+            <p>Crea actividades personalizadas con IA, revísalas antes de publicar y consulta su avance.</p>
         </div>
     </header>
 
@@ -31,11 +30,57 @@
         ＋ Nueva tarea
     </a>
 
+    <details class="tutor-guia">
+        <summary>💡 ¿Cómo funcionan las tareas del tutor?</summary>
+        <ol class="tutor-guia__pasos">
+            <li><strong>Describe el objetivo:</strong> Elige materia, nivel y tema; la IA redactará un borrador adaptado a 6 años (TDAH).</li>
+            <li><strong>Revisa con calma:</strong> Escucha las preguntas con 🔊, pide otra versión o quita las que no quieras.</li>
+            <li><strong>Publica o programa:</strong> Samari solo verá las tareas que apruebes y en la fecha elegida.</li>
+        </ol>
+    </details>
+
     <div class="tutor-historial">
 
-        <h2>Historial de tareas</h2>
+        <h2>Historial de tareas ({{ conteos.todas }})</h2>
 
-    
+        {% if conteos.todas > 0 %}
+            <nav class="tutor-filtros" aria-label="Filtrar tareas por estado">
+                <a href="{% url 'tutor' %}"
+                   class="tutor-filtro {% if not estado_filtro %}tutor-filtro--activo{% endif %}">
+                    Todas ({{ conteos.todas }})
+                </a>
+                {% if conteos.revision %}
+                    <a href="{% url 'tutor' %}?estado=revision"
+                       class="tutor-filtro {% if estado_filtro == 'revision' %}tutor-filtro--activo{% endif %}">
+                        👀 Por revisar ({{ conteos.revision }})
+                    </a>
+                {% endif %}
+                {% if conteos.aprobada %}
+                    <a href="{% url 'tutor' %}?estado=aprobada"
+                       class="tutor-filtro {% if estado_filtro == 'aprobada' %}tutor-filtro--activo{% endif %}">
+                        ✅ Publicadas ({{ conteos.aprobada }})
+                    </a>
+                {% endif %}
+                {% if conteos.programada %}
+                    <a href="{% url 'tutor' %}?estado=programada"
+                       class="tutor-filtro {% if estado_filtro == 'programada' %}tutor-filtro--activo{% endif %}">
+                        📅 Programadas ({{ conteos.programada }})
+                    </a>
+                {% endif %}
+                {% if conteos.archivada %}
+                    <a href="{% url 'tutor' %}?estado=archivada"
+                       class="tutor-filtro {% if estado_filtro == 'archivada' %}tutor-filtro--activo{% endif %}">
+                        📦 Archivadas ({{ conteos.archivada }})
+                    </a>
+                {% endif %}
+                {% if conteos.error %}
+                    <a href="{% url 'tutor' %}?estado=error"
+                       class="tutor-filtro {% if estado_filtro == 'error' %}tutor-filtro--activo{% endif %}">
+                        ⚠️ Con error ({{ conteos.error }})
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
 
         <ul class="tutor-lista">
 
@@ -54,73 +99,40 @@
                             <span class="tutor-item__detalle">
                                 {{ actividad.materia.nombre }} ·
                                 Nivel {{ actividad.nivel.numero }} ·
-                                {% if actividad.total %}
-                                    {{ actividad.total }}
-                                {% else %}
-                                    {{ actividad.cantidad }}
-                                {% endif %}
-                                pregunta{% if actividad.total %}
-                                    {{ actividad.total|pluralize }}
-                                {% else %}
-                                    {{ actividad.cantidad|pluralize }}
-                                {% endif %}
+                                {% if actividad.total %}{{ actividad.total }}{% else %}{{ actividad.cantidad }}{% endif %}
+                                pregunta{% if actividad.total %}{{ actividad.total|pluralize }}{% else %}{{ actividad.cantidad|pluralize }}{% endif %}
                             </span>
 
                             <span class="tutor-item__fecha">
-
                                 {% if actividad.estado == 'programada' %}
-
-                                     Se publicará:
-                                    {{ actividad.fecha_publicacion|date:"j M Y" }}
-
+                                    Se publicará: {{ actividad.fecha_publicacion|date:"j F Y" }}
                                 {% elif actividad.publicada %}
-
-                                     Publicada:
-                                    {{ actividad.publicada|date:"j M Y, H:i" }}
-
+                                    Publicada: {{ actividad.publicada|date:"j F Y, H:i" }}
                                 {% else %}
-
-                                    Creada:
-                                    {{ actividad.creada|date:"j M Y, H:i" }}
-
+                                    Creada: {{ actividad.creada|date:"j F Y, H:i" }}
                                 {% endif %}
-
                             </span>
 
                         </span>
 
                         <span class="tutor-chip tutor-chip--{{ actividad.estado }}">
-
                             {% if actividad.estado == 'generando' %}
-
                                 ⏳ Generando
-
                             {% elif actividad.estado == 'revision' %}
-
                                 👀 Lista para revisar
-
                             {% elif actividad.estado == 'programada' %}
-
                                 📅 Programada
-
                             {% elif actividad.estado == 'aprobada' %}
-
                                 {% if actividad.completada %}
                                     ⭐ Completada
                                 {% else %}
                                     ✅ Publicada
                                 {% endif %}
-
                             {% elif actividad.estado == 'error' %}
-
                                 ⚠️ Con error
-
                             {% elif actividad.estado == 'archivada' %}
-
                                 📦 Archivada
-
                             {% endif %}
-
                         </span>
 
                     </a>
@@ -129,8 +141,11 @@
             {% empty %}
 
                 <li class="tutor-vacio">
-                    Todavía no hay tareas.
-                    Crea la primera con «Nueva tarea».
+                    {% if estado_filtro %}
+                        No hay tareas con este filtro. <a href="{% url 'tutor' %}">Ver todas las tareas</a>.
+                    {% else %}
+                        Todavía no hay tareas. Crea la primera con «＋ Nueva tarea».
+                    {% endif %}
                 </li>
 
             {% endfor %}

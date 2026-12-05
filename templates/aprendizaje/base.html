@@ -1,234 +1,109 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFF9EC">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
 
-    <title>AprendeClaro | {% block titulo %}{% endblock %}</title>
+    <title>AprendeClaro | {% block titulo %}Inicio{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'aprendizaje/aprendeclaro.css' %}?v=24">
-    <link rel="stylesheet" href="{% static 'aprendizaje/pollito.css' %}?v=13">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
 
-    <script src="{% static 'aprendizaje/pollito.js' %}?v=17" defer></script>
+    <link rel="stylesheet" href="{% static 'aprendizaje/aprendeclaro.css' %}?v=26">
+    <link rel="stylesheet" href="{% static 'aprendizaje/pollito.css' %}?v=15">
+
+    <script src="{% static 'aprendizaje/pollito.js' %}?v=19" defer></script>
 
     {% block estilos %}{% endblock %}
-
-    <style>
-        /* ESTRUCTURA PRINCIPAL */
-        .estructura-app {
-            display: grid;
-            grid-template-columns: 260px minmax(0, 1fr);
-            min-height: calc(100vh - 72px);
-            transition: grid-template-columns .25s ease;
-        }
-
-        /* MARCA Y BOTÓN DEL MENÚ */
-        .barra__marca {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .boton-menu {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 42px;
-            width: 42px;
-            min-width: 42px;
-            height: 42px;
-            padding: 0;
-            margin: 0;
-            border: 2px solid var(--borde);
-            border-radius: 12px;
-            background: white;
-            color: var(--texto);
-            font-family: inherit;
-            font-size: 23px;
-            line-height: 1;
-            cursor: pointer;
-            box-shadow: none;
-        }
-
-        .boton-menu:hover {
-            background: #FFF1D1;
-        }
-
-        /* ENCABEZADO DEL MENÚ LATERAL */
-        .menu-lateral__encabezado {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .menu-lateral__titulo {
-            margin: 0;
-        }
-
-        #cerrar-menu {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 42px;
-            width: 42px;
-            min-width: 42px;
-            height: 42px;
-            padding: 0;
-            margin: 0;
-            border: 2px solid var(--borde);
-            border-radius: 12px;
-            background: white;
-            color: var(--texto);
-            font-family: inherit;
-            font-size: 24px;
-            line-height: 1;
-            cursor: pointer;
-            box-shadow: none;
-        }
-
-        #cerrar-menu:hover {
-            background: #FFF1D1;
-        }
-
-        /* PANEL LATERAL */
-        .menu-lateral {
-            min-width: 0;
-            overflow: hidden;
-            padding: 1.5rem 1rem;
-            background: var(--superficie);
-            border-right: 2px solid var(--borde);
-        }
-
-        .menu-lateral__nav {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .menu-lateral__enlace {
-            display: block;
-            padding: 14px 16px;
-            border-radius: 14px;
-            color: var(--texto);
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .menu-lateral__enlace:hover,
-        .menu-lateral__enlace.activo {
-            background: #FFF1D1;
-            color: #805A13;
-        }
-
-        /* CONTENIDO CENTRADO */
-        .estructura-app > .contenido {
-            width: 100%;
-            max-width: 900px;
-            min-width: 0;
-            margin: 0 auto;
-            padding: 1.5rem;
-            box-sizing: border-box;
-        }
-
-        /* MENÚ CERRADO */
-        .estructura-app.menu-cerrado {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .estructura-app.menu-cerrado .menu-lateral {
-            display: none;
-        }
-
-        .estructura-app.menu-cerrado > .contenido {
-            width: 100%;
-            max-width: 1250px;
-            margin: 0 auto;
-        }
-
-        /* ADAPTACIÓN A CELULARES */
-        @media (max-width: 700px) {
-            .barra__marca {
-                gap: 8px;
-            }
-
-            .boton-menu {
-                width: 38px;
-                min-width: 38px;
-                height: 38px;
-                flex-basis: 38px;
-                font-size: 21px;
-            }
-
-            .estructura-app {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .menu-lateral {
-                border-right: none;
-                border-bottom: 2px solid var(--borde);
-            }
-
-            .estructura-app > .contenido {
-                padding: 1rem;
-            }
-        }
-    </style>
-
 </head>
 
-<body>
+<body class="{% if es_vista_juego %}modo-juego{% elif es_vista_tutor %}modo-tutor{% endif %}">
+
+    <a href="#contenido-principal" class="saltar-contenido">Saltar al contenido</a>
 
     <!-- BARRA SUPERIOR -->
     <header class="barra">
 
-        <div class="barra__marca">
+        {% if es_vista_juego %}
+            <div class="barra__juego">
+                {% block barra_juego %}{% endblock %}
+            </div>
+        {% else %}
+            <div class="barra__marca">
+                {% if not es_vista_tutor %}
+                    <button
+                        type="button"
+                        id="abrir-menu"
+                        class="boton-menu"
+                        aria-label="Abrir o cerrar menú"
+                        aria-controls="menu-lateral"
+                        aria-expanded="true"
+                        title="Menú"
+                    >
+                        ☰
+                    </button>
+                {% endif %}
 
-            <!-- BOTÓN PARA ABRIR Y CERRAR EL MENÚ -->
-            <button
-                type="button"
-                id="abrir-menu"
-                class="boton-menu"
-                aria-label="Cerrar menú"
-                aria-expanded="true"
-                title="Abrir o cerrar menú"
-            >
-                ☰
-            </button>
-
-            {% block barra %}
-            <a class="marca" href="{% url 'listar_materias' %}">
-                🐣 AprendeClaro
-            </a>
-            {% endblock %}
-
-        </div>
+                {% block barra %}
+                <a class="marca" href="{% url 'listar_materias' %}">
+                    🐣 AprendeClaro
+                </a>
+                {% endblock %}
+            </div>
+        {% endif %}
 
         <!-- ACCIONES DE LA BARRA -->
         <div class="barra__acciones">
 
-            <a href="{% url 'tutor' %}" class="boton-tutor">
-                ⚙ Tutor
-            </a>
+            {% if es_vista_tutor %}
+                <span class="insignia-modo" aria-label="Estás en la zona del tutor">👩‍🏫 Modo tutor</span>
+                <a href="{% url 'listar_materias' %}" class="boton-tutor boton-tutor--salir" title="Volver a la pantalla de la niña">
+                    🏠 <span>Modo niña</span>
+                </a>
+            {% elif not es_vista_juego %}
+                <a
+                    href="{% url 'juegos' %}"
+                    class="puntos-globales"
+                    aria-label="{{ total_puntos_global }} estrellas. Toca para ver tus juegos"
+                    title="¡Llevas {{ total_puntos_global }} estrellas! Toca para ir a Juegos"
+                >
+                    ⭐ <span>{{ total_puntos_global }}</span>
+                </a>
 
-            {% if total_puntos != None %}
-                <div class="puntos-globales" aria-label="Puntos acumulados">
-                    ⭐ <span>{{ total_puntos }}</span>
-                </div>
+                <a
+                    href="{% url 'tutor' %}"
+                    class="boton-tutor"
+                    aria-label="Entrar a la zona del tutor"
+                    title="Zona del tutor (adultos)"
+                >
+                    ⚙ <span>Tutor</span>
+                </a>
             {% endif %}
+
+            <button
+                type="button"
+                id="boton-ayuda"
+                class="boton-icono boton-icono--ayuda"
+                aria-label="{% if es_vista_tutor %}Abrir guía del tutor{% else %}¿Cómo jugamos? Ayuda con voz{% endif %}"
+                aria-haspopup="dialog"
+                title="{% if es_vista_tutor %}Guía del tutor{% else %}¿Cómo jugamos?{% endif %}"
+            >
+                ❓
+            </button>
 
             <button
                 type="button"
                 id="boton-sonido"
                 class="boton-sonido"
                 aria-label="Activar o desactivar sonido"
+                aria-pressed="false"
+                title="Sonido activado"
             >
                 🔊
             </button>
@@ -237,63 +112,85 @@
 
     </header>
 
-
     <!-- ESTRUCTURA PRINCIPAL -->
-    <div class="estructura-app" id="estructura-app">
+    <div class="estructura-app {% if es_vista_juego or es_vista_tutor %}estructura-app--sin-menu{% endif %}" id="estructura-app">
 
-        <!-- MENÚ LATERAL -->
-        <aside class="menu-lateral" id="menu-lateral">
+        {% if not es_vista_juego and not es_vista_tutor %}
+            <div class="menu-fondo" id="menu-fondo" hidden aria-hidden="true"></div>
 
-            <div class="menu-lateral__encabezado">
+            <!-- MENÚ LATERAL INFANTIL (Iconos grandes + pocas palabras) -->
+            <aside class="menu-lateral" id="menu-lateral" aria-label="Menú principal">
 
-                <h2 class="menu-lateral__titulo">
-                    Menú
-                </h2>
+                <div class="menu-lateral__encabezado">
+                    <h2 class="menu-lateral__titulo">🐣 Ir a…</h2>
 
-                <button
-                    type="button"
-                    id="cerrar-menu"
-                    aria-label="Cerrar menú"
-                    title="Cerrar menú"
-                >
-                    ×
-                </button>
+                    <button
+                        type="button"
+                        id="cerrar-menu"
+                        aria-label="Cerrar menú"
+                        title="Cerrar"
+                    >
+                        ×
+                    </button>
+                </div>
 
-            </div>
+                <nav class="menu-lateral__nav" aria-label="Navegación principal">
+                    <a
+                        href="{% url 'listar_materias' %}"
+                        class="menu-lateral__enlace {% if request.resolver_match.url_name == 'listar_materias' or request.resolver_match.url_name == 'listar_niveles' %}activo{% endif %}"
+                        {% if request.resolver_match.url_name == 'listar_materias' or request.resolver_match.url_name == 'listar_niveles' %}aria-current="page"{% endif %}
+                    >
+                        <span class="menu-lateral__icono" aria-hidden="true">📚</span>
+                        <span>Mis materias</span>
+                    </a>
 
-            <nav
-                class="menu-lateral__nav"
-                aria-label="Navegación principal"
-            >
+                    <a
+                        href="{% url 'historial_tareas' %}"
+                        class="menu-lateral__enlace {% if request.resolver_match.url_name == 'historial_tareas' %}activo{% endif %}"
+                        {% if request.resolver_match.url_name == 'historial_tareas' %}aria-current="page"{% endif %}
+                    >
+                        <span class="menu-lateral__icono" aria-hidden="true">🏅</span>
+                        <span>Mis tareas</span>
+                    </a>
 
-                <a
-                    href="{% url 'listar_materias' %}"
-                    class="menu-lateral__enlace {% if request.resolver_match.url_name == 'listar_materias' or request.resolver_match.url_name == 'listar_niveles' %}activo{% endif %}"
-                >
-                    Mis materias
-                </a>
+                    <a
+                        href="{% url 'juegos' %}"
+                        class="menu-lateral__enlace {% if request.resolver_match.url_name == 'juegos' %}activo{% endif %}"
+                        {% if request.resolver_match.url_name == 'juegos' %}aria-current="page"{% endif %}
+                    >
+                        <span class="menu-lateral__icono" aria-hidden="true">🎮</span>
+                        <span>Juegos</span>
+                        {% if partidas_disponibles_total > 0 %}
+                            <span class="menu-lateral__insignia" aria-label="{{ partidas_disponibles_total }} partidas listas">
+                                🎁 {{ partidas_disponibles_total }}
+                            </span>
+                        {% endif %}
+                    </a>
+                </nav>
 
-                <a
-                    href="{% url 'historial_tareas' %}"
-                    class="menu-lateral__enlace {% if request.resolver_match.url_name == 'historial_tareas' %}activo{% endif %}"
-                >
-                    Historial de tareas
-                </a>
-
-                <a
-                    href="{% url 'juegos' %}"
-                    class="menu-lateral__enlace {% if request.resolver_match.url_name == 'juegos' %}activo{% endif %}"
-                >
-                    Juegos
-                </a>
-
-            </nav>
-
-        </aside>
-
+            </aside>
+        {% endif %}
 
         <!-- CONTENIDO DE LAS PÁGINAS -->
-        <main class="contenido">
+        <main id="contenido-principal" class="contenido">
+
+            {% if messages and not es_vista_tutor %}
+                <div class="mensajes-globales" role="status" aria-live="polite">
+                    {% for m in messages %}
+                        <div class="aviso-global aviso-global--{{ m.tags|default:'info' }}" data-leer="{{ m }}">
+                            <span>{{ m }}</span>
+                            {% if tarea_deshacer_id %}
+                                <form method="post" action="{% url 'restaurar_tarea' tarea_deshacer_id %}" class="form-en-linea">
+                                    {% csrf_token %}
+                                    <button type="submit" class="boton-deshacer" aria-label="Deshacer y regresar tarea">
+                                        ↩️ Regresar
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
             {% block contenido %}
             {% endblock %}
@@ -302,52 +199,216 @@
 
     </div>
 
+    <!-- MODAL DE AYUDA (Pictográfico y hablado para 6 años / Guía clara para tutor) -->
+    <div id="modal-ayuda"
+         class="modal-base"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titulo-modal-ayuda"
+         {% if not es_vista_tutor %}
+         data-hablar-al-abrir="¡Hola! Toca una materia, escúchame en la bocina, y junta ocho estrellas para jugar. ¡Toca cualquier dibujo para escucharlo!"
+         {% endif %}
+         hidden>
+        <div class="modal-base__caja">
+            <div class="modal-base__encabezado">
+                <h2 id="titulo-modal-ayuda">
+                    {% if es_vista_tutor %}
+                        👩‍🏫 Guía rápida del tutor
+                    {% else %}
+                        🐣 ¿Cómo jugamos?
+                    {% endif %}
+                </h2>
+                <button type="button" class="boton-cerrar-modal" data-cerrar-modal="modal-ayuda" aria-label="Cerrar ayuda">×</button>
+            </div>
 
-    <!-- FUNCIONALIDAD DEL MENÚ -->
+            {% if es_vista_tutor %}
+                <ol class="lista-ayuda">
+                    <li>
+                        <span class="lista-ayuda__icono" aria-hidden="true">✨</span>
+                        <div>
+                            <strong>1. Crea una tarea a medida</strong>
+                            <p>Elige materia, nivel de Samari y tema; la IA redactará un borrador adaptado a 6 años.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="lista-ayuda__icono" aria-hidden="true">👀</span>
+                        <div>
+                            <strong>2. Revisa y escucha con 🔊</strong>
+                            <p>Escucha cómo suena cada pregunta. Pide <em>Otra versión</em> o quita las que no te convenzan.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="lista-ayuda__icono" aria-hidden="true">📅</span>
+                        <div>
+                            <strong>3. Publica hoy o programa fecha</strong>
+                            <p>Al aprobarla, aparecerá en el inicio de Samari como <em>Tarea de tu tutor</em>.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="lista-ayuda__icono" aria-hidden="true">🏠</span>
+                        <div>
+                            <strong>4. Volver al modo niña</strong>
+                            <p>Toca <strong>Modo niña</strong> arriba a la derecha para regresar a su pantalla.</p>
+                        </div>
+                    </li>
+                </ol>
+            {% else %}
+                <div class="tarjetas-ayuda-nina">
+                    <button type="button"
+                            class="tarjeta-pictograma"
+                            data-leer="Uno: toca una materia de colores o una tarea de tu tutor.">
+                        <span class="tarjeta-pictograma__dibujo" aria-hidden="true">📚 👆</span>
+                        <strong class="tarjeta-pictograma__titulo">1. Toca un tema</strong>
+                        <span class="tarjeta-pictograma__bocina" aria-hidden="true">🔊</span>
+                    </button>
+
+                    <button type="button"
+                            class="tarjeta-pictograma"
+                            data-leer="Dos: toca la bocina o tócame a mí y yo te leo las preguntas.">
+                        <span class="tarjeta-pictograma__dibujo" aria-hidden="true">🐣 🔊</span>
+                        <strong class="tarjeta-pictograma__titulo">2. Escúchame</strong>
+                        <span class="tarjeta-pictograma__bocina" aria-hidden="true">🔊</span>
+                    </button>
+
+                    <button type="button"
+                            class="tarjeta-pictograma"
+                            data-leer="Tres: si te equivocas no pasa nada, yo te doy una pista con cariño.">
+                        <span class="tarjeta-pictograma__dibujo" aria-hidden="true">💡 💛</span>
+                        <strong class="tarjeta-pictograma__titulo">3. Te doy pistas</strong>
+                        <span class="tarjeta-pictograma__bocina" aria-hidden="true">🔊</span>
+                    </button>
+
+                    <button type="button"
+                            class="tarjeta-pictograma"
+                            data-leer="Cuatro: junta ocho estrellas doradas y abre juegos de premio.">
+                        <span class="tarjeta-pictograma__dibujo" aria-hidden="true">⭐ 🎮</span>
+                        <strong class="tarjeta-pictograma__titulo">4. ¡Gana juegos!</strong>
+                        <span class="tarjeta-pictograma__bocina" aria-hidden="true">🔊</span>
+                    </button>
+                </div>
+            {% endif %}
+
+            <div class="modal-base__acciones">
+                <button type="button" class="boton boton--verde boton--ancho" data-cerrar-modal="modal-ayuda">
+                    {% if es_vista_tutor %}¡Entendido!{% else %}👍 ¡A jugar!{% endif %}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% block modales %}{% endblock %}
+
+    <!-- NAVEGACIÓN, MENÚ Y MODALES ACCESIBLES -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-
+            const CLAVE_MENU = 'aprendeclaro_menu_cerrado';
             const estructura = document.getElementById('estructura-app');
             const abrir = document.getElementById('abrir-menu');
             const cerrar = document.getElementById('cerrar-menu');
+            const fondoMenu = document.getElementById('menu-fondo');
+            const esMovil = () => window.matchMedia('(max-width: 700px)').matches;
 
-            if (!estructura || !abrir || !cerrar) {
-                return;
-            }
-
-            function actualizarMenu(cerrado) {
-
+            function actualizarMenu(cerrado, guardarPreferencia) {
+                if (!estructura || !abrir) return;
                 estructura.classList.toggle('menu-cerrado', cerrado);
-
-                abrir.setAttribute(
-                    'aria-expanded',
-                    String(!cerrado)
-                );
-
-                abrir.setAttribute(
-                    'aria-label',
-                    cerrado ? 'Abrir menú' : 'Cerrar menú'
-                );
-
+                abrir.setAttribute('aria-expanded', String(!cerrado));
+                abrir.setAttribute('aria-label', cerrado ? 'Abrir menú' : 'Cerrar menú');
+                if (fondoMenu) {
+                    fondoMenu.hidden = cerrado || !esMovil();
+                }
+                if (guardarPreferencia && !esMovil()) {
+                    try {
+                        localStorage.setItem(CLAVE_MENU, cerrado ? '1' : '0');
+                    } catch (e) {}
+                }
             }
 
-            // Botón de la barra superior
-            abrir.addEventListener('click', function () {
+            if (estructura && abrir && cerrar) {
+                let iniciarCerrado = esMovil();
+                if (!iniciarCerrado) {
+                    try {
+                        iniciarCerrado = localStorage.getItem(CLAVE_MENU) === '1';
+                    } catch (e) {}
+                }
+                actualizarMenu(iniciarCerrado, false);
 
-                const menuEstaCerrado =
-                    estructura.classList.contains('menu-cerrado');
+                abrir.addEventListener('click', function () {
+                    const cerrado = estructura.classList.contains('menu-cerrado');
+                    actualizarMenu(!cerrado, true);
+                });
 
-                actualizarMenu(!menuEstaCerrado);
+                cerrar.addEventListener('click', function () {
+                    actualizarMenu(true, true);
+                });
 
+                if (fondoMenu) {
+                    fondoMenu.addEventListener('click', function () {
+                        actualizarMenu(true, false);
+                    });
+                }
+            }
+
+            // Gestión accesible de modales (.modal-base) con lectura automática del Pollito
+            let ultimoFoco = null;
+            function abrirModal(id) {
+                const modal = document.getElementById(id);
+                if (!modal) return;
+                ultimoFoco = document.activeElement;
+                modal.hidden = false;
+                const textoHablar = modal.getAttribute('data-hablar-al-abrir');
+                if (textoHablar && typeof window.leerConPollito === 'function') {
+                    window.leerConPollito(textoHablar, modal);
+                }
+                const enfocable = modal.querySelector('button:not(.boton-cerrar-modal), [href], input');
+                if (enfocable) enfocable.focus();
+            }
+
+            function cerrarModal(id) {
+                const modal = document.getElementById(id);
+                if (!modal || modal.hidden) return;
+                modal.hidden = true;
+                if (typeof window.detenerAudioPollito === 'function') {
+                    window.detenerAudioPollito();
+                }
+                if (ultimoFoco && typeof ultimoFoco.focus === 'function') {
+                    ultimoFoco.focus();
+                }
+            }
+
+            window.abrirModalBase = abrirModal;
+            window.cerrarModalBase = cerrarModal;
+
+            const botonAyuda = document.getElementById('boton-ayuda');
+            if (botonAyuda) {
+                botonAyuda.addEventListener('click', function () {
+                    abrirModal('modal-ayuda');
+                });
+            }
+
+            document.addEventListener('click', function (e) {
+                const btnCerrar = e.target.closest('[data-cerrar-modal]');
+                if (btnCerrar) {
+                    cerrarModal(btnCerrar.getAttribute('data-cerrar-modal'));
+                    return;
+                }
+                if (e.target.classList.contains('modal-base')) {
+                    cerrarModal(e.target.id);
+                }
             });
 
-            // Botón dentro del panel lateral
-            cerrar.addEventListener('click', function () {
-
-                actualizarMenu(true);
-
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    const modalAbierto = document.querySelector('.modal-base:not([hidden])');
+                    if (modalAbierto) {
+                        e.preventDefault();
+                        cerrarModal(modalAbierto.id);
+                        return;
+                    }
+                    if (estructura && abrir && !estructura.classList.contains('menu-cerrado') && esMovil()) {
+                        actualizarMenu(true, false);
+                    }
+                }
             });
-
         });
     </script>
 

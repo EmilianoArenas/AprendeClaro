@@ -7,33 +7,26 @@
     {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=saludo %}
 
     {% if tareas %}
-        <h2 class="subtitulo"> Tareas de tu tutor</h2>
+        <h2 class="subtitulo">⭐ Tareas de tu tutor</h2>
 
         <nav class="tareas" aria-label="Tareas de tu tutor">
             {% for item in tareas %}
                 <div class="tarea-contenedor">
                     <a class="tarea tarea--{{ item.clase }}{% if not item.actividad.completada %} tarea--nueva{% endif %}"
-                    href="{% url 'iniciar_actividad' item.actividad.id %}">
+                       href="{% url 'iniciar_actividad' item.actividad.id %}">
                         <span class="tarea__icono" aria-hidden="true">{{ item.icono }}</span>
 
                         <span class="tarea__contenido">
                             <span class="tarea__tema">{{ item.actividad.tema }}</span>
                             <span class="tarea__detalle">
                                 {{ item.actividad.materia.nombre }} ·
-                                {{ item.actividad.total }} 
-                                pregunta{{ item.actividad.total|pluralize }}
+                                {{ item.actividad.total }} pregunta{{ item.actividad.total|pluralize }}
                             </span>
                         </span>
 
                         {% if item.actividad.completada %}
                             <span class="tarea__estado" aria-label="{{ item.estrellas }} de 3 estrellas">
-                                {% for n in '123' %}
-                                    {% if forloop.counter <= item.estrellas %}
-                                        ★
-                                    {% else %}
-                                        ☆
-                                    {% endif %}
-                                {% endfor %}
+                                {% for n in '123' %}{% if forloop.counter <= item.estrellas %}★{% else %}☆{% endif %}{% endfor %}
                             </span>
                         {% else %}
                             <span class="tarea__estado tarea__estado--nueva">
@@ -42,21 +35,19 @@
                         {% endif %}
                     </a>
                     {% if item.actividad.completada %}
-                        <form method="post"
-                            action="{% url 'quitar_tarea' item.actividad.id %}">
+                        <form method="post" action="{% url 'quitar_tarea' item.actividad.id %}">
                             {% csrf_token %}
-                            <button type="submit" class="boton-quitar">
-                                Quitar
+                            <button type="submit" class="boton-quitar" aria-label="Guardar tarea {{ item.actividad.tema }}">
+                                📥 Guardar
                             </button>
                         </form>
                     {% endif %}
-
                 </div>
-                {% endfor %}
+            {% endfor %}
         </nav>
     {% endif %}
 
-    <h1 class="titulo">Mis materias</h1>
+    <h1 class="titulo">📚 Mis materias</h1>
 
     <nav class="materias" aria-label="Materias">
         {% for item in materias %}
@@ -66,13 +57,13 @@
                 <span class="materia__contenido">
                     <span class="materia__nombre">{{ item.materia.nombre }}</span>
                     <span class="materia__descripcion">
-                        {{ item.materia.descripcion|default:"¡Vamos a aprender jugando!" }}
+                        {{ item.materia.descripcion|default:"¡Vamos a jugar!" }}
                     </span>
 
                     {% if item.total_niveles %}
                         <span class="materia__progreso">
                             <span>⭐ {{ item.estrellas }}</span>
-                            <span>•</span>
+                            <span aria-hidden="true">•</span>
                             <span>{{ item.completados }} de {{ item.total_niveles }} niveles</span>
                         </span>
                     {% endif %}
@@ -81,7 +72,7 @@
                 <span class="materia__flecha" aria-hidden="true">➜</span>
             </a>
         {% empty %}
-            <p>Todavía no hay materias disponibles.</p>
+            <p class="nota">Aún no hay materias.</p>
         {% endfor %}
     </nav>
 

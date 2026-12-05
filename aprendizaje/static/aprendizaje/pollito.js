@@ -782,6 +782,15 @@
                 evento.preventDefault();
                 evento.stopPropagation();
             }
+            var botonInterno = elemento.classList.contains('boton-leer')
+                ? elemento
+                : elemento.querySelector('.boton-leer');
+            if (botonInterno && botonInterno.classList.contains('boton-leer--activo')) {
+                idEmisionActual += 1;
+                detenerAudioPollito();
+                marcarHablando(false);
+                return;
+            }
             sonidoPop();
             animarGesto('pollito--brinco');
             leer(
@@ -837,6 +846,9 @@
     });
 
     document.addEventListener('pointermove', function (evento) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
         document.querySelectorAll('.pollito').forEach(function (svg) {
             var rect = svg.getBoundingClientRect();
             if (!rect.width || !rect.height) {
@@ -896,6 +908,9 @@
         // Precarga lo demás (opciones, pregunta) para que suene al instante.
         setTimeout(function () {
             document.querySelectorAll('[data-leer], [data-leer-opcion]').forEach(function (el) {
+                if (el.closest('[hidden]')) {
+                    return;
+                }
                 var texto = el.getAttribute('data-leer') || el.getAttribute('data-leer-opcion');
                 if (texto) {
                     pedirAudio(texto);
@@ -905,4 +920,5 @@
     });
 
     window.detenerAudioPollito = detenerAudioPollito;
+    window.leerConPollito = leer;
 })();

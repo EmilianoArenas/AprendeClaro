@@ -1,426 +1,85 @@
-
 {% extends 'aprendizaje/base.html' %}
 {% load static %}
 
+{% block titulo %}Juegos{% endblock %}
+
 {% block contenido %}
-
-<style>
-    /* ==============================
-       PANTALLA DE JUEGOS
-    ============================== */
-
-    .juegos {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 30px 20px;
-    }
-
-    .juegos__encabezado {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .juegos__titulo {
-        color: #304b91;
-        font-size: 2rem;
-        margin-bottom: 8px;
-    }
-
-    .juegos__descripcion {
-        color: #777;
-        font-size: 1rem;
-    }
-
-    .juegos__lista {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-    }
-
-    .juego {
-        background: white;
-        border-radius: 22px;
-        padding: 18px;
-        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.09);
-        text-align: center;
-        overflow: hidden;
-    }
-
-    .juego__imagen {
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        border-radius: 15px;
-        display: block;
-    }
-
-    .juego__nombre {
-        color: #304b91;
-        font-size: 1.5rem;
-        margin: 17px 0 10px;
-    }
-
-    .juego__partidas {
-        color: #444;
-        font-size: 1rem;
-        margin-bottom: 16px;
-    }
-
-    .juego__boton {
-        display: block;
-        width: 100%;
-        padding: 13px;
-        border: none;
-        border-radius: 12px;
-        background: #3978df;
-        color: white;
-        font-size: 1rem;
-        font-weight: bold;
-        cursor: pointer;
-        text-decoration: none;
-        box-sizing: border-box;
-    }
-
-    .juego__boton:hover {
-        background: #285fc0;
-    }
-
-    .juego__boton:disabled {
-        background: #b8bdc9;
-        cursor: not-allowed;
-    }
-
-    .juego__mensaje {
-        color: #a45b35;
-        background: #fff3e8;
-        padding: 12px;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        margin-top: 12px;
-    }
-
-    /* ==============================
-       MODAL PING PONG
-    ============================== */
-
-    .modal-ping-pong[hidden],
-    .modal-ping-pong__resultado[hidden] {
-        display: none !important;
-    }
-
-    .modal-ping-pong {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        background: rgba(0, 0, 0, 0.80);
-    }
-
-    .modal-ping-pong__contenido {
-        width: min(100%, 1000px);
-        max-height: 95vh;
-        overflow-y: auto;
-        padding: 22px;
-        border-radius: 20px;
-        background: #fffaf0;
-        text-align: center;
-    }
-
-    .modal-ping-pong__encabezado {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .modal-ping-pong__encabezado h2 {
-        color: #304b91;
-        margin: 0;
-        font-size: 1.8rem;
-    }
-
-    .modal-ping-pong__encabezado button,
-    .modal-viborita__encabezado button {
-        border: none;
-        background: transparent;
-        font-size: 32px;
-        cursor: pointer;
-        color: #444;
-    }
-
-    .modal-ping-pong__instrucciones {
-        margin: 12px 0;
-        color: #555;
-    }
-
-    .modal-ping-pong__marcador {
-        display: flex;
-        justify-content: center;
-        gap: 80px;
-        margin: 15px 0;
-        font-size: 18px;
-    }
-
-    .modal-ping-pong__marcador div {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .modal-ping-pong__marcador strong {
-        font-size: 30px;
-        color: #304b91;
-    }
-
-    .modal-ping-pong__tablero {
-        width: 100%;
-        overflow: hidden;
-        border-radius: 12px;
-        background: #09092f;
-    }
-
-    .modal-ping-pong__tablero canvas {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .modal-ping-pong__resultado,
-    .modal-viborita__resultado {
-        padding: 22px;
-        margin-top: 15px;
-        border-radius: 14px;
-        background: #eaf2ff;
-        color: #243d76;
-    }
-
-    .modal-ping-pong__resultado button,
-    .modal-viborita__resultado button {
-        padding: 12px 24px;
-        border: none;
-        border-radius: 10px;
-        background: #3978df;
-        color: white;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 10px;
-    }
-
-    /* ==============================
-       MODAL VIBORITA
-    ============================== */
-
-    .modal-viborita[hidden],
-    .modal-viborita__resultado[hidden] {
-        display: none !important;
-    }
-
-    .modal-viborita {
-        position: fixed;
-        inset: 0;
-        z-index: 10000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 15px;
-        background: rgba(0, 0, 0, 0.82);
-    }
-
-    .modal-viborita__contenido {
-        width: min(100%, 1300px);
-        max-height: 95vh;
-        overflow-y: auto;
-        padding: 20px;
-        border-radius: 18px;
-        background: #fffaf0;
-        text-align: center;
-    }
-
-    .modal-viborita__encabezado {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .modal-viborita__encabezado h2 {
-        color: #304b91;
-        margin: 0;
-    }
-
-    .modal-viborita__informacion {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 15px 0;
-    }
-
-    .modal-viborita__informacion strong {
-        color: #304b91;
-        font-size: 18px;
-    }
-
-    .modal-viborita__tablero {
-        width: 100%;
-        overflow: hidden;
-        border-radius: 10px;
-        background: #a0f5a0;
-    }
-
-    .modal-viborita__tablero canvas {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .modal-viborita__controles {
-        margin: 15px 0;
-        color: #555;
-        font-weight: 600;
-    }
-
-    @media (max-width: 600px) {
-        .juegos {
-            padding: 20px 10px;
-        }
-
-        .juegos__lista {
-            gap: 12px;
-        }
-
-        .juego {
-            padding: 10px;
-        }
-
-        .juego__nombre {
-            font-size: 1.15rem;
-        }
-
-        .juego__partidas {
-            font-size: 0.85rem;
-        }
-
-        .juego__boton {
-            font-size: 0.85rem;
-            padding: 10px 5px;
-        }
-
-        .modal-ping-pong,
-        .modal-viborita {
-            padding: 8px;
-        }
-
-        .modal-ping-pong__contenido,
-        .modal-viborita__contenido {
-            padding: 12px;
-        }
-
-        .modal-ping-pong__marcador {
-            gap: 35px;
-        }
-
-        .modal-viborita__informacion {
-            justify-content: center;
-        }
-    }
-</style>
 
 <section class="juegos">
 
-    <!-- ENCABEZADO -->
-    <header class="juegos__encabezado">
-        <h1 class="juegos__titulo">Juegos</h1>
-        <p class="juegos__descripcion">Elige tu juego</p>
-    </header>
+    {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=saludo_juegos %}
 
-    <!-- TARJETAS -->
+    <h1 class="titulo">🎮 Mis juegos</h1>
+
+    <!-- Camino contable de 8 estrellas para niña de 6 años (Heurísticas 1, 2 y 6) -->
+    <button type="button"
+            class="camino-estrellas-premio"
+            data-leer="Llevas {{ estrellas_en_ciclo }} de {{ estrellas_meta }} estrellas. ¡Junta {{ estrellas_faltantes }} más para ganar juegos!"
+            aria-label="{{ estrellas_en_ciclo }} de {{ estrellas_meta }} estrellas para nuevo premio">
+        <span class="camino-estrellas-premio__titulo">
+            ¡Junta {{ estrellas_meta }} ⭐ para ganar 🎁!
+            <span class="camino-estrellas-premio__bocina" aria-hidden="true">🔊</span>
+        </span>
+
+        <span class="camino-estrellas-premio__fila" aria-hidden="true">
+            {% for llena in estrellas_lista %}
+                <span class="estrella-premio {% if llena %}estrella-premio--llena{% endif %}">★</span>
+            {% endfor %}
+            <span class="estrella-premio__regalo">🎁</span>
+        </span>
+    </button>
+
+    <!-- TARJETAS DE JUEGOS -->
     <div class="juegos__lista">
 
         <!-- VIBORITA -->
         <article class="juego">
-
             <img
                 src="{% static 'aprendizaje/img/juegos/viborita.png' %}"
-                alt="Juego de la Viborita"
+                alt="Juego Viborita"
                 class="juego__imagen"
             >
 
-            <h2 class="juego__nombre">Viborita</h2>
+            <h2 class="juego__nombre">🐍 Viborita</h2>
 
-            <p class="juego__partidas">
-                Partidas disponibles:
-                <strong id="partidas-viborita">
-                    {{ recompensa.partidas_viborita }}
-                </strong>
+            <p class="juego__partidas" aria-label="Partidas listas: {{ recompensa.partidas_viborita }}">
+                🎟️ <strong id="partidas-viborita">{{ recompensa.partidas_viborita }}</strong>
             </p>
 
             {% if recompensa.partidas_viborita > 0 %}
-                <a
-                    href="{% url 'jugar_viborita' %}"
-                    class="juego__boton"
-                >
-                    Comenzar
+                <a href="{% url 'jugar_viborita' %}" class="boton boton--verde juego__boton">
+                    ▶ ¡Jugar!
                 </a>
             {% else %}
-                <button
-                    type="button"
-                    class="juego__boton"
-                    disabled
-                >
-                    Comenzar
-                </button>
-
-                <p class="juego__mensaje">
-                    ¡Todavía no tienes suficientes estrellas!
-                    Completa actividades para conseguir más partidas.
-                </p>
+                <a href="{% url 'listar_materias' %}" class="boton boton--dorado juego__boton">
+                    ⭐ ¡Ganar {{ estrellas_faltantes }} estrella{{ estrellas_faltantes|pluralize }}!
+                </a>
             {% endif %}
-
         </article>
 
         <!-- PING PONG -->
         <article class="juego">
-
             <img
                 src="{% static 'aprendizaje/img/juegos/ping-pong.png' %}"
-                alt="Juego de Ping Pong"
+                alt="Juego Ping Pong"
                 class="juego__imagen"
             >
 
-            <h2 class="juego__nombre">Ping Pong</h2>
+            <h2 class="juego__nombre">🏓 Ping Pong</h2>
 
-            <p class="juego__partidas">
-                Partidas disponibles:
-                <strong id="partidas-ping-pong">
-                    {{ recompensa.partidas_ping_pong }}
-                </strong>
+            <p class="juego__partidas" aria-label="Partidas listas: {{ recompensa.partidas_ping_pong }}">
+                🎟️ <strong id="partidas-ping-pong">{{ recompensa.partidas_ping_pong }}</strong>
             </p>
 
             {% if recompensa.partidas_ping_pong > 0 %}
-                <a
-                    href="{% url 'jugar_ping_pong' %}"
-                    class="juego__boton"
-                >
-                    Comenzar
+                <a href="{% url 'jugar_ping_pong' %}" class="boton boton--azul juego__boton">
+                    ▶ ¡Jugar!
                 </a>
             {% else %}
-                <button
-                    type="button"
-                    class="juego__boton"
-                    disabled
-                >
-                    Comenzar
-                </button>
-
-                <p class="juego__mensaje">
-                    ¡Todavía no tienes suficientes estrellas!
-                    Completa actividades para conseguir más partidas.
-                </p>
+                <a href="{% url 'listar_materias' %}" class="boton boton--dorado juego__boton">
+                    ⭐ ¡Ganar {{ estrellas_faltantes }} estrella{{ estrellas_faltantes|pluralize }}!
+                </a>
             {% endif %}
-
         </article>
 
     </div>
@@ -428,74 +87,63 @@
     <!-- ==============================
          MODAL PING PONG
     ============================== -->
-
     <div
         id="modal-ping-pong"
-        class="modal-ping-pong"
+        class="modal-juego"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-ping-pong"
         data-abrir="{{ abrir_ping_pong|yesno:'true,false' }}"
         hidden
     >
+        <div class="modal-juego__contenido">
 
-        <div class="modal-ping-pong__contenido">
+            <div class="modal-juego__encabezado">
+                <h2 id="titulo-ping-pong">🏓 Ping Pong</h2>
 
-            <div class="modal-ping-pong__encabezado">
-
-                <h2> Ping Pong</h2>
-
-                <button
-                    type="button"
-                    id="cerrar-ping-pong"
-                    aria-label="Cerrar juego"
-                >
-                    ×
-                </button>
-
+                <div class="modal-juego__controles-sup">
+                    <button type="button" id="pausar-ping-pong" class="boton-control-juego" aria-pressed="false">
+                        ⏸ Pausa
+                    </button>
+                    <button type="button" id="cerrar-ping-pong" class="boton-cerrar-modal" aria-label="Salir">
+                        ×
+                    </button>
+                </div>
             </div>
 
-            <p class="modal-ping-pong__instrucciones">
-                Usa las teclas ↑ y ↓ (o desliza tu dedo en el tablero) para mover tu paleta.
-                El primero en conseguir 3 puntos gana.
+            <p class="modal-juego__instrucciones">
+                👆 Mueve tu dedo ⬆️ ⬇️
+                <button type="button"
+                        class="boton-leer boton-leer--mini"
+                        data-leer="Mueve tu dedo arriba y abajo en el cuadro azul. ¡A los tres puntos ganas!"
+                        aria-label="Escuchar cómo jugar Ping Pong">🔊</button>
             </p>
 
             <div class="modal-ping-pong__marcador">
-
                 <div>
-                    Jugador
+                    <span>👧 Tú</span>
                     <strong id="puntos-jugador">0</strong>
                 </div>
-
                 <div>
-                    Computadora
+                    <span>🤖 Robot</span>
                     <strong id="puntos-computadora">0</strong>
                 </div>
-
             </div>
 
             <div class="modal-ping-pong__tablero">
-
                 <canvas
                     id="pong"
                     width="900"
                     height="450"
                     data-finalizar="{% url 'finalizar_ping_pong' %}"
                 ></canvas>
-
             </div>
 
-            <div
-                id="mensaje-final"
-                class="modal-ping-pong__resultado"
-                hidden
-            >
-                <h2 id="resultado-final"></h2>
-
+            <div id="mensaje-final" class="modal-juego__resultado" role="status" hidden>
+                <h3 id="resultado-final"></h3>
                 <p id="mensaje-recompensa"></p>
-
-                <button
-                    type="button"
-                    id="volver-juegos"
-                >
-                    Volver a Juegos
+                <button type="button" id="volver-juegos" class="boton boton--verde">
+                    🎮 ¡Listo!
                 </button>
             </div>
 
@@ -504,55 +152,52 @@
             </form>
 
         </div>
-
     </div>
-
 
     <!-- ==============================
          MODAL VIBORITA
     ============================== -->
-
     <div
         id="modal-viborita"
-        class="modal-viborita"
+        class="modal-juego"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-viborita"
         data-abrir="{{ abrir_viborita|yesno:'true,false' }}"
         hidden
     >
+        <div class="modal-juego__contenido modal-juego__contenido--ancho">
 
-        <div class="modal-viborita__contenido">
+            <header class="modal-juego__encabezado">
+                <h2 id="titulo-viborita">🐍 Viborita</h2>
 
-            <!-- ENCABEZADO -->
-            <header class="modal-viborita__encabezado">
-
-                <h2> Viborita</h2>
-
-                <button
-                    type="button"
-                    id="cerrar-viborita"
-                    aria-label="Cerrar juego"
-                >
-                    ×
-                </button>
-
+                <div class="modal-juego__controles-sup">
+                    <button type="button" id="pausar-viborita" class="boton-control-juego" aria-pressed="false">
+                        ⏸ Pausa
+                    </button>
+                    <button type="button" id="cerrar-viborita" class="boton-cerrar-modal" aria-label="Salir">
+                        ×
+                    </button>
+                </div>
             </header>
 
-            <!-- INFORMACIÓN -->
             <div class="modal-viborita__informacion">
-
                 <p>
-                    Come las manzanas y evita los obstáculos
+                    🍎 Come manzanas · 🪨 Esquiva rocas
+                    <button type="button"
+                            class="boton-leer boton-leer--mini"
+                            data-leer="Toca las flechas grandes para comer manzanas y esquivar las rocas."
+                            aria-label="Escuchar cómo jugar Viborita">🔊</button>
                 </p>
-
-                <strong>
-                    Puntuación:
-                    <span id="puntos-viborita">0</span>
-                </strong>
-
+                <strong>🍎 <span id="puntos-viborita">0</span></strong>
             </div>
 
-            <!-- TABLERO -->
-            <div class="modal-viborita__tablero">
+            <div id="error-viborita" class="aviso-error-juego" role="alert" hidden>
+                <span id="error-viborita-texto">¡Ups!</span>
+                <button type="button" id="salir-forzado-viborita" class="boton-deshacer">🏠 Salir</button>
+            </div>
 
+            <div class="modal-viborita__tablero">
                 <canvas
                     id="canvas-viborita"
                     width="1200"
@@ -561,58 +206,33 @@
                     data-cancelar="{% url 'cancelar_viborita' %}"
                 ></canvas>
 
-                <!-- RESULTADO ENCIMA DEL TABLERO -->
-                <div
-                    id="resultado-viborita"
-                    class="modal-viborita__resultado"
-                    hidden
-                >
-
-                    <div class="modal-viborita__resultado-contenido">
-
-                        <h2 id="mensaje-viborita"></h2>
-
-                        <p id="detalle-viborita"></p>
-
-                        <button
-                            type="button"
-                            id="volver-viborita"
-                        >
-                            Volver a Juegos
-                        </button>
-
-                    </div>
-
+                <div id="resultado-viborita" class="modal-juego__resultado" role="status" hidden>
+                    <h3 id="mensaje-viborita"></h3>
+                    <p id="detalle-viborita"></p>
+                    <button type="button" id="volver-viborita" class="boton boton--verde">
+                        🎮 ¡Listo!
+                    </button>
                 </div>
-
             </div>
 
-          
+            <!-- Cruceta extragrande para manos de 6 años -->
+            <div class="cruceta-viborita" role="group" aria-label="Flechas para mover la viborita">
+                <button type="button" class="boton-cruceta boton-cruceta--arriba" data-direccion="arriba" aria-label="Arriba">⬆️</button>
+                <button type="button" class="boton-cruceta boton-cruceta--izquierda" data-direccion="izquierda" aria-label="Izquierda">⬅️</button>
+                <button type="button" class="boton-cruceta boton-cruceta--abajo" data-direccion="abajo" aria-label="Abajo">⬇️</button>
+                <button type="button" class="boton-cruceta boton-cruceta--derecha" data-direccion="derecha" aria-label="Derecha">➡️</button>
+            </div>
 
-            <!-- TOKEN CSRF -->
             <form id="csrf-viborita" hidden>
                 {% csrf_token %}
             </form>
 
         </div>
-
     </div>
 
 </section>
 
-
-<!-- ==============================
-     JAVASCRIPT DE LOS JUEGOS
-============================== -->
-
-<script
-    src="{% static 'aprendizaje/js/ping_pong.js' %}?v=2"
-    defer
-></script>
-
-<script
-    src="{% static 'aprendizaje/js/viborita.js' %}"
-    defer
-></script>
+<script src="{% static 'aprendizaje/js/ping_pong.js' %}?v=4" defer></script>
+<script src="{% static 'aprendizaje/js/viborita.js' %}?v=4" defer></script>
 
 {% endblock %}

@@ -2,45 +2,72 @@
 
 {% block titulo %}{{ juego.titulo }}{% endblock %}
 
+{% block barra_juego %}
+    <a class="boton-volver"
+       id="boton-salir-juego"
+       href="{{ juego.url_salir }}"
+       aria-label="Pausar o salir">✕</a>
+
+    <div class="progreso-infantil" role="region" aria-label="Pregunta {{ numero_pregunta }} de {{ total_preguntas }}">
+        {% if en_repaso %}
+            <span class="etiqueta-repaso">🔄 ¡Repaso!</span>
+        {% endif %}
+        <div class="pasitos-juego" aria-hidden="true">
+            {% for paso in pasos_progreso %}
+                {% if paso < numero_pregunta or paso == numero_pregunta and retro.estado == 'correcta' %}
+                    <span class="pasito pasito--listo">★</span>
+                {% elif paso == numero_pregunta %}
+                    <span class="pasito pasito--actual">🐣</span>
+                {% else %}
+                    <span class="pasito"></span>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <span class="puntos" aria-label="{{ puntos }} puntos">⭐ {{ puntos }}</span>
+{% endblock %}
+
 {% block barra %}
     <a class="boton-volver" href="{{ juego.url_salir }}" aria-label="Salir">✕</a>
-
     <progress class="progreso"
               max="{{ total_preguntas }}"
               value="{% if retro.estado == 'correcta' %}{{ numero_pregunta }}{% else %}{{ numero_pregunta|add:'-1' }}{% endif %}"
               aria-label="Pregunta {{ numero_pregunta }} de {{ total_preguntas }}"></progress>
-
     <span class="puntos" aria-label="{{ puntos }} puntos">⭐ {{ puntos }}</span>
 {% endblock %}
 
 {% block contenido %}
 
-    {% if mensaje and retro %}
-        <p class="aviso" role="status">{{ mensaje }}</p>
+    {% if mensaje %}
+        <p class="aviso" role="status" data-leer="{{ mensaje }}">{{ mensaje }}</p>
     {% endif %}
 
     <section class="pregunta">
         <h1 class="enunciado">
             <span>{{ pregunta.enunciado }}</span>
 
-            <button type="button" class="boton-leer" data-leer="{{ pregunta.enunciado }}"
+            <button type="button"
+                    id="boton-leer-enunciado"
+                    class="boton-leer"
+                    data-leer="{{ pregunta.enunciado }}"
                     aria-label="Escuchar la pregunta">🔊</button>
         </h1>
 
-     {% if pregunta.imagen %}
+        {% if pregunta.imagen %}
             {% if pregunta.codigo == 'ING-N02-P011' %}
-                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <div class="grupo-imagenes-pregunta">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Estrella 1">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Estrella 2">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Estrella 3">
                 </div>
             {% elif pregunta.codigo == 'ING-N02-P012' %}
-                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <div class="grupo-imagenes-pregunta">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Globo 1">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Globo 2">
                 </div>
             {% elif pregunta.codigo == 'ING-N02-P013' %}
-                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <div class="grupo-imagenes-pregunta">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 1">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 2">
                     <img class="imagen-pregunta" src="{{ pregunta.imagen }}" alt="Manzana 3">
@@ -51,15 +78,13 @@
                 <img
                     class="imagen-pregunta"
                     src="{{ pregunta.imagen }}"
-                    alt="Imagen de la pregunta"
+                    alt="{{ pregunta.enunciado }}"
                 >
             {% endif %}
         {% endif %}
 
         {% if retro %}
             {% include 'aprendizaje/_pollito.html' with pose=retro.pose mensaje=retro.mensaje estado=retro.estado %}
-        {% elif mensaje %}
-            {% include 'aprendizaje/_pollito.html' with pose='saluda' mensaje=mensaje estado='saludo' %}
         {% else %}
             {% include 'aprendizaje/_pollito.html' with pose='saluda' mensaje=saludo_pregunta texto_leer=pregunta.enunciado estado='saludo' %}
         {% endif %}
@@ -70,6 +95,7 @@
                 method="POST"
                 action="{{ juego.url_continuar }}"
                 class="acciones"
+                id="form-continuar"
             >
                 {% csrf_token %}
 
@@ -79,8 +105,8 @@
                     value="{{ numero_pregunta|add:'-1' }}"
                 >
 
-                <button type="submit" class="boton boton--verde boton--ancho" autofocus>
-                    Continuar
+                <button type="submit" id="boton-continuar" class="boton boton--verde boton--ancho" autofocus>
+                    Continuar ➜
                 </button>
             </form>
 
@@ -89,6 +115,8 @@
             <form
                 method="POST"
                 action="{{ juego.url_contestar }}"
+                id="form-contestar"
+                data-tipo-pregunta="{{ pregunta.tipo }}"
             >
                 {% csrf_token %}
 
@@ -99,7 +127,7 @@
                 >
 
                 {% if pregunta.tipo == 'multiple' %}
-                    <div class="opciones">
+                    <div class="opciones" role="radiogroup" aria-label="Opciones">
                         {% for opcion in pregunta.opciones %}
                             <label class="opcion opcion--{{ opcion.estado }}"
                                    {% if opcion.texto and opcion.estado != 'descartada' and opcion.estado != 'apagada' %}
@@ -117,55 +145,58 @@
                                 {% if opcion.imagen %}
                                     <img
                                         src="{{ opcion.imagen }}"
-                                        alt="Imagen de la opción"
+                                        alt="{{ opcion.texto|default:'Opción' }}"
                                     >
                                 {% endif %}
 
-                                {% if not opcion.imagen or "MAT-" not in pregunta.codigo %}<span class="opcion__texto">{{ opcion.texto }}</span>{% endif %}
+                                {% if not opcion.imagen or "MAT-" not in pregunta.codigo %}
+                                    <span class="opcion__texto">{{ opcion.texto }}</span>
+                                {% endif %}
 
                                 {% if opcion.texto and opcion.estado != 'descartada' and opcion.estado != 'apagada' %}
                                     <button type="button"
                                             class="boton-leer boton-leer--opcion"
                                             data-leer="{{ opcion.texto }}"
                                             data-idioma="{{ opcion.idioma }}"
-                                            aria-label="Escuchar opción {{ opcion.texto }}">🔊</button>
+                                            aria-label="Escuchar {{ opcion.texto }}">🔊</button>
                                 {% endif %}
                             </label>
                         {% endfor %}
                     </div>
-                                {% elif pregunta.tipo == 'ordenar' %}
+
+                {% elif pregunta.tipo == 'ordenar' %}
 
                     <input type="hidden" name="respuesta" id="orden-respuesta" value="">
 
-                    <p style="text-align:center; font-weight:700; color:#475569; margin: 12px 0;">
-                        Toca las 3 imágenes en el orden en que pasa la historia (1, 2 y 3):
+                    <p class="instruccion-ordenar">
+                        <span>👆 Toca en orden: 1, 2 y 3</span>
+                        <button type="button"
+                                class="boton-leer boton-leer--mini"
+                                data-leer="Toca los dibujos en el orden de la historia: uno, dos y tres."
+                                aria-label="Escuchar instrucción">🔊</button>
                     </p>
 
-                    <div id="grid-ordenar" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 14px 0;">
+                    <div id="grid-ordenar" class="grid-ordenar" data-total="{{ pregunta.opciones|length }}">
                         {% for opcion in pregunta.opciones %}
                             <button type="button"
                                     class="tarjeta-ordenar"
                                     data-id="{{ opcion.id }}"
-                                    style="position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px 12px; border:3px solid #cbd5e1; border-radius:18px; background:#ffffff; cursor:pointer; transition:all .15s ease;">
-                                <span class="badge-orden"
-                                      style="position:absolute; top:10px; left:10px; width:34px; height:34px; border-radius:50%; background:#e2e8f0; color:#334155; font-weight:800; font-size:1.1rem; display:flex; align-items:center; justify-content:center;">
-                                    ?
-                                </span>
+                                    aria-pressed="false">
+                                <span class="badge-orden" aria-hidden="true">?</span>
                                 {% if opcion.imagen %}
-                                    <img src="{{ opcion.imagen }}" alt="{{ opcion.texto }}" style="width:96px; height:96px; object-fit:contain;">
+                                    <img src="{{ opcion.imagen }}" alt="{{ opcion.texto }}" class="tarjeta-ordenar__img">
                                 {% endif %}
-                                <span style="font-weight:700; font-size:1rem; color:#1e293b;">{{ opcion.texto }}</span>
+                                <span class="tarjeta-ordenar__texto">{{ opcion.texto }}</span>
                             </button>
                         {% endfor %}
                     </div>
 
                     {% if pregunta.orden_guia %}
-                        <p style="text-align:center; color:#15803d; font-weight:700; margin-bottom:8px;">
-                            Orden correcto:
+                        <p class="guia-orden" role="status">
                             {% for gid in pregunta.orden_guia %}
                                 {% for op in pregunta.opciones %}
                                     {% if op.id == gid %}
-                                        <span style="display:inline-block; background:#dcfce7; padding:2px 10px; border-radius:999px; margin:0 4px;">
+                                        <span class="guia-orden__paso">
                                             {{ forloop.parentloop.counter }}. {{ op.texto }}
                                         </span>
                                     {% endif %}
@@ -174,10 +205,9 @@
                         </p>
                     {% endif %}
 
-                    <div style="text-align:center; margin-bottom: 10px;">
-                        <button type="button" id="btn-reiniciar-orden"
-                                style="background:#f1f5f9; border:2px solid #cbd5e1; border-radius:12px; padding:6px 14px; font-weight:700; color:#475569; cursor:pointer;">
-                            ↺ Reiniciar orden
+                    <div class="acciones-ordenar">
+                        <button type="button" id="btn-reiniciar-orden" class="boton-reiniciar-orden" hidden>
+                            ↺ Borrar orden
                         </button>
                     </div>
 
@@ -193,21 +223,16 @@
                                     const id = btn.dataset.id;
                                     const pos = seleccion.indexOf(id);
                                     const badge = btn.querySelector('.badge-orden');
-                                    if (pos !== -1) {
-                                        badge.textContent = pos + 1;
-                                        badge.style.background = '#2563eb';
-                                        badge.style.color = '#ffffff';
-                                        btn.style.borderColor = '#2563eb';
-                                        btn.style.background = '#eff6ff';
-                                    } else {
-                                        badge.textContent = '?';
-                                        badge.style.background = '#e2e8f0';
-                                        badge.style.color = '#334155';
-                                        btn.style.borderColor = '#cbd5e1';
-                                        btn.style.background = '#ffffff';
-                                    }
+                                    const activa = pos !== -1;
+                                    btn.classList.toggle('tarjeta-ordenar--activa', activa);
+                                    btn.setAttribute('aria-pressed', activa ? 'true' : 'false');
+                                    badge.textContent = activa ? String(pos + 1) : '?';
                                 });
                                 inputResp.value = seleccion.join(',');
+                                if (btnReset) {
+                                    btnReset.hidden = seleccion.length === 0;
+                                }
+                                inputResp.dispatchEvent(new Event('change', { bubbles: true }));
                             }
 
                             tarjetas.forEach(btn => {
@@ -234,8 +259,17 @@
 
                     <div class="respuesta-numerica">
                         <label for="respuesta" class="etiqueta">
-                            Escribe o toca los números:
+                            🔢 Toca los números:
                         </label>
+
+                        {% if intentos_previos %}
+                            <div class="intentos-previos" role="status" aria-label="Ya probaste {{ intentos_previos|join:', ' }}">
+                                <span>🤔 Ya probaste:</span>
+                                {% for intento in intentos_previos %}
+                                    <span class="ficha-intento">{{ intento }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
 
                         <input
                             type="number"
@@ -265,7 +299,7 @@
                             <button type="button"
                                     class="tecla tecla--borrar"
                                     data-accion="borrar"
-                                    aria-label="Borrar último número">
+                                    aria-label="Borrar">
                                 ⌫ Borrar
                             </button>
                         </div>
@@ -276,29 +310,40 @@
                     <div class="pronunciacion-caja" id="pronunciacion-caja">
                         <div class="pronunciacion-objetivo">
                             <span class="pronunciacion-palabra">{{ pregunta.respuesta_esperada }}</span>
+                            <button type="button"
+                                    class="boton-leer boton-leer--con-texto"
+                                    data-leer="{{ pregunta.respuesta_esperada }}"
+                                    aria-label="Escuchar {{ pregunta.respuesta_esperada }}">
+                                🔊 Escuchar
+                            </button>
                         </div>
 
                         <button type="button"
                                 id="boton-microfono"
                                 class="boton-microfono"
-                                aria-label="Tocar para hablar por micrófono">
-                            🎙️ Toca y di la palabra
+                                aria-label="Tocar para hablar">
+                            🎙️ ¡Hablar!
                         </button>
 
                         <p id="pronunciacion-estado" class="pronunciacion-estado" role="status">
-                            Toca el botón y dilo en voz alta.
+                            👂 ¡Escucha y dilo!
                         </p>
 
                         <p id="pronunciacion-escuchado" class="pronunciacion-escuchado" hidden></p>
 
                         <input type="hidden" id="respuesta-voz" name="respuesta" value="" required>
+
+                        <button type="button" id="boton-modo-teclado" class="boton-respaldo-voz">
+                            ⌨️ Escribir
+                        </button>
                     </div>
 
                 {% endif %}
 
                 <div class="acciones" id="acciones-comprobar">
+                    <p id="ayuda-comprobar" class="ayuda-comprobar" aria-live="polite"></p>
                     <button type="submit" id="boton-comprobar" class="boton boton--azul boton--ancho">
-                        Comprobar
+                        ✓ ¡Listo!
                     </button>
                 </div>
             </form>
@@ -307,6 +352,7 @@
             <script>
                 (function () {
                     var botonMic = document.getElementById('boton-microfono');
+                    var botonTeclado = document.getElementById('boton-modo-teclado');
                     var estado = document.getElementById('pronunciacion-estado');
                     var escuchado = document.getElementById('pronunciacion-escuchado');
                     var inputVoz = document.getElementById('respuesta-voz');
@@ -315,13 +361,33 @@
 
                     if (!botonMic || !inputVoz) return;
 
+                    function activarEscrituraManual(motivo) {
+                        if (motivo) {
+                            estado.textContent = motivo;
+                        }
+                        inputVoz.type = 'text';
+                        inputVoz.className = 'respuesta-escrita respuesta-escrita--palabra';
+                        inputVoz.placeholder = '?';
+                        if (acciones) {
+                            acciones.hidden = false;
+                        }
+                        if (botonTeclado) {
+                            botonTeclado.hidden = true;
+                        }
+                        inputVoz.focus();
+                        inputVoz.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+
+                    if (botonTeclado) {
+                        botonTeclado.addEventListener('click', function () {
+                            activarEscrituraManual('⌨️ Escribe la palabra:');
+                        });
+                    }
+
                     var Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
                     if (!Reconocimiento) {
                         botonMic.hidden = true;
-                        estado.textContent = 'Tu navegador no soporta micrófono aquí. Prueba en Chrome o Edge, o escribe la palabra:';
-                        inputVoz.type = 'text';
-                        inputVoz.className = 'respuesta-escrita';
-                        inputVoz.placeholder = 'Escribe la palabra';
+                        activarEscrituraManual('⌨️ Escribe la palabra:');
                         return;
                     }
 
@@ -339,7 +405,7 @@
                     function fijarEscuchando(activo) {
                         escuchando = activo;
                         botonMic.classList.toggle('boton-microfono--escuchando', activo);
-                        botonMic.textContent = activo ? '🛑 Escuchando...' : '🎙️ Toca y di la palabra';
+                        botonMic.textContent = activo ? '🛑 Te escucho…' : '🎙️ ¡Hablar!';
                     }
 
                     botonMic.addEventListener('click', function () {
@@ -351,9 +417,11 @@
                         if (typeof window.detenerAudioPollito === 'function') {
                             window.detenerAudioPollito();
                         }
-                        inputVoz.value = '';
+                        if (inputVoz.type === 'hidden') {
+                            inputVoz.value = '';
+                        }
                         escuchado.hidden = true;
-                        estado.textContent = 'Te escucho... ¡habla ahora!';
+                        estado.textContent = '🎙️ ¡Habla ahora!';
                         fijarEscuchando(true);
                         try {
                             rec.start();
@@ -370,7 +438,7 @@
                         texto = texto.trim();
                         if (texto) {
                             inputVoz.value = texto;
-                            escuchado.textContent = 'Escuché: «' + texto + '»';
+                            escuchado.textContent = '🗣️ «' + texto + '»';
                             escuchado.hidden = false;
                         }
                     };
@@ -378,19 +446,17 @@
                     rec.onerror = function (evento) {
                         fijarEscuchando(false);
                         if (evento.error === 'not-allowed' || evento.error === 'service-not-allowed') {
-                            estado.textContent = 'Permite usar el micrófono en tu navegador para poder escucharte.';
-                        } else if (evento.error === 'no-speech') {
-                            estado.textContent = 'No escuché nada. Toca el botón e inténtalo otra vez.';
+                            activarEscrituraManual('⌨️ Escribe la palabra:');
                         } else {
-                            estado.textContent = 'No pude escucharte bien. Inténtalo de nuevo.';
+                            estado.textContent = '👂 ¡Intenta otra vez!';
                         }
                     };
 
                     rec.onend = function () {
                         fijarEscuchando(false);
-                        if (inputVoz.value.trim() && form && !enviando) {
+                        if (inputVoz.type === 'hidden' && inputVoz.value.trim() && form && !enviando) {
                             enviando = true;
-                            estado.textContent = '¡Listo! Revisando...';
+                            estado.textContent = '✨ ¡Revisando!';
                             setTimeout(function () {
                                 form.submit();
                             }, 550);
@@ -403,4 +469,172 @@
         {% endif %}
     </section>
 
+    <script>
+        (function () {
+            const botonSalir = document.getElementById('boton-salir-juego');
+            if (botonSalir) {
+                botonSalir.addEventListener('click', function (e) {
+                    if (typeof window.abrirModalBase === 'function' && document.getElementById('modal-salir-juego')) {
+                        e.preventDefault();
+                        window.abrirModalBase('modal-salir-juego');
+                    }
+                });
+            }
+
+            const formContestar = document.getElementById('form-contestar');
+            const formContinuar = document.getElementById('form-continuar');
+            const btnComprobar = document.getElementById('boton-comprobar');
+            const ayudaComprobar = document.getElementById('ayuda-comprobar');
+
+            function respuestaLista() {
+                if (!formContestar) return true;
+                const tipo = formContestar.getAttribute('data-tipo-pregunta');
+                if (tipo === 'multiple') {
+                    return Boolean(formContestar.querySelector('input[name="opcion_id"]:checked'));
+                }
+                if (tipo === 'texto') {
+                    const campo = document.getElementById('respuesta');
+                    return Boolean(campo && campo.value.trim() !== '');
+                }
+                if (tipo === 'ordenar') {
+                    const grid = document.getElementById('grid-ordenar');
+                    const inputOrden = document.getElementById('orden-respuesta');
+                    const total = grid ? parseInt(grid.getAttribute('data-total') || '3', 10) : 3;
+                    const elegidos = inputOrden && inputOrden.value ? inputOrden.value.split(',').filter(Boolean).length : 0;
+                    return elegidos >= total;
+                }
+                if (tipo === 'pronunciacion') {
+                    const inputVoz = document.getElementById('respuesta-voz');
+                    return Boolean(inputVoz && inputVoz.value.trim() !== '');
+                }
+                return true;
+            }
+
+            function textoGuiaCorto() {
+                if (!formContestar) return '';
+                const tipo = formContestar.getAttribute('data-tipo-pregunta');
+                if (tipo === 'multiple') return '👆 Elige una respuesta';
+                if (tipo === 'texto') return '🔢 Toca un número';
+                if (tipo === 'ordenar') {
+                    const grid = document.getElementById('grid-ordenar');
+                    const inputOrden = document.getElementById('orden-respuesta');
+                    const total = grid ? parseInt(grid.getAttribute('data-total') || '3', 10) : 3;
+                    const elegidos = inputOrden && inputOrden.value ? inputOrden.value.split(',').filter(Boolean).length : 0;
+                    return elegidos === 0 ? '👆 Toca 1, 2 y 3' : '👆 Falta ' + (total - elegidos);
+                }
+                if (tipo === 'pronunciacion') return '⌨️ Escribe la palabra';
+                return '';
+            }
+
+            function actualizarEstadoComprobar() {
+                if (!btnComprobar || !formContestar) return;
+                const lista = respuestaLista();
+                btnComprobar.disabled = !lista;
+                if (ayudaComprobar) {
+                    ayudaComprobar.textContent = lista ? '' : textoGuiaCorto();
+                }
+            }
+
+            if (formContestar) {
+                actualizarEstadoComprobar();
+                formContestar.addEventListener('change', actualizarEstadoComprobar);
+                formContestar.addEventListener('input', actualizarEstadoComprobar);
+                formContestar.addEventListener('click', function () {
+                    setTimeout(actualizarEstadoComprobar, 0);
+                });
+
+                let enviado = false;
+                formContestar.addEventListener('submit', function (e) {
+                    if (enviado || !respuestaLista()) {
+                        e.preventDefault();
+                        actualizarEstadoComprobar();
+                        return;
+                    }
+                    enviado = true;
+                    if (btnComprobar) {
+                        btnComprobar.disabled = true;
+                        btnComprobar.textContent = '✨ ¡Vamos!';
+                    }
+                });
+            }
+
+            if (formContinuar) {
+                let continuando = false;
+                formContinuar.addEventListener('submit', function (e) {
+                    if (continuando) {
+                        e.preventDefault();
+                        return;
+                    }
+                    continuando = true;
+                    const btn = document.getElementById('boton-continuar');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = '➜';
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (document.querySelector('.modal-base:not([hidden])')) return;
+                const tag = (e.target && e.target.tagName) || '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+                if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) {
+                    const btnLeer = document.getElementById('boton-leer-enunciado');
+                    if (btnLeer) {
+                        e.preventDefault();
+                        btnLeer.click();
+                    }
+                    return;
+                }
+
+                if (formContestar && /^[1-9]$/.test(e.key)) {
+                    const idx = parseInt(e.key, 10) - 1;
+                    const tipo = formContestar.getAttribute('data-tipo-pregunta');
+                    if (tipo === 'multiple') {
+                        const radios = Array.from(formContestar.querySelectorAll('input[name="opcion_id"]:not(:disabled)'));
+                        if (radios[idx]) {
+                            e.preventDefault();
+                            radios[idx].checked = true;
+                            radios[idx].dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                    } else if (tipo === 'ordenar') {
+                        const tarjetas = Array.from(formContestar.querySelectorAll('.tarjeta-ordenar'));
+                        if (tarjetas[idx]) {
+                            e.preventDefault();
+                            tarjetas[idx].click();
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
+
+{% endblock %}
+
+{% block modales %}
+    <div id="modal-salir-juego"
+         class="modal-base"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titulo-salir-juego"
+         data-hablar-al-abrir="¿Quieres seguir jugando o descansar un ratito?"
+         hidden>
+        <div class="modal-base__caja modal-base__caja--infantil">
+            <div class="modal-pausa-icono" aria-hidden="true">🐣 ⏸</div>
+            <h2 id="titulo-salir-juego" class="modal-pausa-titulo">¿Descansamos?</h2>
+
+            <div class="modal-base__acciones modal-base__acciones--vertical">
+                <button type="button" class="boton boton--verde boton--ancho" data-cerrar-modal="modal-salir-juego">
+                    ▶ ¡Seguir jugando!
+                </button>
+                <a class="boton boton--claro boton--ancho" href="{{ juego.url_salir }}">
+                    🏠 Salir
+                </a>
+                <a class="enlace-reiniciar-partida" href="{{ juego.url_iniciar }}">
+                    🔄 Empezar otra vez
+                </a>
+            </div>
+        </div>
+    </div>
 {% endblock %}

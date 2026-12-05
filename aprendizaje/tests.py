@@ -1026,14 +1026,15 @@ class TareasDelTutorTests(TestCase):
         actividad.refresh_from_db()
         return actividad
 
-    def test_zona_del_tutor_sin_login_y_oculta_en_el_logo(self, _):
-        self.assertEqual(self.client.get(reverse('tutor')).status_code, 200)
+    def test_zona_del_tutor_sin_login_con_boton_estilizado_y_salida(self, _):
+        panel = self.client.get(reverse('tutor'))
+        self.assertEqual(panel.status_code, 200)
+        self.assertContains(panel, 'Modo niña')
         self.assertEqual(self.client.get(reverse('nueva_actividad')).status_code, 200)
 
         inicio = self.client.get(reverse('listar_materias'))
-        self.assertNotContains(inicio, 'Zona del tutor')
-        self.assertContains(inicio, f'data-tutor="{reverse("tutor")}"')
-        self.assertContains(inicio, 'acceso-tutor.js')
+        self.assertContains(inicio, 'class="boton-tutor"')
+        self.assertContains(inicio, f'href="{reverse("tutor")}"')
 
     def test_crear_tarea_deja_un_borrador_para_revisar(self, _):
         respuesta, generar = self.crear()
@@ -1314,3 +1315,137 @@ class ContextoCurricularTutorTests(TestCase):
             malas_mat, 'matematicas', 'Sumas', 'Sumas'
         )
         self.assertEqual(len(errs_mat), 1)
+
+
+
+class HeuristicasNielsenTests(TestCase):
+    def setUp(self):
+        self.materia = Materia.objects.create(nombre='Matemáticas')
+        self.nivel_1 = Nivel.objects.create(
+            materia=self.materia,
+            numero=1,
+            dificultad=Nivel.Dificultad.BASICO,
+            titulo='Conteo',
+        )
+        self.nivel_2 = Nivel.objects.create(
+            materia=self.materia,
+            numero=2,
+            dificultad=Nivel.Dificultad.BASICO,
+            titulo='Sumas',
+        )
+        for nivel in (self.nivel_1, self.nivel_2):
+            for i in range(1, 7):
+                p = Pregunta.objects.create(
+                    codigo=f'H-N{nivel.numero}-P{i}',
+                    nivel=nivel,
+                    enunciado=f'¿Cuánto es {i}?',
+                    tipo='texto',
+                    respuesta_esperada=str(i),
+                    pista='Cuenta con tus dedos.',
+                    explicacion=f'La respuesta es {i}.',
+                )
+                OpcionRespuesta.objects.create(pregunta=p, texto=str(i), es_correcta=True)
+
+    def test_bloqueo_progresivo_impide_entrar_por_url_al_nivel_bloqueado(self):
+        camino = self.client.get(reverse('listar_niveles', args=[self.materia.id]))
+        self.assertContains(camino, 'Candadito cerrado')
+        self.assertContains(camino, 'tarjeta-pictograma')
+
+        respuesta = self.client.get(reverse('iniciar_nivel', args=[self.nivel_2.id]))
+        self.assertRedirects(respuesta, reverse('listar_niveles', args=[self.materia.id]))
+
+    def test_deshacer_al_ocultar_tarea_completada(self):
+        actividad = Actividad.objects.create(
+            materia=self.materia,
+            nivel=self.nivel_1,
+            tema='Tarea de conteo',
+            descripcion='Contar objetos sencillos.',
+            dificultad='basico',
+            cantidad=1,
+            estado=Actividad.Estado.APROBADA,
+            completada=True,
+            mejor_puntos=10,
+        )
+        Pregunta.objects.create(
+            codigo='TUT-UNDO-1',
+            nivel=self.nivel_1,
+            actividad=actividad,
+            enunciado='¿Cuánto es 1?',
+            tipo='texto',
+            respuesta_esperada='1',
+        )
+
+        resp_quitar = self.client.post(reverse('quitar_tarea', args=[actividad.id]), follow=True)
+        actividad.refresh_from_db()
+        self.assertTrue(actividad.quitada)
+        self.assertContains(resp_quitar, 'Deshacer')
+        self.assertContains(resp_quitar, reverse('restaurar_tarea', args=[actividad.id]))
+
+        self.client.post(reverse('restaurar_tarea', args=[actividad.id]))
+        actividad.refresh_from_db()
+        self.assertFalse(actividad.quitada)
+
+    def test_pregunta_muestra_contador_modo_enfoque_e_intentos_previos(self):
+        self.client.get(reverse('iniciar_nivel', args=[self.nivel_1.id]))
+        pantalla = self.client.get(reverse('mostrar_pregunta', args=[self.nivel_1.id]))
+        self.assertContains(pantalla, 'Pregunta 1 de 6')
+        self.assertContains(pantalla, 'pasitos-juego')
+        self.assertContains(pantalla, 'modo-juego')
+        self.assertContains(pantalla, 'id="modal-salir-juego"')
+        self.assertContains(pantalla, 'id="modal-ayuda"')
+        self.assertNotContains(pantalla, 'id="menu-lateral"')
+
+        partida = self.client.session[f'partida_{self.nivel_1.id}']
+        self.client.post(
+            reverse('contestar_pregunta', args=[self.nivel_1.id]),
+            {'indice': partida['indice'], 'respuesta': '99'},
+        )
+        pantalla_error = self.client.get(reverse('mostrar_pregunta', args=[self.nivel_1.id]))
+        self.assertContains(pantalla_error, 'Ya probaste:')
+        self.assertContains(pantalla_error, 'ficha-intento')
+        self.assertContains(pantalla_error, '99')
+
+    def test_historial_muestra_todas_y_protege_archivadas_de_404(self):
+        act_pub = Actividad.objects.create(
+            materia=self.materia, nivel=self.nivel_1, tema='Activa',
+            descripcion='Activa desc', dificultad='basico', cantidad=1,
+            estado=Actividad.Estado.APROBADA,
+        )
+        act_arch = Actividad.objects.create(
+            materia=self.materia, nivel=self.nivel_1, tema='Guardada',
+            descripcion='Guardada desc', dificultad='basico', cantidad=1,
+            estado=Actividad.Estado.ARCHIVADA,
+        )
+        respuesta = self.client.get(reverse('historial_tareas'))
+        self.assertContains(respuesta, 'Activa')
+        self.assertContains(respuesta, 'Guardada')
+        self.assertContains(respuesta, reverse('iniciar_actividad', args=[act_pub.id]))
+        self.assertNotContains(respuesta, reverse('iniciar_actividad', args=[act_arch.id]))
+
+    def test_juegos_muestra_progreso_estrellas_y_cruceta_tactil(self):
+        respuesta = self.client.get(reverse('juegos'))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, '0 de 8 estrellas')
+        self.assertContains(respuesta, 'camino-estrellas-premio')
+        self.assertContains(respuesta, 'cruceta-viborita')
+        self.assertContains(respuesta, 'pausar-ping-pong')
+
+    def test_tutor_filtra_por_estado_y_marca_niveles_completados(self):
+        Puntos.objects.create(materia=self.materia, nivel=self.nivel_1, puntos=60, completado=True)
+        Actividad.objects.create(
+            materia=self.materia, nivel=self.nivel_1, tema='En revisión',
+            descripcion='Desc revisión', dificultad='basico', cantidad=1,
+            estado=Actividad.Estado.REVISION,
+        )
+        Actividad.objects.create(
+            materia=self.materia, nivel=self.nivel_1, tema='Archivada vieja',
+            descripcion='Desc archivada', dificultad='basico', cantidad=1,
+            estado=Actividad.Estado.ARCHIVADA,
+        )
+
+        panel_filtrado = self.client.get(reverse('tutor') + '?estado=revision')
+        self.assertContains(panel_filtrado, 'En revisión')
+        self.assertNotContains(panel_filtrado, 'Archivada vieja')
+
+        form_tutor = self.client.get(reverse('nueva_actividad'))
+        self.assertContains(form_tutor, 'Nivel 1 - Conteo (✓ Completado)')

@@ -11,7 +11,11 @@ from django.views.decorators.http import require_POST
 
 from aprendizaje.models import Actividad, Materia, Nivel, Puntos,RegistroPuntos
 from aprendizaje.services import actividades, contexto_tutor, pollito, voz
-from aprendizaje.services.recompensas import actualizar_recompensas,consumir_partida
+from aprendizaje.services.recompensas import (
+    ESTRELLAS_POR_RECOMPENSA,
+    actualizar_recompensas,
+    consumir_partida,
+)
 from django.http import JsonResponse
 
 from aprendizaje.services.partidas import (
@@ -77,90 +81,140 @@ def listar_materias(request):
     pendiente = next((t['actividad'] for t in tareas if not t['actividad'].completada), None)
 
     total_puntos = RegistroPuntos.objects.aggregate(
-    total=Sum('puntos')
+        total=Sum('puntos')
     )['total'] or 0
+
+    tarea_deshacer_id = request.session.pop('ultima_tarea_quitada', None)
 
     return render(request, 'aprendizaje/materias.html', {
         'materias': materias,
         'tareas': tareas,
         'total_puntos': total_puntos,
+        'tarea_deshacer_id': tarea_deshacer_id,
         'saludo': (
             pollito.mensaje_actividad(pendiente) if pendiente else pollito.SALUDO
         ),
     })
-    
-#historial tareas samari
+
 
 def historial_tareas(request):
-    materias = Materia.objects.all().order_by('id')
+    actividades.activar_programadas()
+    materias_qs = list(Materia.objects.all().order_by('id'))
+    materias_filtro = [
+        {
+            'materia': m,
+            'icono': _estilo(m)[0],
+            'clase': _estilo(m)[1],
+        }
+        for m in materias_qs
+    ]
 
-    materia_id = request.GET.get('materia')
+    materia_id = (request.GET.get('materia') or '').strip()
     materia_seleccionada = None
-    tareas = []
     niveles = []
 
-    if materia_id:
-        materia_seleccionada = get_object_or_404(
-            Materia,
-            id=materia_id
+    filtro_historial = {
+        'estado__in': [
+            Actividad.Estado.APROBADA,
+            Actividad.Estado.ARCHIVADA,
+        ]
+    }
+
+    if materia_id.isdigit():
+        materia_seleccionada = get_object_or_404(Materia, id=int(materia_id))
+        filtro_historial['materia'] = materia_seleccionada
+        niveles = list(
+            Nivel.objects.filter(materia=materia_seleccionada).order_by('numero')
         )
 
-        actividades_historial = (
-            Actividad.objects
-            .filter(
-                materia=materia_seleccionada,
-                estado__in=[
-                    Actividad.Estado.APROBADA,
-                    Actividad.Estado.ARCHIVADA
-                ]
-            )
-            .annotate(total=Count('preguntas'))
-            .order_by('-creada')
-        )
+    actividades_historial = (
+        Actividad.objects
+        .select_related('materia', 'nivel')
+        .filter(**filtro_historial)
+        .annotate(total=Count('preguntas'))
+        .order_by('-creada')
+    )
 
-        for actividad in actividades_historial:
-            tareas.append({
-                'actividad': actividad,
-                'icono': _estilo(actividad.materia)[0],
-                'clase': _estilo(actividad.materia)[1],
-                'estrellas': (
-                    estrellas_por_puntos(
-                        actividad.mejor_puntos,
-                        actividad.total
-                    )
-                    if actividad.completada else 0
-                ),
-            })
-
-        niveles = (
-            Nivel.objects
-            .filter(materia=materia_seleccionada)
-            .order_by('numero')
-        )
+    tareas = []
+    for actividad in actividades_historial:
+        tareas.append({
+            'actividad': actividad,
+            'icono': _estilo(actividad.materia)[0],
+            'clase': _estilo(actividad.materia)[1],
+            'jugable': actividad.estado == Actividad.Estado.APROBADA,
+            'estrellas': (
+                estrellas_por_puntos(
+                    actividad.mejor_puntos,
+                    actividad.total or 1,
+                )
+                if actividad.completada else 0
+            ),
+        })
 
     return render(request, 'aprendizaje/historial.html', {
-        'materias': materias,
+        'materias': materias_qs,
+        'materias_filtro': materias_filtro,
         'materia_seleccionada': materia_seleccionada,
         'tareas': tareas,
         'niveles': niveles,
         'total_puntos': RegistroPuntos.objects.aggregate(
             total=Sum('puntos')
         )['total'] or 0,
+        'saludo_historial': (
+            f'¡Mira tus tareas de {materia_seleccionada.nombre}!'
+            if materia_seleccionada
+            else '¡Mira todas tus estrellas y tareas!'
+        ),
     })
 
 
-
 @require_POST
-def quitar_tarea(request,actividad_id):
-    actividad=get_object_or_404(
+def quitar_tarea(request, actividad_id):
+    actividad = get_object_or_404(
         Actividad,
         id=actividad_id,
-        completada=True
+        completada=True,
     )
-    
-    actividad.quitada=True
+
+    actividad.quitada = True
     actividad.save(update_fields=['quitada'])
+    request.session['ultima_tarea_quitada'] = actividad.id
+    messages.info(
+        request,
+        '📥 ¡Tarea guardada!',
+    )
     return redirect('listar_materias')
+
+
+@require_POST
+def restaurar_tarea(request, actividad_id):
+    actividad = get_object_or_404(
+        Actividad,
+        id=actividad_id,
+        completada=True,
+    )
+
+    actividad.quitada = False
+    actividad.save(update_fields=['quitada'])
+    request.session.pop('ultima_tarea_quitada', None)
+    messages.success(request, '⭐ ¡Aquí está otra vez!')
+    return redirect('listar_materias')
+
+
+def _niveles_desbloqueados_ids(materia):
+    niveles = list(materia.niveles.order_by('numero'))
+    completados = set(
+        Puntos.objects.filter(materia=materia, completado=True)
+        .values_list('nivel_id', flat=True)
+    )
+    desbloqueados = set()
+    anterior_completado = True
+    for nivel in niveles:
+        if anterior_completado or nivel.id in completados:
+            desbloqueados.add(nivel.id)
+        anterior_completado = nivel.id in completados
+    return desbloqueados
+
 
 def listar_niveles(request, materia_id):
     materia = get_object_or_404(Materia, id=materia_id)
@@ -175,24 +229,25 @@ def listar_niveles(request, materia_id):
         for p in Puntos.objects.filter(materia=materia, completado=True)
     }
 
-    #niveles_desbloqueados = set()
-    #anterior_completado = True
-    #for nivel in niveles:
-        #if anterior_completado or nivel.id in progreso:
-            #niveles_desbloqueados.add(nivel.id)
-        #anterior_completado = nivel.id in progreso
+    niveles_desbloqueados = set()
+    anterior_completado = True
+    for nivel in niveles:
+        if anterior_completado or nivel.id in progreso:
+            niveles_desbloqueados.add(nivel.id)
+        anterior_completado = nivel.id in progreso
 
     camino = []
     siguiente_marcado = False
     siguiente_nivel = None
+    nivel_en_pausa = None
 
     for nivel in niveles:
         completado = progreso.get(nivel.id)
 
         if nivel.activas < TOTAL_PREGUNTAS:
             estado = 'proximamente'
-        #elif nivel.id not in niveles_desbloqueados:
-            #estado = 'bloqueado'
+        elif nivel.id not in niveles_desbloqueados:
+            estado = 'bloqueado'
         elif completado:
             estado = 'completado'
         else:
@@ -203,19 +258,40 @@ def listar_niveles(request, materia_id):
             siguiente_nivel = nivel
         siguiente_marcado = siguiente_marcado or es_siguiente
 
+        partida_guardada = obtener_partida(request, nivel)
+        en_curso = bool(
+            partida_guardada
+            and not partida_guardada.get('finalizada')
+            and (partida_guardada.get('indice', 0) > 0 or partida_guardada.get('retro'))
+            and estado in ('disponible', 'completado')
+        )
+        if en_curso and nivel_en_pausa is None:
+            nivel_en_pausa = nivel
+
         camino.append({
             'nivel': nivel,
             'estado': estado,
             'siguiente': es_siguiente,
+            'en_curso': en_curso,
             'estrellas': (
                 estrellas_por_puntos(completado.puntos) if completado else 0
             ),
         })
 
+    estrellas_materia = sum(
+        estrellas_por_puntos(p.puntos) for p in progreso.values()
+    )
+
     return render(request, 'aprendizaje/niveles.html', {
         'materia': materia,
+        'icono_materia': _estilo(materia)[0],
         'clase': _estilo(materia)[1],
         'camino': camino,
+        'completados_materia': len(progreso),
+        'total_niveles_materia': len(niveles),
+        'estrellas_materia': estrellas_materia,
+        'siguiente_nivel': siguiente_nivel,
+        'nivel_en_pausa': nivel_en_pausa,
         'mensaje_pollito': pollito.mensaje_niveles(
             materia.nombre, siguiente_nivel
         ),
@@ -283,7 +359,8 @@ def _iniciar(request, juego):
         iniciar_partida(request, juego.objeto)
     except ValueError as error:
         return render(request, 'aprendizaje/error.html', {
-            'mensaje': str(error)
+            'mensaje': str(error),
+            'url_retorno': juego.url_salir,
         })
     return redirect(juego.url_pregunta)
 
@@ -301,7 +378,9 @@ def _mostrar(request, juego):
 
     if pregunta is None:
         return render(request, 'aprendizaje/error.html', {
-            'mensaje': 'No se pudo cargar la pregunta.'
+            'mensaje': 'No pudimos cargar esta pregunta. Puedes reiniciar el nivel o volver al camino.',
+            'url_retorno': juego.url_salir,
+            'url_reintentar': juego.url_iniciar,
         })
 
     mensaje = request.session.pop('mensaje_respuesta', None)
@@ -312,9 +391,12 @@ def _mostrar(request, juego):
         'pregunta': pregunta,
         'numero_pregunta': partida['indice'] + 1,
         'total_preguntas': len(partida['preguntas']),
+        'pasos_progreso': range(1, len(partida['preguntas']) + 1),
         'puntos': partida['puntos'],
         'mensaje': mensaje,
         'retro': partida.get('retro'),
+        'en_repaso': partida.get('en_repaso', False),
+        'intentos_previos': partida.get('intentos_texto', []),
         'saludo_pregunta': pollito.SALUDO_PREGUNTA,
     })
 
@@ -398,7 +480,14 @@ def _resultado(request, juego, contexto_extra=None):
 # -- Niveles ----------------------------------------------------------------
 
 def iniciar_nivel(request, nivel_id):
-    return _iniciar(request, _juego_nivel(get_object_or_404(Nivel, id=nivel_id)))
+    nivel = get_object_or_404(Nivel.objects.select_related('materia'), id=nivel_id)
+    if nivel.id not in _niveles_desbloqueados_ids(nivel.materia):
+        messages.info(
+            request,
+            '🔒 ¡Primero termina el nivel anterior!',
+        )
+        return redirect('listar_niveles', materia_id=nivel.materia_id)
+    return _iniciar(request, _juego_nivel(nivel))
 
 
 def mostrar_pregunta(request, nivel_id):
@@ -559,20 +648,38 @@ def voz_pollito(request):
 # ---------------------------------------------------------------------------
 
 def tutor(request):
-    
     actividades.activar_programadas()
-    
-    lista = (
+
+    todas = list(
         Actividad.objects
         .select_related('materia', 'nivel')
         .annotate(total=Count('preguntas'))
         .order_by('-fecha_publicacion', '-creada')
     )
-    for actividad in lista:
+    for actividad in todas:
         actividades.revisar_si_se_interrumpio(actividad)
+
+    estado_filtro = (request.GET.get('estado') or '').strip()
+    estados_validos = {valor for valor, _ in Actividad.Estado.choices}
+    if estado_filtro in estados_validos:
+        lista = [a for a in todas if a.estado == estado_filtro]
+    else:
+        estado_filtro = ''
+        lista = todas
+
+    conteos = {
+        'todas': len(todas),
+        'revision': sum(1 for a in todas if a.estado == Actividad.Estado.REVISION),
+        'aprobada': sum(1 for a in todas if a.estado == Actividad.Estado.APROBADA),
+        'programada': sum(1 for a in todas if a.estado == Actividad.Estado.PROGRAMADA),
+        'archivada': sum(1 for a in todas if a.estado == Actividad.Estado.ARCHIVADA),
+        'error': sum(1 for a in todas if a.estado == Actividad.Estado.ERROR),
+    }
 
     return render(request, 'aprendizaje/tutor_panel.html', {
         'actividades': lista,
+        'estado_filtro': estado_filtro,
+        'conteos': conteos,
     })
 
 
@@ -594,9 +701,9 @@ def nueva_actividad(request):
                 fecha_publicacion=datos.get('fecha_publicacion'),
             )
         except (Materia.DoesNotExist, ValueError):
-            messages.error(request, 'Selecciona una materia.')
+            messages.error(request, 'Selecciona una materia para continuar.')
         except Nivel.DoesNotExist:
-            messages.error(request, 'Selecciona un nivel de esa materia.')
+            messages.error(request, 'Selecciona un nivel válido de esa materia.')
         except actividades.ErrorActividad as error:
             messages.error(request, str(error))
         else:
@@ -605,10 +712,14 @@ def nueva_actividad(request):
     niveles = list(
         Nivel.objects.select_related('materia').order_by('materia__id', 'numero')
     )
+    niveles_completados_ids = set(
+        Puntos.objects.filter(completado=True).values_list('nivel_id', flat=True)
+    )
 
     return render(request, 'aprendizaje/tutor.html', {
         'materias': Materia.objects.all().order_by('id'),
         'niveles': niveles,
+        'niveles_completados_ids': niveles_completados_ids,
         'temas_por_nivel': contexto_tutor.temas_rapidos_por_nivel(niveles),
         'dificultades': Nivel.Dificultad.choices,
         'cantidades': range(1, 11),
@@ -711,16 +822,32 @@ def accion_actividad(request, actividad_id):
 
 def juegos(request):
     recompensa = actualizar_recompensas()
+    total_estrellas = (
+        RegistroPuntos.objects.aggregate(total=Sum('puntos'))['total'] or 0
+    )
+    estrellas_en_ciclo = total_estrellas % ESTRELLAS_POR_RECOMPENSA
+    estrellas_faltantes = ESTRELLAS_POR_RECOMPENSA - estrellas_en_ciclo
+    total_partidas = recompensa.partidas_viborita + recompensa.partidas_ping_pong
+
+    if total_partidas > 0:
+        saludo_juegos = '¡Tienes juegos listos! Toca uno para divertirte.'
+    else:
+        saludo_juegos = (
+            f'¡Junta {estrellas_faltantes} estrella{"s" if estrellas_faltantes != 1 else ""} '
+            f'más para abrir tus juegos!'
+        )
 
     return render(request, 'aprendizaje/juegos.html', {
         'recompensa': recompensa,
-        'abrir_ping_pong': (
-            request.GET.get('abrir_ping_pong') == '1'
-        ),
-        'abrir_viborita': (
-            request.GET.get('abrir_viborita') == '1'
-        ),
+        'estrellas_en_ciclo': estrellas_en_ciclo,
+        'estrellas_meta': ESTRELLAS_POR_RECOMPENSA,
+        'estrellas_faltantes': estrellas_faltantes,
+        'estrellas_lista': [n <= estrellas_en_ciclo for n in range(1, ESTRELLAS_POR_RECOMPENSA + 1)],
+        'saludo_juegos': saludo_juegos,
+        'abrir_ping_pong': request.GET.get('abrir_ping_pong') == '1',
+        'abrir_viborita': request.GET.get('abrir_viborita') == '1',
     })
+
 
 def jugar_ping_pong(request):
     recompensa = actualizar_recompensas()
@@ -728,8 +855,8 @@ def jugar_ping_pong(request):
     if recompensa.partidas_ping_pong <= 0:
         messages.info(
             request,
-            'Todavía no tienes partidas disponibles'
-            'Completa actividades para conseguir más.'
+            'Todavía no tienes partidas disponibles de Ping Pong. '
+            'Completa actividades para conseguir más.',
         )
         return redirect('juegos')
 
@@ -765,13 +892,13 @@ def finalizar_ping_pong(request):
     
 #JUEGO VIBORITA
 def jugar_viborita(request):
-    recompensa=actualizar_recompensas()
-    
-    if recompensa.partidas_viborita<=0:
+    recompensa = actualizar_recompensas()
+
+    if recompensa.partidas_viborita <= 0:
         messages.info(
             request,
-            'Todavia no tienes partidas de viborita'
-            'Completa actividades para conseguir más'
+            'Todavía no tienes partidas de Viborita. '
+            'Completa actividades para conseguir más.',
         )
         return redirect('juegos')
     request.session['viborita_activo'] = True

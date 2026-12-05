@@ -121,9 +121,15 @@ urlpatterns = [
     ),
     
     path(
-    'tarea/<int:actividad_id>/quitar/',
-    views.quitar_tarea,
-    name='quitar_tarea'
+        'tarea/<int:actividad_id>/quitar/',
+        views.quitar_tarea,
+        name='quitar_tarea'
+    ),
+
+    path(
+        'tarea/<int:actividad_id>/restaurar/',
+        views.restaurar_tarea,
+        name='restaurar_tarea'
     ),
     
     path(

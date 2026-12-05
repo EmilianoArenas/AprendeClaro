@@ -4,11 +4,11 @@
 {% block titulo %}Nueva tarea{% endblock %}
 
 {% block estilos %}
-    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=14">
+    <link rel="stylesheet" href="{% static 'aprendizaje/tutor.css' %}?v=15">
 {% endblock %}
 
 {% block barra %}
-    <a class="boton-volver" href="{% url 'tutor' %}" aria-label="Volver a las tareas">⬅</a>
+    <a class="boton-volver" href="{% url 'tutor' %}" aria-label="Volver a las tareas" title="Volver al panel del tutor">⬅</a>
     <span class="marca">Nueva tarea</span>
 {% endblock %}
 
@@ -20,7 +20,7 @@
         <div class="tutor-icono" aria-hidden="true">🐥</div>
         <div>
             <h1>Crear tarea</h1>
-            <p>La IA escribirá un borrador. Tú lo revisas antes de que la niña lo vea.</p>
+            <p>La IA escribirá un borrador adaptado a Samari. Tú lo revisas antes de publicarlo.</p>
         </div>
     </header>
 
@@ -44,7 +44,7 @@
         </div>
 
         <div class="tutor-campo">
-            <label for="nivel">Nivel en el que va Samary</label>
+            <label for="nivel">Nivel en el que va Samari</label>
 
             <select name="nivel" id="nivel" required disabled>
                 <option value="">Primero selecciona una materia</option>
@@ -55,10 +55,11 @@
                         data-materia="{{ nivel.materia_id }}"
                         {% if datos.nivel == nivel.id|stringformat:"d" %}selected{% endif %}
                     >
-                        Nivel {{ nivel.numero }} - {{ nivel.titulo }}
+                        Nivel {{ nivel.numero }} - {{ nivel.titulo }}{% if nivel.id in niveles_completados_ids %} (✓ Completado){% endif %}
                     </option>
                 {% endfor %}
             </select>
+            <small class="tutor-nota-campo">Los niveles marcados con ✓ ya fueron completados por Samari.</small>
         </div>
 
         <div class="tutor-campo">
@@ -81,7 +82,10 @@
         </div>
 
         <div class="tutor-campo">
-            <label for="descripcion">¿Qué quieres que practique?</label>
+            <div class="tutor-campo__cabecera">
+                <label for="descripcion">¿Qué quieres que practique?</label>
+                <span class="tutor-contador" id="contador-descripcion" aria-live="polite">0 / 1000</span>
+            </div>
 
             <textarea
                 name="descripcion"
@@ -89,9 +93,12 @@
                 rows="4"
                 minlength="10"
                 maxlength="1000"
-                placeholder="Ej. Genérame ejercicios de sumas con temática de dinosaurios, o Genérame ejercicios para repasar vocales."
+                placeholder="Ej. Genérame ejercicios de sumas con temática de dinosaurios, o ejercicios cortos para repasar las vocales."
                 required
             >{{ datos.descripcion|default:'' }}</textarea>
+            <small class="tutor-nota-campo" id="ayuda-descripcion">
+                Escribe al menos 10 caracteres describiendo ejemplos, gustos de Samari o qué le cuesta trabajo.
+            </small>
         </div>
 
         <div class="tutor-campo">
@@ -139,23 +146,27 @@
 
         <div class="tutor-campo">
             <label for="fecha_publicacion">Fecha de publicación</label>
-            <input 
+            <input
                 type="date"
                 name="fecha_publicacion"
                 id="fecha_publicacion"
-                 value="{{ datos.fecha_publicacion|default:fecha_minima }}"
-                min="{{fecha_minima}}"
+                value="{{ datos.fecha_publicacion|default:fecha_minima }}"
+                min="{{ fecha_minima }}"
                 required
             >
-            <small>
-                 Samari podrá ver esta tarea a partir del día seleccionado
+            <small class="tutor-nota-campo">
+                Samari podrá ver esta tarea a partir del día seleccionado.
             </small>
-
         </div>
 
-        <button type="submit" class="tutor-boton" id="boton-generar">
-            ✨ Generar con IA
-        </button>
+        <div class="tutor-acciones-form">
+            <button type="submit" class="tutor-boton" id="boton-generar">
+                ✨ Generar borrador con IA
+            </button>
+            <a href="{% url 'tutor' %}" class="tutor-boton tutor-boton--secundario">
+                Cancelar y volver
+            </a>
+        </div>
 
     </form>
 </section>
@@ -168,6 +179,8 @@
         const nivelSelect = document.getElementById('nivel');
         const temaInput = document.getElementById('tema');
         const descripcionInput = document.getElementById('descripcion');
+        const contadorDesc = document.getElementById('contador-descripcion');
+        const ayudaDesc = document.getElementById('ayuda-descripcion');
         const contenedorTemas = document.getElementById('contenedor-temas-rapidos');
         const listaTemas = document.getElementById('lista-temas-rapidos');
         const datosTemasEl = document.getElementById('temas-por-nivel');
@@ -175,6 +188,21 @@
 
         const opcionesNivel = Array.from(nivelSelect.options)
             .filter(opcion => opcion.value !== '');
+
+        function actualizarContador() {
+            if (!descripcionInput || !contadorDesc) return;
+            const largo = descripcionInput.value.trim().length;
+            contadorDesc.textContent = largo + ' / 1000';
+            if (ayudaDesc) {
+                if (largo > 0 && largo < 10) {
+                    ayudaDesc.textContent = 'Agrega ' + (10 - largo) + ' caracteres más para dar suficiente contexto a la IA.';
+                    ayudaDesc.classList.add('tutor-nota-campo--alerta');
+                } else {
+                    ayudaDesc.textContent = 'Escribe al menos 10 caracteres describiendo ejemplos, gustos de Samari o qué reforzar.';
+                    ayudaDesc.classList.remove('tutor-nota-campo--alerta');
+                }
+            }
+        }
 
         function marcarChipActivo() {
             const actual = temaInput.value.trim().toLowerCase();
@@ -248,12 +276,15 @@
         });
         nivelSelect.addEventListener('change', renderizarTemasRapidos);
         temaInput.addEventListener('input', marcarChipActivo);
+        descripcionInput.addEventListener('input', actualizarContador);
+
         actualizarNiveles(true);
+        actualizarContador();
 
         document.getElementById('form-tarea').addEventListener('submit', function () {
             const boton = document.getElementById('boton-generar');
             boton.disabled = true;
-            boton.textContent = 'Enviando…';
+            boton.textContent = '⏳ Generando borrador…';
         });
     });
 </script>

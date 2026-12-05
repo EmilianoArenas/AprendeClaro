@@ -4,14 +4,29 @@
 
 {% block barra %}
     <a class="boton-volver" href="{% url 'listar_materias' %}" aria-label="Volver a mis materias">⬅</a>
-    <span class="marca">{{ materia.nombre }}</span>
+    <span class="marca">{{ icono_materia }} {{ materia.nombre }}</span>
 {% endblock %}
 
 {% block contenido %}
 
     {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=mensaje_pollito %}
 
-    <h1 class="titulo">¡Elige un nivel!</h1>
+    <div class="resumen-infantil" role="region" aria-label="Tu avance en {{ materia.nombre }}">
+        <div class="resumen-infantil__fichas">
+            <span class="ficha-logro">⭐ {{ estrellas_materia }}</span>
+            <span class="ficha-logro">🏁 {{ completados_materia }} / {{ total_niveles_materia }}</span>
+        </div>
+
+        {% if nivel_en_pausa %}
+            <a class="boton-atajo-nivel" href="{% url 'mostrar_pregunta' nivel_en_pausa.id %}">
+                ▶ ¡Seguir Nivel {{ nivel_en_pausa.numero }}!
+            </a>
+        {% elif siguiente_nivel %}
+            <a class="boton-atajo-nivel" href="{% url 'iniciar_nivel' siguiente_nivel.id %}">
+                ▶ ¡Jugar Nivel {{ siguiente_nivel.numero }}!
+            </a>
+        {% endif %}
+    </div>
 
     <ol class="camino camino--{{ clase }}">
         {% for paso in camino %}
@@ -26,9 +41,18 @@
 
                 {% if paso.estado == 'disponible' or paso.estado == 'completado' %}
                     <a class="nodo nodo--{{ paso.estado }}{% if paso.siguiente %} nodo--siguiente{% endif %}"
-                       href="{% url 'iniciar_nivel' paso.nivel.id %}">
+                       {% if paso.siguiente %}id="nivel-sugerido"{% endif %}
+                       href="{% if paso.en_curso %}{% url 'mostrar_pregunta' paso.nivel.id %}{% else %}{% url 'iniciar_nivel' paso.nivel.id %}{% endif %}">
+                {% elif paso.estado == 'bloqueado' %}
+                    <button type="button"
+                            class="nodo nodo--bloqueado nodo--interactivo"
+                            data-leer="¡Candadito cerrado! Primero termina el nivel anterior para abrirlo."
+                            aria-label="Nivel {{ paso.nivel.numero }} cerrado. Termina el nivel anterior">
                 {% else %}
-                    <span class="nodo nodo--{{ paso.estado }}" aria-disabled="true">
+                    <button type="button"
+                            class="nodo nodo--proximamente nodo--interactivo"
+                            data-leer="¡Este huevito todavía se está preparando! Muy pronto podrás jugarlo."
+                            aria-label="Nivel {{ paso.nivel.numero }} próximamente">
                 {% endif %}
 
                     <span class="nodo__circulo">
@@ -39,22 +63,24 @@
 
                     <span class="nodo__titulo">{{ paso.nivel.titulo }}</span>
 
-                    {% if paso.estado == 'completado' %}
+                    {% if paso.en_curso %}
+                        <span class="nodo__nota nodo__nota--en-curso">⏸ ¡Seguir!</span>
+                    {% elif paso.estado == 'completado' %}
                         <span class="nodo__estrellas" aria-label="{{ paso.estrellas }} de 3 estrellas">
                             {% for n in '123' %}{% if forloop.counter <= paso.estrellas %}★{% else %}☆{% endif %}{% endfor %}
                         </span>
                     {% elif paso.estado == 'proximamente' %}
-                        <span class="nodo__nota">Próximamente</span>
+                        <span class="nodo__nota">🥚 Pronto</span>
                     {% elif paso.estado == 'bloqueado' %}
-                        <span class="nodo__nota">Termina el nivel anterior</span>
+                        <span class="nodo__nota">🔒 Cerrado</span>
                     {% elif paso.siguiente %}
-                        <span class="nodo__nota nodo__nota--siguiente">¡Empieza aquí!</span>
+                        <span class="nodo__nota nodo__nota--siguiente">👆 ¡Aquí!</span>
                     {% endif %}
 
                 {% if paso.estado == 'disponible' or paso.estado == 'completado' %}
                     </a>
                 {% else %}
-                    </span>
+                    </button>
                 {% endif %}
             </li>
 

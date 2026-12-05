@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mensajeRecompensa = document.getElementById('mensaje-recompensa');
 
     const botonCerrar = document.getElementById('cerrar-ping-pong');
+    const botonPausar = document.getElementById('pausar-ping-pong');
     const botonVolver = document.getElementById('volver-juegos');
 
     const csrfToken = document.querySelector(
@@ -46,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let contadorReaccion = 0;
 
     let juegoActivo = false;
+    let enPausa = false;
     let partidaFinalizada = false;
     let finalEnviado = false;
     let animacionId = null;
@@ -87,8 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         mensajeFinal.hidden = true;
         botonCerrar.hidden = false;
+        if (botonPausar) {
+            botonPausar.hidden = false;
+            botonPausar.textContent = '⏸ Pausar';
+            botonPausar.setAttribute('aria-pressed', 'false');
+        }
 
         juegoActivo = true;
+        enPausa = false;
         partidaFinalizada = false;
         finalEnviado = false;
 
@@ -336,7 +344,7 @@ function moverComputadora() {
 
     function actualizar() {
 
-        if (!juegoActivo) return;
+        if (!juegoActivo || enPausa) return;
 
         moverJugador();
         moverComputadora();
@@ -380,10 +388,13 @@ function moverComputadora() {
         cancelarAnimacion();
 
         botonCerrar.hidden = true;
+        if (botonPausar) {
+            botonPausar.hidden = true;
+        }
 
         resultadoFinal.textContent = ganoJugador
-            ? '¡Ganaste!'
-            : '¡Sigue intentando!';
+            ? '🎉 ¡Ganaste!'
+            : '💛 ¡Buen intento!';
 
         mensajeFinal.hidden = false;
 
@@ -454,9 +465,32 @@ function moverComputadora() {
 
     // EVENTOS DEL TECLADO
 
+    function alternarPausa() {
+        if (!juegoActivo || partidaFinalizada) return;
+        enPausa = !enPausa;
+        if (botonPausar) {
+            botonPausar.textContent = enPausa ? '▶ Seguir' : '⏸ Pausar';
+            botonPausar.setAttribute('aria-pressed', enPausa ? 'true' : 'false');
+        }
+    }
+
     document.addEventListener('keydown', (event) => {
 
-        if (modal.hidden || !juegoActivo) return;
+        if (modal.hidden) return;
+
+        if (event.key === 'Escape' && !partidaFinalizada) {
+            event.preventDefault();
+            cerrarModal();
+            return;
+        }
+
+        if (!juegoActivo) return;
+
+        if (event.key === ' ' || event.key === 'p' || event.key === 'P') {
+            event.preventDefault();
+            alternarPausa();
+            return;
+        }
 
         if (event.key === 'ArrowUp') {
             teclas.arriba = true;
@@ -507,6 +541,10 @@ function moverComputadora() {
     // BOTONES DEL MODAL
 
     botonCerrar.addEventListener('click', cerrarModal);
+
+    if (botonPausar) {
+        botonPausar.addEventListener('click', alternarPausa);
+    }
 
     botonVolver.addEventListener('click', () => {
         window.location.href = window.location.pathname;

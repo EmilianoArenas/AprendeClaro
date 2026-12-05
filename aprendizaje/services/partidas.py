@@ -70,6 +70,8 @@ def iniciar_partida(request, juego):
         'finalizada': False,
         'semilla': random.randint(1, 1_000_000),
         'errores_actual': 0,
+        'intentos_texto': [],
+        'en_repaso': False,
         'retro': None,
     }
 
@@ -241,6 +243,12 @@ def responder_pregunta(request, nivel, opcion_id=None, respuesta=None):
         partida['retro'] = pollito.al_acertar(errores)
 
     else:
+        if pregunta.tipo == 'texto' and respuesta and respuesta.strip():
+            intento_limpio = respuesta.strip()
+            intentos = partida.setdefault('intentos_texto', [])
+            if intento_limpio not in intentos:
+                intentos.append(intento_limpio)
+
         errores = min(errores + 1, 2)
         partida['errores_actual'] = errores
 
@@ -275,6 +283,7 @@ def avanzar_pregunta(request, nivel):
 
     partida['indice'] += 1
     partida['errores_actual'] = 0
+    partida['intentos_texto'] = []
     partida['retro'] = None
     nueva_ronda = False
 
@@ -286,6 +295,7 @@ def avanzar_pregunta(request, nivel):
             partida['preguntas'] = partida['pendientes']
             partida['pendientes'] = []
             partida['indice'] = 0
+            partida['en_repaso'] = True
             nueva_ronda = True
 
         else:
