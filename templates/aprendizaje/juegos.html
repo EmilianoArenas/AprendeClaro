@@ -7,7 +7,7 @@
 
 <section class="juegos">
 
-    {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=saludo_juegos %}
+    {% include 'aprendizaje/_pollito.html' with pose='saluda' estado='saludo' mensaje=saludo_juegos sin_auto=juego_abierto %}
 
     <h1 class="titulo">🎮 Mis juegos</h1>
 
@@ -232,7 +232,7 @@
 
 </section>
 
-<script src="{% static 'aprendizaje/js/ping_pong.js' %}?v=4" defer></script>
-<script src="{% static 'aprendizaje/js/viborita.js' %}?v=4" defer></script>
+<script src="{% static 'aprendizaje/js/ping_pong.js' %}?v=5" defer></script>
+<script src="{% static 'aprendizaje/js/viborita.js' %}?v=5" defer></script>
 
 {% endblock %}

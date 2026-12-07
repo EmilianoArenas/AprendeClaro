@@ -60,6 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // INICIALIZAR PARTIDA
 
     function iniciarJuego() {
+        if (typeof window.detenerAudioPollito === 'function') {
+            window.detenerAudioPollito();
+        }
 
         jugador = {
             x: 25,
@@ -445,6 +448,9 @@ function moverComputadora() {
     // CERRAR MODAL
 
     function cerrarModal() {
+        if (typeof window.detenerAudioPollito === 'function') {
+            window.detenerAudioPollito();
+        }
 
         juegoActivo = false;
         cancelarAnimacion();

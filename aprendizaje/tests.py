@@ -17,7 +17,9 @@ from django.utils import timezone
 from google.genai import errors as gemini_errors
 from google.genai import types as gemini_types
 
-from aprendizaje.models import Actividad, Materia, Nivel, OpcionRespuesta, Pregunta, Puntos
+from aprendizaje.models import (
+    Actividad, Materia, Nivel, OpcionRespuesta, Pregunta, Puntos, RegistroPuntos
+)
 from aprendizaje.services import actividades
 from aprendizaje.services import generador_preguntas as generador
 from aprendizaje.services import ia, ia_gemini, ia_local
@@ -1495,6 +1497,26 @@ class HeuristicasNielsenTests(TestCase):
         self.assertContains(respuesta, 'camino-estrellas-premio')
         self.assertContains(respuesta, 'cruceta-viborita')
         self.assertContains(respuesta, 'pausar-ping-pong')
+
+    def test_al_iniciar_juego_pollito_no_habla_automaticamente_y_limpia_sesion(self):
+        RegistroPuntos.objects.create(nivel=self.nivel_1, puntos=8)
+
+        menu = self.client.get(reverse('juegos'))
+        self.assertContains(menu, '¡Tienes juegos listos!')
+        self.assertContains(menu, 'data-auto')
+
+        inicio = self.client.get(reverse('jugar_ping_pong'), follow=True)
+        self.assertEqual(inicio.status_code, 200)
+        self.assertTrue(inicio.context['abrir_ping_pong'])
+        self.assertTrue(inicio.context['juego_abierto'])
+        self.assertNotContains(inicio, 'data-auto')
+
+        fin = self.client.post(reverse('finalizar_ping_pong'))
+        self.assertEqual(fin.status_code, 200)
+
+        # Recargar ?abrir_ping_pong=1 tras terminar limpia la URL y no reabre el modal
+        recarga = self.client.get(f"{reverse('juegos')}?abrir_ping_pong=1")
+        self.assertRedirects(recarga, reverse('juegos'))
 
     def test_tutor_filtra_por_estado_y_marca_niveles_completados(self):
         Puntos.objects.create(materia=self.materia, nivel=self.nivel_1, puntos=60, completado=True)

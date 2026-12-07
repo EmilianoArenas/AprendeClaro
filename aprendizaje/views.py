@@ -837,6 +837,32 @@ def accion_actividad(request, actividad_id):
 
 def juegos(request):
     recompensa = actualizar_recompensas()
+
+    quiere_ping_pong = request.GET.get('abrir_ping_pong') == '1'
+    quiere_viborita = request.GET.get('abrir_viborita') == '1'
+
+    abrir_ping_pong = (
+        quiere_ping_pong
+        and bool(request.session.get('ping_pong_activo'))
+        and recompensa.partidas_ping_pong > 0
+    )
+    abrir_viborita = (
+        quiere_viborita
+        and not abrir_ping_pong
+        and bool(request.session.get('viborita_activo'))
+        and recompensa.partidas_viborita > 0
+    )
+
+    if (quiere_ping_pong and not abrir_ping_pong) or (quiere_viborita and not abrir_viborita):
+        return redirect('juegos')
+
+    if not abrir_ping_pong and request.session.get('ping_pong_activo'):
+        request.session['ping_pong_activo'] = False
+    if not abrir_viborita and request.session.get('viborita_activo'):
+        request.session['viborita_activo'] = False
+
+    juego_abierto = abrir_ping_pong or abrir_viborita
+
     total_estrellas = (
         RegistroPuntos.objects.aggregate(total=Sum('puntos'))['total'] or 0
     )
@@ -859,8 +885,9 @@ def juegos(request):
         'estrellas_faltantes': estrellas_faltantes,
         'estrellas_lista': [n <= estrellas_en_ciclo for n in range(1, ESTRELLAS_POR_RECOMPENSA + 1)],
         'saludo_juegos': saludo_juegos,
-        'abrir_ping_pong': request.GET.get('abrir_ping_pong') == '1',
-        'abrir_viborita': request.GET.get('abrir_viborita') == '1',
+        'abrir_ping_pong': abrir_ping_pong,
+        'abrir_viborita': abrir_viborita,
+        'juego_abierto': juego_abierto,
     })
 
 

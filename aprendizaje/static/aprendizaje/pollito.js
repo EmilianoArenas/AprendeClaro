@@ -898,8 +898,13 @@
             window.speechSynthesis.getVoices();
         }
 
-        var automatico = document.querySelector('[data-leer][data-auto]')
-            || document.querySelector('.enunciado [data-leer]');
+        var juegoAbierto = document.querySelector(
+            '.modal-juego[data-abrir="true"], .modal-juego:not([hidden])'
+        );
+        var automatico = !juegoAbierto && (
+            document.querySelector('[data-leer][data-auto]')
+            || document.querySelector('.enunciado [data-leer]')
+        );
 
         if (automatico) {
             leer(automatico.getAttribute('data-leer'), automatico);
@@ -919,6 +924,13 @@
         }, 400);
     });
 
-    window.detenerAudioPollito = detenerAudioPollito;
+    function silenciarPollito() {
+        idEmisionActual += 1;
+        detenerAudioPollito();
+        marcarHablando(false);
+        quitarPendiente();
+    }
+
+    window.detenerAudioPollito = silenciarPollito;
     window.leerConPollito = leer;
 })();

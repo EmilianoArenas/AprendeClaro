@@ -150,7 +150,7 @@
     <div class="globo">
         <p>{{ mensaje }}</p>
 
-        <button type="button" class="boton-leer" data-leer="{{ texto_leer|default:mensaje }}" data-auto
+        <button type="button" class="boton-leer" data-leer="{{ texto_leer|default:mensaje }}"{% if not sin_auto %} data-auto{% endif %}
                 aria-label="Escuchar al pollito">🔊</button>
     </div>
 

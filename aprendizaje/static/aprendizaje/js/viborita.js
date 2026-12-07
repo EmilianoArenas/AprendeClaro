@@ -202,6 +202,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // INICIAR JUEGO
 
     function iniciarJuego() {
+        if (typeof window.detenerAudioPollito === 'function') {
+            window.detenerAudioPollito();
+        }
 
         serpiente = [
             { x: 30, y: 12 },
@@ -701,6 +704,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // CERRAR MODAL SIN CONSUMIR PARTIDA
 
     async function cerrarModal() {
+        if (typeof window.detenerAudioPollito === 'function') {
+            window.detenerAudioPollito();
+        }
 
         if (partidaFinalizada) {
             modal.hidden = true;
